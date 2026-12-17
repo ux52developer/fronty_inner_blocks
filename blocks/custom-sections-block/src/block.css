@@ -1,0 +1,386 @@
+.csb-root {
+    font-family: var(--f-theme-settings-body-font-family, system-ui, sans-serif);
+    color: var(--f-theme-settings-body-color, inherit);
+    font-size: var(--f-theme-settings-body-font-size, inherit);
+    line-height: var(--f-theme-settings-body-line-height, normal);
+}
+
+.csb-root h1 {
+    font-family: var(--f-theme-settings-heading1-font-family, var(--f-theme-settings-body-font-family, system-ui, sans-serif));
+}
+
+.csb-root h2 {
+    font-family: var(--f-theme-settings-heading2-font-family, var(--f-theme-settings-body-font-family, system-ui, sans-serif));
+}
+
+.csb-root h3 {
+    font-family: var(--f-theme-settings-heading3-font-family, var(--f-theme-settings-body-font-family, system-ui, sans-serif));
+}
+
+.csb-root h4 {
+    font-family: var(--f-theme-settings-heading4-font-family, var(--f-theme-settings-body-font-family, system-ui, sans-serif));
+}
+
+.csb-root h5,
+.csb-root h6 {
+    font-family: var(--f-theme-settings-body-font-family, system-ui, sans-serif);
+}
+
+.csb-root blockquote {
+    font-family: var(--f-theme-settings-quote-font-family, var(--f-theme-settings-body-font-family, system-ui, sans-serif));
+}
+
+.csb-root button,
+.csb-root input,
+.csb-root select,
+.csb-root textarea {
+    font-family: inherit;
+}
+
+.csb-rte-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #444444;
+    cursor: pointer;
+}
+
+.csb-rte-button:hover {
+    background: #f0edff;
+    border-color: #7059d7;
+    color: #7059d7;
+}
+
+.csb-rte-color {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.csb-rte-color::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.csb-rte-color::-webkit-color-swatch {
+    border: 0;
+    border-radius: 50%;
+}
+
+.csb-rte-color::-moz-color-swatch {
+    border: 0;
+    border-radius: 50%;
+}
+
+.csb-icon-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #444444;
+    cursor: pointer;
+}
+
+.csb-icon-button:hover:not(:disabled),
+.csb-icon-button[aria-expanded="true"] {
+    background: #f0edff;
+    border-color: #7059d7;
+    color: #7059d7;
+}
+
+.csb-icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.csb-icon-button--inverse {
+    background: #7059d7;
+    border-color: #7059d7;
+    color: #ffffff;
+}
+
+.csb-icon-button--inverse:hover:not(:disabled) {
+    background: #5c46c0;
+    border-color: #5c46c0;
+    color: #ffffff;
+}
+
+.csb-section-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 8px;
+}
+
+.csb-icon-button[data-tooltip]::after,
+.csb-rte-button[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(2px);
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #1f1f1f;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    z-index: 100;
+}
+
+.csb-rte-button[data-tooltip]::after {
+    top: calc(100% + 6px);
+    bottom: auto;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.csb-icon-button[data-tooltip]:hover::after,
+.csb-icon-button[data-tooltip]:focus-visible::after,
+.csb-rte-button[data-tooltip]:hover::after,
+.csb-rte-button[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.csb-section {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.csb-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: min(220px, 100%);
+    box-sizing: border-box;
+}
+
+.csb-column-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.csb-column-panel {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    min-width: 280px;
+    min-height: 160px;
+    max-width: 90vw;
+    max-height: 85vh;
+    box-sizing: border-box;
+    z-index: 20;
+    overflow: auto;
+    resize: both;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    font-size: 11px;
+}
+
+.csb-column-panel {
+    gap: 14px 10px;
+}
+
+.csb-column-panel > .csb-panel-header,
+.csb-element-panel > .csb-panel-header {
+    flex: 0 0 100%;
+}
+
+.csb-column-panel > .csb-field,
+.csb-element-panel > .csb-field,
+.csb-element-common-fields > .csb-field {
+    flex: 1 1 40%;
+    min-width: 0;
+}
+
+.csb-element-panel > .csb-rte-field,
+.csb-column-panel > .csb-add-element-section,
+.csb-column-panel > .csb-field--checkbox,
+.csb-element-panel > .csb-field--checkbox {
+    flex: 0 0 100%;
+}
+
+.csb-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e5e5;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.csb-panel-header:active {
+    cursor: grabbing;
+}
+
+.csb-panel-dragging {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.csb-element {
+    position: relative;
+    display: grid;
+    gap: 8px;
+}
+
+.csb-element-common-fields {
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 10px;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+}
+
+.csb-element-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.csb-element-panel {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    min-width: 280px;
+    min-height: 160px;
+    max-width: 90vw;
+    max-height: 85vh;
+    box-sizing: border-box;
+    z-index: 30;
+    overflow: auto;
+    resize: both;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    font-size: 11px;
+}
+
+.csb-column.csb-hide-desktop {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .csb-column {
+        flex: 1 1 100% !important;
+        order: var(--csb-mobile-order, 0);
+    }
+
+    .csb-column.csb-hide-desktop {
+        display: flex;
+    }
+
+    .csb-column.csb-hide-mobile {
+        display: none;
+    }
+}
+
+.csb-add-element-button {
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #000000;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.csb-add-element-button:hover {
+    background: #2b2b2b;
+}
+
+.csb-field > span {
+    font-size: 12px;
+}
+
+.csb-root input::placeholder,
+.csb-root textarea::placeholder {
+    font-size: 12px;
+}
+
+.csb-column-panel > .csb-field--quarter,
+.csb-element-panel > .csb-field--quarter,
+.csb-element-common-fields > .csb-field--quarter {
+    flex: 1 1 25%;
+}
+
+.csb-rte-button--active,
+.csb-rte-button--active:hover {
+    background: #7059d7;
+    border-color: #7059d7;
+    color: #ffffff;
+}
+
+.csb-add-element-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.csb-accordion > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    list-style: none;
+}
+
+.csb-accordion > summary::-webkit-details-marker {
+    display: none;
+}
+
+.csb-accordion-chevron {
+    flex: 0 0 auto;
+    transition: transform 0.15s ease;
+}
+
+.csb-accordion[open] .csb-accordion-chevron {
+    transform: rotate(180deg);
+}

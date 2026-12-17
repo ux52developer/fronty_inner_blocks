@@ -1,0 +1,32 @@
+{
+    "workbench.colorCustomizations": {
+        "terminal.background": "#1d1e19",
+        "terminal.foreground": "#eff595",
+        "terminalCursor.background": "#eff595",
+        "terminal.ansiBlack": "#040404",
+        "terminal.ansiBlue": "#0fe4f6",
+        "terminal.ansiBrightBlack": "#272822",
+        "terminal.ansiBrightBlue": "#09ffde",
+        "terminal.ansiBrightCyan": "#0909ff",
+        "terminal.ansiBrightGreen": "#09ffde",
+        "terminal.ansiBrightMagenta": "#fb11d8",
+        "terminal.ansiBrightRed": "#fb1167",
+        "terminal.ansiBrightWhite": "#F9F8F5",
+        "terminal.ansiBrightYellow": "#fb1167",
+        "terminal.ansiCyan": "#09ffde",
+        "terminal.ansiGreen": "#b3f431",
+        "terminal.ansiMagenta": "#fb1167",
+        "terminal.ansiRed": "#f61e6d",
+        "terminal.ansiWhite": "#eef0ec",
+        "terminal.ansiYellow": "#edea1d",
+        "activityBar.background": "#09ffde",
+        "activityBar.foreground": "#750791",
+        "titleBar.activeBackground": "#09ffde",
+        "titleBar.activeForeground": "#750791",
+        "titleBar.inactiveForeground": "#E4FFFB",
+        "icon.foreground": "#756969",
+        "statusBar.background": "#750791",
+        "statusBar.foreground": "#09ffde",
+        "titleBar.inactiveBackground": "#00342D"
+    }
+}

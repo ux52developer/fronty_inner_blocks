@@ -1,0 +1,485 @@
+export type Align = 'left' | 'center' | 'right';
+
+export type HeadingElement = {
+    id: string;
+    type: 'heading';
+    text: string;
+    level: 1 | 2 | 3 | 4 | 5 | 6;
+    color: string;
+    align: Align;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type TextElement = {
+    id: string;
+    type: 'text';
+    html: string;
+    color: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type ImageElement = {
+    id: string;
+    type: 'image';
+    assetId: number | null;
+    url: string;
+    alt: string;
+    radius: string;
+    background: string;
+    padding: string;
+};
+
+export type ButtonElement = {
+    id: string;
+    type: 'button';
+    label: string;
+    url: string;
+    variant: 'solid' | 'outline';
+    align: Align;
+    color: string;
+    textColor: string;
+    radius: string;
+    background: string;
+    padding: string;
+};
+
+export type DividerElement = {
+    id: string;
+    type: 'divider';
+    color: string;
+    thickness: string;
+    spacing: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type QuoteElement = {
+    id: string;
+    type: 'quote';
+    text: string;
+    author: string;
+    color: string;
+    borderColor: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type VideoElement = {
+    id: string;
+    type: 'video';
+    url: string;
+    ratio: '16:9' | '4:3' | '1:1';
+    radius: string;
+    background: string;
+    padding: string;
+};
+
+export type AccordionElement = {
+    id: string;
+    type: 'accordion';
+    title: string;
+    text: string;
+    open: boolean;
+    textColor: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type SpacerElement = {
+    id: string;
+    type: 'spacer';
+    height: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export const iconNames = ['check', 'star', 'heart', 'arrow', 'info'] as const;
+export type IconName = typeof iconNames[number];
+
+export const iconLabels: Record<IconName, string> = {
+    check: 'Check',
+    star: 'Estrella',
+    heart: 'Corazón',
+    arrow: 'Flecha',
+    info: 'Información',
+};
+
+export type TableElement = {
+    id: string;
+    type: 'table';
+    rows: string[][];
+    header: boolean;
+    borderColor: string;
+    borderWidth: string;
+    cellPadding: string;
+    textColor: string;
+    headerBackground: string;
+    headerTextColor: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type IconElement = {
+    id: string;
+    type: 'icon';
+    name: IconName;
+    size: string;
+    color: string;
+    align: Align;
+    fill: boolean;
+    iconBackground: string;
+    iconRadius: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type TabItem = {
+    id: string;
+    title: string;
+    text: string;
+};
+
+export type TabsElement = {
+    id: string;
+    type: 'tabs';
+    tabs: TabItem[];
+    textColor: string;
+    lineColor: string;
+    background: string;
+    radius: string;
+    padding: string;
+};
+
+export type CardElement = {
+    id: string;
+    type: 'card';
+    showImage: boolean;
+    assetId: number | null;
+    url: string;
+    alt: string;
+    title: string;
+    text: string;
+    buttonLabel: string;
+    buttonUrl: string;
+    align: Align;
+    background: string;
+    accentColor: string;
+    buttonTextColor: string;
+    radius: string;
+    padding: string;
+};
+
+export type BlockElement =
+    | CardElement
+    | HeadingElement
+    | TextElement
+    | ImageElement
+    | ButtonElement
+    | DividerElement
+    | QuoteElement
+    | VideoElement
+    | AccordionElement
+    | SpacerElement
+    | TableElement
+    | IconElement
+    | TabsElement;
+export type ElementType = BlockElement['type'];
+
+export type VerticalAlign = 'top' | 'center' | 'bottom';
+
+export type ColumnStyle = {
+    background: string;
+    padding: string;
+    margin: string;
+    borderColor: string;
+    borderWidth: string;
+    radius: string;
+    verticalAlign: VerticalAlign;
+    mobileOrder: string;
+    hideOnDesktop: boolean;
+    hideOnMobile: boolean;
+};
+
+export type Column = {
+    id: string;
+    width: number;
+    elements: BlockElement[];
+    style: ColumnStyle;
+};
+
+export const defaultColumnStyle: ColumnStyle = {
+    background: '',
+    padding: '',
+    margin: '',
+    borderColor: '',
+    borderWidth: '',
+    radius: '',
+    verticalAlign: 'top',
+    mobileOrder: '',
+    hideOnDesktop: false,
+    hideOnMobile: false,
+};
+
+export type Section = {
+    columns: Column[];
+};
+
+export const MAX_COLUMNS = 4;
+
+export const elementTypes: { value: ElementType; label: string }[] = [
+    { value: 'heading', label: 'Título' },
+    { value: 'text', label: 'Texto' },
+    { value: 'image', label: 'Imagen' },
+    { value: 'button', label: 'Botón' },
+    { value: 'divider', label: 'Separador' },
+    { value: 'quote', label: 'Cita' },
+    { value: 'video', label: 'Vídeo' },
+    { value: 'accordion', label: 'Acordeón' },
+    { value: 'spacer', label: 'Espaciador' },
+    { value: 'table', label: 'Tabla' },
+    { value: 'icon', label: 'Icono' },
+    { value: 'tabs', label: 'Pestañas' },
+    { value: 'card', label: 'Tarjeta' },
+];
+
+export function createId(): string {
+    return Math.random().toString(36).slice(2, 10);
+}
+
+export function createElement(type: ElementType): BlockElement {
+    const id = createId();
+    switch (type) {
+        case 'heading':
+            return { id, type, text: 'Título', level: 2, color: '', align: 'left', background: '', radius: '0px', padding: '' };
+        case 'text':
+            return { id, type, html: '<p>Escribe aquí tu texto.</p>', color: '', background: '', radius: '0px', padding: '' };
+        case 'image':
+            return { id, type, assetId: null, url: '', alt: '', radius: '0px', background: '', padding: '' };
+        case 'button':
+            return { id, type, label: 'Botón', url: '', variant: 'solid', align: 'left', color: '#4d4d4d', textColor: '#ffffff', radius: '4px', background: '', padding: '' };
+        case 'divider':
+            return { id, type, color: '#dddddd', thickness: '1px', spacing: '16px', background: '', radius: '0px', padding: '' };
+        case 'quote':
+            return { id, type, text: 'Escribe una cita aquí.', author: '', color: '', borderColor: '#7059d7', background: '', radius: '0px', padding: '' };
+        case 'video':
+            return { id, type, url: '', ratio: '16:9', radius: '0px', background: '', padding: '' };
+        case 'accordion':
+            return { id, type, title: 'Título del acordeón', text: '<p>Contenido del acordeón.</p>', open: false, textColor: '', background: '', radius: '8px', padding: '' };
+        case 'spacer':
+            return { id, type, height: '32px', background: '', radius: '0px', padding: '' };
+        case 'table':
+            return {
+                id,
+                type,
+                rows: [['Columna 1', 'Columna 2'], ['', '']],
+                header: true,
+                borderColor: '#dddddd',
+                borderWidth: '1px',
+                cellPadding: '8px',
+                textColor: '',
+                headerBackground: '#f5f5f5',
+                headerTextColor: '',
+                background: '',
+                radius: '0px',
+                padding: '',
+            };
+        case 'icon':
+            return {
+                id,
+                type,
+                name: 'check',
+                size: '32px',
+                color: '#7059d7',
+                align: 'left',
+                fill: true,
+                iconBackground: '',
+                iconRadius: '0px',
+                background: '',
+                radius: '0px',
+                padding: '',
+            };
+        case 'card':
+            return {
+                id,
+                type,
+                showImage: true,
+                assetId: null,
+                url: '',
+                alt: '',
+                title: 'Título de la tarjeta',
+                text: 'Descripción breve de la tarjeta.',
+                buttonLabel: '',
+                buttonUrl: '',
+                align: 'left',
+                background: '#ffffff',
+                accentColor: '#7059d7',
+                buttonTextColor: '#ffffff',
+                radius: '8px',
+                padding: '',
+            };
+        case 'tabs':
+            return {
+                id,
+                type,
+                textColor: '',
+                lineColor: '#7059d7',
+                background: '',
+                radius: '0px',
+                padding: '',
+                tabs: [
+                    { id: createId(), title: 'Pestaña 1', text: 'Contenido de la primera pestaña.' },
+                    { id: createId(), title: 'Pestaña 2', text: 'Contenido de la segunda pestaña.' },
+                ],
+            };
+    }
+}
+
+export function duplicateElement(element: BlockElement): BlockElement {
+    const copy = JSON.parse(JSON.stringify(element)) as BlockElement;
+    copy.id = createId();
+    if (copy.type === 'tabs') {
+        copy.tabs = copy.tabs.map((tab) => ({ ...tab, id: createId() }));
+    }
+    return copy;
+}
+
+export function createColumn(): Column {
+    return { id: createId(), width: 1, elements: [], style: { ...defaultColumnStyle } };
+}
+
+export function createSection(): Section {
+    return { columns: [createColumn(), createColumn()] };
+}
+
+const elementTypeValues: string[] = elementTypes.map((item) => item.value);
+
+function isBlockElement(value: unknown): value is BlockElement {
+    return typeof value === 'object' && value !== null && 'id' in value && 'type' in value
+        && typeof value.type === 'string' && elementTypeValues.includes(value.type);
+}
+
+const verticalAligns: string[] = ['top', 'center', 'bottom'];
+
+function parseColumnStyle(value: unknown): ColumnStyle {
+    const stored = (typeof value === 'object' && value !== null ? value : {}) as Partial<ColumnStyle>;
+    const text = (key: 'background' | 'padding' | 'margin' | 'borderColor' | 'borderWidth' | 'radius' | 'mobileOrder'): string => (
+        typeof stored[key] === 'string' ? stored[key] : ''
+    );
+    return {
+        background: text('background'),
+        padding: text('padding'),
+        margin: text('margin'),
+        borderColor: text('borderColor'),
+        borderWidth: text('borderWidth'),
+        radius: text('radius'),
+        verticalAlign: typeof stored.verticalAlign === 'string' && verticalAligns.includes(stored.verticalAlign)
+            ? stored.verticalAlign as VerticalAlign
+            : defaultColumnStyle.verticalAlign,
+        mobileOrder: text('mobileOrder'),
+        hideOnDesktop: stored.hideOnDesktop === true,
+        hideOnMobile: stored.hideOnMobile === true,
+    };
+}
+
+function normalizeElement(element: BlockElement): BlockElement {
+    const normalized = {
+        ...element,
+        background: typeof element.background === 'string' ? element.background : '',
+        radius: typeof element.radius === 'string' ? element.radius : '',
+        padding: typeof element.padding === 'string' ? element.padding : '',
+    };
+    if (normalized.type === 'tabs') {
+        return {
+            ...normalized,
+            textColor: typeof normalized.textColor === 'string' ? normalized.textColor : '',
+            lineColor: typeof normalized.lineColor === 'string' ? normalized.lineColor : '#7059d7',
+        };
+    }
+    if (normalized.type === 'accordion') {
+        return {
+            ...normalized,
+            textColor: typeof normalized.textColor === 'string' ? normalized.textColor : '',
+        };
+    }
+    if (normalized.type === 'table') {
+        const rows = Array.isArray(normalized.rows) && normalized.rows.length > 0
+            ? normalized.rows.map((row) => (Array.isArray(row) ? row.map((cell) => (typeof cell === 'string' ? cell : String(cell ?? ''))) : ['']))
+            : [['', '']];
+        const columns = Math.max(1, ...rows.map((row) => row.length));
+        const normalizedRows = rows.map((row) => {
+            const next = [...row];
+            while (next.length < columns) next.push('');
+            return next.slice(0, columns);
+        });
+        return {
+            ...normalized,
+            rows: normalizedRows,
+            header: typeof normalized.header === 'boolean' ? normalized.header : true,
+            borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
+            borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',
+            cellPadding: typeof normalized.cellPadding === 'string' ? normalized.cellPadding : '8px',
+            textColor: typeof normalized.textColor === 'string' ? normalized.textColor : '',
+            headerBackground: typeof normalized.headerBackground === 'string' ? normalized.headerBackground : '#f5f5f5',
+            headerTextColor: typeof normalized.headerTextColor === 'string' ? normalized.headerTextColor : '',
+        };
+    }
+    if (normalized.type === 'icon') {
+        return {
+            ...normalized,
+            align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+            fill: typeof normalized.fill === 'boolean' ? normalized.fill : true,
+            iconBackground: typeof normalized.iconBackground === 'string' ? normalized.iconBackground : '',
+            iconRadius: typeof normalized.iconRadius === 'string' ? normalized.iconRadius : '0px',
+        };
+    }
+    if (normalized.type === 'card') {
+        return {
+            ...normalized,
+            align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+            buttonTextColor: typeof normalized.buttonTextColor === 'string' && normalized.buttonTextColor
+                ? normalized.buttonTextColor
+                : '#ffffff',
+        };
+    }
+    if (normalized.type === 'button') {
+        return {
+            ...normalized,
+            align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+        };
+    }
+    return normalized;
+}
+
+function parseColumn(value: unknown): Column {
+    const column = (typeof value === 'object' && value !== null ? value : {}) as Partial<Column>;
+    return {
+        id: typeof column.id === 'string' && column.id ? column.id : createId(),
+        width: typeof column.width === 'number' && column.width > 0 ? column.width : 1,
+        elements: Array.isArray(column.elements) ? column.elements.filter(isBlockElement).map(normalizeElement) : [],
+        style: parseColumnStyle(column.style),
+    };
+}
+
+export function parseSection(raw: unknown): Section {
+    let data: unknown = raw;
+    if (typeof raw === 'string') {
+        try {
+            data = JSON.parse(raw);
+        } catch {
+            return createSection();
+        }
+    }
+    const columns = typeof data === 'object' && data !== null && 'columns' in data ? data.columns : undefined;
+    if (!Array.isArray(columns) || columns.length === 0) return createSection();
+    return { columns: columns.slice(0, MAX_COLUMNS).map(parseColumn) };
+}
