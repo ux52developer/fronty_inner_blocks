@@ -1,19 +1,19 @@
 # Guía de usuario: bloque de secciones personalizadas
 
-El bloque **Secciones personalizadas** (`custom-sections-block`) sirve para construir secciones de contenido dentro de una página de Frontify. Cada sección se organiza en **columnas** (de 1 a 4) y cada columna contiene **elementos** de distintos tipos: títulos, textos enriquecidos, imágenes, botones, tablas, acordeones, pestañas, tarjetas, iconos, etc.
+El bloque **Secciones personalizadas** (`inner-blocks`) sirve para construir secciones de contenido dentro de una página de Frontify. Cada sección se organiza en **columnas** (de 1 a 4) y cada columna contiene **elementos** de distintos tipos: títulos, textos enriquecidos, imágenes, botones, tablas, acordeones, pestañas, tarjetas, iconos, etc.
 
 Todas las secciones, columnas y elementos se editan directamente en la página, sin tocar código.
 
 ![Vista general del bloque en la demo local](img/01-vista-general.png)
 
-> Las capturas están tomadas desde el sandbox local (`pnpm dev`, http://localhost:5173) con el `mock.json` de ejemplo. En Frontify la apariencia puede variar ligeramente según el tema de tu guía de marca.
+> Las capturas están tomadas desde el sandbox local (`npm run preview`, http://localhost:5173) con el `mock.json` de ejemplo. En Frontify la apariencia puede variar ligeramente según el tema de tu guía de marca.
 
 ## 1. Activar el modo edición
 
-El bloque tiene un ajuste **Modo edición**:
+El bloque muestra las herramientas de edición solo cuando la página de Frontify está en modo edición (lo detecta con `useEditorState` de app-bridge):
 
-- En Frontify, actívalo o desactívalo en los ajustes del bloque.
-- En el sandbox local, usa la casilla **Modo edición (editMode en el JSON)**.
+- En Frontify, entra o sal en el modo edición de la página: las herramientas aparecen y desaparecen solas.
+- En el sandbox local, usa el toggle **Modo edición** del header negro.
 
 Con el modo edición activado aparecen las herramientas de edición: botones redondos sobre las columnas y sobre cada elemento, el botón para añadir columnas y los paneles de configuración.
 
@@ -226,14 +226,16 @@ El bloque usa las variables de tema de Frontify para la tipografía del cuerpo, 
 
 ## 9. Probar el bloque en local
 
-Requisitos: Node 26 y pnpm 9.15.4.
+Requisitos: Node.js 22 o superior (el repo usa Node 26 vía `.nvmrc`) y npm 11 (incluido con Node 26).
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run preview
 ```
 
-Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/custom-sections-block/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+
+En el sandbox local la instancia de Frontify está simulada con stubs y datos ficticios: los cambios que hagas en la página no se guardan en un servidor y al alternar **Modo edición** se vuelve a cargar el contenido de ejemplo. El botón **Elegir imagen de Frontify** no abre el selector real de activos en el sandbox; para probar imágenes en local usa el campo **URL de la imagen**. En Frontify ambos funcionan con la instancia real.
 
 ## 10. Preguntas frecuentes
 

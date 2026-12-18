@@ -16,22 +16,49 @@ const previews = Object.entries(modules).map(([path, module]) => {
   return { name, block: module.default.block, mock: mocks[`../blocks/${name}/mock.json`] };
 });
 
+function EditModeToggle({ checked, onChange }: { checked: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label="Modo edición"
+      onClick={() => onChange(!checked)}
+      style={{
+        position: 'relative',
+        width: 36,
+        height: 20,
+        padding: 0,
+        border: 'none',
+        borderRadius: 999,
+        cursor: 'pointer',
+        background: checked ? '#4ade80' : '#555555',
+        transition: 'background 150ms ease',
+      }}
+    >
+      <span
+        style={{
+          position: 'absolute',
+          top: 2,
+          left: checked ? 18 : 2,
+          width: 16,
+          height: 16,
+          borderRadius: '50%',
+          background: '#ffffff',
+          transition: 'left 150ms ease',
+        }}
+      />
+    </button>
+  );
+}
+
 function Preview({ name, block, mock }: { name: string; block: ComponentType<BlockProps>; mock: Record<string, unknown> }) {
-  const initialEditMode = (mock.blockSettings as Record<string, unknown> | undefined)?.editMode !== false;
-  const [editMode, setEditMode] = useState(initialEditMode);
+  const [editMode, setEditMode] = useState(true);
 
-  const [Block, bridge] = useMemo(() => {
-    const settings = mock.blockSettings as Record<string, unknown> | undefined;
-    return withAppBridgeBlockStubs(block, {
-      ...mock,
-      blockSettings: { ...settings, editMode: initialEditMode },
-    });
-  }, [block, mock, initialEditMode]);
-
-  const changeEditMode = (checked: boolean) => {
-    setEditMode(checked);
-    void bridge.updateBlockSettings({ editMode: checked });
-  };
+  const [Block] = useMemo(
+    () => withAppBridgeBlockStubs(block, { ...mock, editorState: editMode }),
+    [block, mock, editMode],
+  );
 
   const guidelineFont = (mock.guideline as { fontFamily?: string } | undefined)?.fontFamily;
   const themeStyle = guidelineFont
@@ -47,13 +74,28 @@ function Preview({ name, block, mock }: { name: string; block: ComponentType<Blo
 
   return (
     <section>
-      <h1 style={{ fontSize: 14, color: '#666' }}>Bloque: {name}</h1>
-      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 12, fontSize: 14 }}>
-        <input type="checkbox" checked={editMode} onChange={(event) => changeEditMode(event.target.checked)} />
-        Modo edición (editMode en el JSON)
-      </label>
-      <div style={themeStyle}>
-        <Block />
+      <header
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 10,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          height: 40,
+          padding: '0 16px',
+          background: '#000000',
+          color: '#ffffff',
+        }}
+      >
+        <span style={{ fontSize: 13, fontWeight: 600 }}>Modo edición</span>
+        <EditModeToggle checked={editMode} onChange={setEditMode} />
+      </header>
+      <div style={{ padding: 32 }}>
+        <h1 style={{ fontSize: 14, color: '#666' }}>Bloque: {name}</h1>
+        <div style={themeStyle}>
+          <Block key={editMode ? 'edit' : 'view'} />
+        </div>
       </div>
     </section>
   );
@@ -61,7 +103,7 @@ function Preview({ name, block, mock }: { name: string; block: ComponentType<Blo
 
 function App() {
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: 32, display: 'grid', gap: 48 }}>
+    <main style={{ fontFamily: 'system-ui, sans-serif', display: 'grid', gap: 48 }}>
       {previews.map(({ name, block, mock }) => (
         <Preview key={name} name={name} block={block} mock={mock} />
       ))}

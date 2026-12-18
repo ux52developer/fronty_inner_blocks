@@ -76,7 +76,7 @@ export function IconButton({ icon, label, onClick, disabled = false, expanded, i
     return (
         <button
             type="button"
-            className={inverse ? 'csb-icon-button csb-icon-button--inverse' : 'csb-icon-button'}
+            className={inverse ? 'ib-icon-button ib-icon-button--inverse' : 'ib-icon-button'}
             aria-label={label}
             data-tooltip={tooltip ? label : undefined}
             aria-expanded={expanded}
@@ -134,14 +134,14 @@ function AlignField({ label, value, onChange }: {
     onChange: (value: Align) => void;
 }) {
     return (
-        <div className="csb-field csb-field--quarter" style={{ display: 'grid', gap: 3, minWidth: 96 }}>
+        <div className="ib-field ib-field--quarter" style={{ display: 'grid', gap: 3, minWidth: 96 }}>
             <span style={{ fontSize: 12 }}>{label}</span>
             <div style={{ display: 'flex', gap: 4 }}>
                 {alignments.map((option) => (
                     <button
                         key={option.value}
                         type="button"
-                        className={option.value === value ? 'csb-rte-button csb-rte-button--active' : 'csb-rte-button'}
+                        className={option.value === value ? 'ib-rte-button ib-rte-button--active' : 'ib-rte-button'}
                         aria-label={`Alinear ${option.label.toLowerCase()}`}
                         data-tooltip={option.label}
                         onClick={() => onChange(option.value)}
@@ -181,7 +181,7 @@ function Field({ label, children, full, action, hideLabel = false }: {
 }) {
     const compact = /^(alineaci[oó]n|color|padding|radio)/i.test(label);
     const fullWidth = full === true || (full === undefined && /^(t[ií]tulo|enlace)(\s|$)/i.test(label));
-    const className = fullWidth ? 'csb-field csb-field--full' : compact ? 'csb-field csb-field--quarter' : 'csb-field';
+    const className = fullWidth ? 'ib-field ib-field--full' : compact ? 'ib-field ib-field--quarter' : 'ib-field';
     return (
         <label className={className} style={{ display: 'grid', gap: 3, minWidth: 0, flex: fullWidth ? '0 0 100%' : undefined }}>
             {!hideLabel && (
@@ -237,7 +237,7 @@ function CheckboxField({ label, checked, onChange }: {
     onChange: (checked: boolean) => void;
 }) {
     return (
-        <label className="csb-field csb-field--checkbox" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <label className="ib-field ib-field--checkbox" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} style={{ width: 12, height: 12 }} />
             <span>{label}</span>
         </label>
@@ -378,14 +378,14 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
     };
 
     return (
-        <div className="csb-rte-field" style={{ display: 'grid', gap: 6, minWidth: 0 }}>
+        <div className="ib-rte-field" style={{ display: 'grid', gap: 6, minWidth: 0 }}>
             <div style={{ display: showHtml ? 'none' : 'grid', gap: 6 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}>
                     {richTextCommands.map((item) => (
                         <button
                             key={item.command}
                             type="button"
-                            className="csb-rte-button"
+                            className="ib-rte-button"
                             aria-label={item.label}
                             data-tooltip={item.label}
                             onMouseDown={(event) => event.preventDefault()}
@@ -398,7 +398,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         <button
                             key={item.command}
                             type="button"
-                            className="csb-rte-button"
+                            className="ib-rte-button"
                             aria-label={item.label}
                             data-tooltip={item.label}
                             onMouseDown={(event) => event.preventDefault()}
@@ -409,7 +409,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                     ))}
                     <input
                         type="color"
-                        className="csb-rte-color"
+                        className="ib-rte-color"
                         value={color}
                         aria-label="Color de texto"
                         title="Color de texto"
@@ -430,7 +430,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                     </select>
                     <button
                         type="button"
-                        className="csb-rte-button"
+                        className="ib-rte-button"
                         aria-label="Editar HTML"
                         data-tooltip="Editar HTML"
                         onMouseDown={(event) => event.preventDefault()}
@@ -499,7 +499,7 @@ function ImageSourceFields({ appBridge, value, onChange }: {
 
     const chooseAsset = () => openAssetChooser(([asset]) => {
         if (!asset) return;
-        onChange({ assetId: asset.id, url: asset.previewUrl, alt: asset.alternativeText ?? asset.title });
+        onChange({ assetId: asset.id, url: asset.previewUrl, alt: asset.title });
     }, {
         objectTypes: [AssetChooserObjectType.ImageVideo],
         multiSelection: false,
@@ -508,7 +508,7 @@ function ImageSourceFields({ appBridge, value, onChange }: {
 
     return (
         <>
-            <button type="button" className="csb-add-element-button" onClick={chooseAsset}>Elegir imagen de Frontify</button>
+            <button type="button" className="ib-add-element-button" onClick={chooseAsset}>Elegir imagen de Frontify</button>
             <TextField label="URL de la imagen" hideLabel placeholder="URL de la imagen" value={value.url} onChange={(url) => onChange({ ...value, url, assetId: null })} />
             <TextField label="Texto alternativo" value={value.alt} onChange={(alt) => onChange({ ...value, alt })} />
         </>
@@ -672,9 +672,9 @@ function TableFields({ element, onChange }: {
                     </div>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    <button type="button" className="csb-add-element-button" onClick={addRow}>Añadir fila</button>
-                    <button type="button" className="csb-add-element-button" onClick={addColumn}>Añadir columna</button>
-                    <button type="button" className="csb-add-element-button" disabled={columns <= 1} onClick={removeColumn}>Quitar columna</button>
+                    <button type="button" className="ib-add-element-button" onClick={addRow}>Añadir fila</button>
+                    <button type="button" className="ib-add-element-button" onClick={addColumn}>Añadir columna</button>
+                    <button type="button" className="ib-add-element-button" disabled={columns <= 1} onClick={removeColumn}>Quitar columna</button>
                 </div>
             </div>
         </>
@@ -794,7 +794,7 @@ export function ElementToolbar({ element, index, total, open, canPaste, onToggle
     onRemove: () => void;
 }) {
     return (
-        <div className="csb-element-tools">
+        <div className="ib-element-tools">
             <strong>{elementLabel(element)}</strong>
             <span style={{ display: 'flex', gap: 4 }}>
                 <IconButton icon="settings" label="Configurar" expanded={open} onClick={onToggle} />
@@ -813,7 +813,7 @@ function usePanelMinWidth() {
     const [minWidth, setMinWidth] = useState<number>();
 
     useEffect(() => {
-        const container = ref.current?.closest('.csb-root');
+        const container = ref.current?.closest('.ib-root');
         if (!(container instanceof HTMLElement)) return;
         const update = () => setMinWidth(container.clientWidth * 0.5);
         update();
@@ -892,15 +892,15 @@ export function ElementPanel({ appBridge, element, onChange, onClose }: {
     return (
         <div
             ref={ref}
-            className={dragging ? 'csb-element-panel csb-panel-dragging' : 'csb-element-panel'}
+            className={dragging ? 'ib-element-panel ib-panel-dragging' : 'ib-element-panel'}
             style={{ ...style, minWidth }}
         >
-            <div className="csb-panel-header" {...handleProps}>
+            <div className="ib-panel-header" {...handleProps}>
                 <strong>Configuración de {elementLabel(element).toLowerCase()}</strong>
                 <IconButton icon="close" label="Cerrar configuración" tooltip={false} onClick={onClose} />
             </div>
             <ElementFields appBridge={appBridge} element={element} onChange={onChange} />
-            <div className="csb-element-common-fields">
+            <div className="ib-element-common-fields">
                 <TextField
                     label={element.type === 'accordion' ? 'Color de fondo (cabecera)' : 'Color de fondo'}
                     value={element.background}
@@ -935,10 +935,10 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
     return (
         <div
             ref={ref}
-            className={dragging ? 'csb-column-panel csb-panel-dragging' : 'csb-column-panel'}
+            className={dragging ? 'ib-column-panel ib-panel-dragging' : 'ib-column-panel'}
             style={{ ...dragStyle, minWidth }}
         >
-            <div className="csb-panel-header" {...handleProps}>
+            <div className="ib-panel-header" {...handleProps}>
                 <strong>Configuración de columna</strong>
                 <IconButton icon="close" label="Cerrar configuración" tooltip={false} onClick={onClose} />
             </div>
@@ -966,14 +966,14 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
             <TextField label="Orden en móvil" type="number" value={style.mobileOrder} onChange={(mobileOrder) => onStyleChange({ mobileOrder })} />
             <CheckboxField label="Ocultar en escritorio" checked={style.hideOnDesktop} onChange={(hideOnDesktop) => onStyleChange({ hideOnDesktop })} />
             <CheckboxField label="Ocultar en móvil" checked={style.hideOnMobile} onChange={(hideOnMobile) => onStyleChange({ hideOnMobile })} />
-            <div className="csb-add-element-section" style={{ display: 'grid', gap: 4 }}>
+            <div className="ib-add-element-section" style={{ display: 'grid', gap: 4 }}>
                 <span>Añadir elemento</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {elementTypes.map((item) => (
                         <button
                             key={item.value}
                             type="button"
-                            className="csb-add-element-button"
+                            className="ib-add-element-button"
                             onClick={() => onAddElement(item.value)}
                         >
                             + {item.label}

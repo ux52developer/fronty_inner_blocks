@@ -255,7 +255,7 @@ export function ElementView({ element }: { element: BlockElement }) {
         }
         case 'accordion':
             return (
-                <details className="csb-accordion" open={element.open}>
+                <details className="ib-accordion" open={element.open}>
                     <summary
                         style={{
                             cursor: 'pointer',
@@ -268,7 +268,7 @@ export function ElementView({ element }: { element: BlockElement }) {
                     >
                         <span>{element.title}</span>
                         <svg
-                            className="csb-accordion-chevron"
+                            className="ib-accordion-chevron"
                             viewBox="0 0 24 24"
                             width="18"
                             height="18"

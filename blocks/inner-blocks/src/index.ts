@@ -1,9 +1,9 @@
 import { defineBlock } from '@frontify/guideline-blocks-settings';
 
-import { CustomSectionsBlock } from './Block';
+import { InnerBlocks } from './Block';
 import { settings } from './settings';
 
 export default defineBlock({
-    block: CustomSectionsBlock,
+    block: InnerBlocks,
     settings,
 });
