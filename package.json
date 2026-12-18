@@ -34,18 +34,27 @@
   "overrides": {
     "@udecode/plate-common": "36.5.9",
     "zustand": "4.5.7",
-    "slate": "0.126.2"
+    "slate": "0.102.0",
+    "slate-react": "0.102.0",
+    "slate-history": "0.100.0",
+    "slate-hyperscript": "0.100.0"
   },
   "resolutions": {
     "@udecode/plate-common": "36.5.9",
     "zustand": "4.5.7",
-    "slate": "0.126.2"
+    "slate": "0.102.0",
+    "slate-react": "0.102.0",
+    "slate-history": "0.100.0",
+    "slate-hyperscript": "0.100.0"
   },
   "pnpm": {
     "overrides": {
       "@udecode/plate-common": "36.5.9",
       "zustand": "4.5.7",
-      "slate": "0.126.2"
+      "slate": "0.102.0",
+      "slate-react": "0.102.0",
+      "slate-history": "0.100.0",
+      "slate-hyperscript": "0.100.0"
     }
   }
 }
