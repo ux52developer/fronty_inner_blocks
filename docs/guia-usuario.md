@@ -1,0 +1,253 @@
+# Guía de usuario: bloque de secciones personalizadas
+
+El bloque **Secciones personalizadas** (`custom-sections-block`) sirve para construir secciones de contenido dentro de una página de Frontify. Cada sección se organiza en **columnas** (de 1 a 4) y cada columna contiene **elementos** de distintos tipos: títulos, textos enriquecidos, imágenes, botones, tablas, acordeones, pestañas, tarjetas, iconos, etc.
+
+Todas las secciones, columnas y elementos se editan directamente en la página, sin tocar código.
+
+![Vista general del bloque en la demo local](img/01-vista-general.png)
+
+> Las capturas están tomadas desde el sandbox local (`pnpm dev`, http://localhost:5173) con el `mock.json` de ejemplo. En Frontify la apariencia puede variar ligeramente según el tema de tu guía de marca.
+
+## 1. Activar el modo edición
+
+El bloque tiene un ajuste **Modo edición**:
+
+- En Frontify, actívalo o desactívalo en los ajustes del bloque.
+- En el sandbox local, usa la casilla **Modo edición (editMode en el JSON)**.
+
+Con el modo edición activado aparecen las herramientas de edición: botones redondos sobre las columnas y sobre cada elemento, el botón para añadir columnas y los paneles de configuración.
+
+![Modo edición activado con las herramientas visibles](img/02-modo-edicion.png)
+
+Con el modo edición desactivado, el bloque se ve tal como lo verá el visitante de la página (solo el contenido final).
+
+## 2. Ajustes generales de la sección
+
+Estos ajustes se configuran en los ajustes del bloque en Frontify (no dentro de la página):
+
+| Ajuste | Qué hace |
+| --- | --- |
+| **Modo edición** | Muestra u oculta las herramientas de edición. |
+| **Ancho de la sección** | **Ancho completo** o **Ancho máximo 1200px** (centrado). |
+| **Espaciado entre columnas** | Separación entre columnas; por ejemplo `16px`. |
+| **Fondo de la sección** | Color de fondo de toda la sección; vacío = sin fondo. |
+| **Padding de la sección** | Margen interior de la sección; de uno a cuatro valores, por ejemplo `24px` o `16px 32px`. |
+
+## 3. Trabajar con columnas
+
+### Añadir y eliminar columnas
+
+- El botón redondo **+** (arriba a la izquierda de la sección) añade una columna nueva. Se permiten hasta **4 columnas**.
+- Cada columna tiene un botón de **papelera** para eliminarla. Solo aparece cuando hay más de una columna.
+
+### Configurar una columna
+
+Pulsa el botón de **configurar columna** (icono de columnas) en la esquina superior derecha de la columna. Se abre el panel **Configuración de columna**.
+
+![Panel de configuración de columna](img/03-panel-columna.png)
+
+Campos disponibles:
+
+| Campo | Para qué sirve |
+| --- | --- |
+| **Proporción** | Peso relativo del ancho de la columna. Con `1`, `2` y `1` la columna central ocupa el doble que las laterales. |
+| **Fondo** | Color de fondo de la columna. |
+| **Padding** | Espacio interior de la columna. |
+| **Margen** | Espacio exterior de la columna. |
+| **Color del borde** y **Grosor del borde** | Borde de la columna. Si solo indicas uno, se usa `1px` o `#cccccc` como valor de apoyo. |
+| **Radio de esquina** | Redondea las esquinas de la columna. |
+| **Alineación vertical** | **Arriba**, **Centro** o **Abajo**: cómo se reparten los elementos en la altura de la columna. |
+| **Orden en móvil** | Número para reordenar la columna en pantallas pequeñas. |
+| **Ocultar en escritorio** / **Ocultar en móvil** | Oculta la columna en la vista final según el dispositivo. En modo edición la columna sigue visible para que puedas configurarla. |
+
+Las columnas se adaptan solas al ancho disponible: si no caben, pasan a la línea siguiente.
+
+### Añadir elementos a una columna
+
+Al final del panel **Configuración de columna** está la sección **Añadir elemento**, con botones para crear cualquiera de los elementos disponibles:
+
+**+ Título**, **+ Texto**, **+ Imagen**, **+ Botón**, **+ Separador**, **+ Cita**, **+ Vídeo**, **+ Acordeón**, **+ Espaciador**, **+ Tabla**, **+ Icono**, **+ Pestañas** y **+ Tarjeta**.
+
+El elemento nuevo se añade al final de esa columna y el panel de columna se cierra.
+
+## 4. Gestionar elementos
+
+Cada elemento muestra una barra de herramientas en modo edición. Los botones son redondos y tienen un tooltip al pasar el ratón:
+
+| Botón | Acción |
+| --- | --- |
+| **Engranaje** | Abre el panel de configuración del elemento. |
+| **Copiar** (dos hojas) | Copia el elemento en memoria. |
+| **Pegar** | Aparece en el resto de elementos cuando hay algo copiado. Inserta una copia **encima** del elemento actual. |
+| **Subir** / **Bajar** | Cambia el elemento de posición dentro de la columna. |
+| **Papelera** | Elimina el elemento. |
+
+Notas:
+
+- Si copias **Pestañas**, la copia conserva su contenido pero recibe identificadores nuevos.
+- El elemento copiado se mantiene mientras no recargues la página.
+- El panel de configuración de un elemento se abre encima del contenido y se cierra al pulsar su **×** o al abrir otro panel.
+
+## 5. Paneles de configuración
+
+Los paneles de **columna** y de **elemento** son flotantes:
+
+- **Arrastrar**: mantén pulsado el encabezado del panel y muévelo a donde quieras.
+- **Redimensionar**: arrastra la esquina inferior derecha. El ancho mínimo es la mitad del ancho del bloque.
+- **Cerrar**: pulsa el botón **×** del encabezado o abre otro panel.
+
+## 6. Tipos de elemento y sus opciones
+
+Todos los elementos tienen, al final de su panel, tres campos comunes:
+
+- **Color de fondo**
+- **Padding**
+- **Radio de esquina**
+
+En el **Acordeón** estos tres campos se aplican solo a la cabecera y aparecen etiquetados como **(cabecera)**.
+
+### Título
+
+- **Texto**, **Nivel** (`H1`–`H6`), **Alineación** (izquierda/centro/derecha) y **Color**.
+- Se recomienda un solo `H1` por página; para el resto usa `H2`–`H6`.
+
+### Texto
+
+- Editor de texto enriquecido con barra de herramientas.
+- **Color** del texto y los campos comunes.
+
+Barra del editor enriquecido:
+
+- **Negrita**, **Cursiva**, **Subrayado**.
+- **Lista con viñetas** y **Lista numerada**.
+- **Enlace**: abre un cuadro para escribir la URL (`https://...`).
+- **Alinear a la izquierda**, **Centrar** y **Alinear a la derecha**.
+- **Color de texto**: selector circular de color.
+- **Tamaño de texto**: desplegable de `12px` a `48px`.
+- **HTML**: muestra el código HTML del texto en un área de texto. Pulsa **Aplicar HTML** para guardarlo o **Cancelar** para descartar.
+
+![Panel de configuración de texto con el editor enriquecido](img/04-panel-texto.png)
+
+El contenido se guarda al salir del editor y se limpia automáticamente con el sanitizador de seguridad del bloque.
+
+### Imagen
+
+- **Elegir imagen de Frontify**: abre el selector de activos de Frontify.
+- **URL de la imagen**: alternativa para pegar una URL externa (no tiene etiqueta visible; usa el placeholder).
+- **Texto alternativo** para accesibilidad.
+- **Radio de esquina** (se aplica a la propia imagen) y los campos comunes.
+
+### Botón
+
+- **Texto** y **Enlace**.
+- **Alineación horizontal** con botones de icono (izquierda/centro/derecha).
+- **Estilo**: **Sólido** o **Borde**.
+- **Color** (fondo en sólido o borde en contorno) y **Color del texto**.
+- **Radio de esquina** y campos comunes.
+
+### Separador
+
+- **Color**, **Grosor** y **Espacio vertical**.
+- Campos comunes.
+
+### Cita
+
+- **Cita** y **Autor** (opcional).
+- **Color del texto** y **Color de la barra** lateral.
+- Campos comunes.
+
+### Vídeo
+
+- **URL de YouTube o Vimeo** (se convierte automáticamente a URL de incrustación).
+- **Proporción**: `16:9`, `4:3` o `1:1`.
+- **Radio de esquina** y campos comunes.
+
+### Acordeón
+
+- **Título** (cabecera), contenido enriquecido con la misma barra del editor de texto.
+- **Color de texto (cabecera)**, **Abierto por defecto**.
+- **Color de fondo (cabecera)**, **Padding (cabecera)** y **Radio de esquina (cabecera)**.
+- El chevron se muestra a la derecha y gira al abrir o cerrar.
+
+### Espaciador
+
+- **Altura** (por ejemplo `32px`) y campos comunes.
+
+### Tabla
+
+- **Fila de cabecera**: si está activa, la primera fila se muestra como cabecera en negrita.
+- **Color de texto**, **Color de borde**, **Grosor de borde**, **Padding de celda**.
+- **Color de fondo de cabecera** y **Color de texto de cabecera**.
+- **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.).
+- Botones **Añadir fila**, **Añadir columna**, **Quitar columna** y papelera por fila. Siempre debe quedar al menos una fila y una columna.
+
+![Panel de configuración de tabla](img/05-panel-tabla.png)
+
+### Icono
+
+- **Icono**: Check, Estrella, Corazón, Flecha o Información.
+- **Tamaño** (siempre se dibuja cuadrado), **Color de icono**.
+- **Relleno (fill)**: activa o desactiva el fondo del icono.
+- **Color de fondo del icono** y **Radio del icono** (solo se aplican con el relleno activo).
+- **Alineación horizontal** (izquierda/centro/derecha) y campos comunes.
+
+### Pestañas
+
+- **Color de texto** y **Color de la línea** activa.
+- Cada pestaña tiene **Título de la pestaña N** y un bloque **Contenido** con editor enriquecido.
+- **+** (botón redondo) añade una pestaña, hasta un máximo de 6.
+- La **papelera** junto al título de la pestaña la elimina; solo aparece si hay más de una pestaña.
+- La barra de pestañas no se parte en varias líneas: si no cabe, se desplaza horizontalmente.
+
+### Tarjeta
+
+- **Mostrar imagen**: al activarla aparecen **Elegir imagen de Frontify**, **URL de la imagen** y **Texto alternativo**.
+- **Título**, **Texto**.
+- **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
+- **Alineación horizontal** con botones de icono.
+- **Color del botón** y **Color de texto del botón**.
+- Campos comunes (fondo, padding, radio).
+
+## 7. Contenido enriquecido y seguridad
+
+Los textos enriquecidos, el contenido de las pestañas, el interior del acordeón y las celdas de la tabla pasan por un **sanitizador** antes de mostrarse o guardarse:
+
+- Se permiten etiquetas de formato habituales: párrafos, saltos de línea, negrita, cursiva, subrayado, listas, enlaces, encabezados, citas, código, `span`, `div`, etc.
+- Se permiten estilos inline seguros: color, fondo, tipografía, tamaños, márgenes, padding, bordes, radio, alineación, etc.
+- Se eliminan etiquetas peligrosas como `script`, `style`, `iframe` u `object` y atributos no permitidos.
+- Los enlaces solo se conservan si son seguros (se bloquean `javascript:`, `vbscript:` y `data:`). Se abren en una pestaña nueva con `rel="noopener noreferrer"`.
+- Los vídeos solo se incrustan desde URLs reconocidas de YouTube o Vimeo.
+
+Por eso, si pegas HTML en una celda o en el editor, puede que algunas etiquetas o estilos no permitidos desaparezcan al aplicarlo.
+
+## 8. Tipografía y tema
+
+El bloque usa las variables de tema de Frontify para la tipografía del cuerpo, encabezados y citas. En el sandbox local se simula con la fuente definida en `mock.json` (`guideline.fontFamily`, por ejemplo Poppins).
+
+## 9. Probar el bloque en local
+
+Requisitos: Node 26 y pnpm 9.15.4.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/custom-sections-block/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+
+## 10. Preguntas frecuentes
+
+**¿Por qué no veo las herramientas de edición?**
+Comprueba que **Modo edición** esté activado en los ajustes del bloque (o en la casilla del sandbox).
+
+**¿Cómo muevo un elemento a otra columna?**
+Cópialo con la herramienta de copiar y pégalo desde cualquier elemento de la otra columna; se insertará encima de ese elemento.
+
+**¿Por qué no aparece la papelera de una columna o pestaña?**
+Solo se muestra si hay más de una columna o pestaña. Siempre debe quedar al menos una.
+
+**¿Puedo ocultar una columna en móvil?**
+Sí, con **Ocultar en móvil** en la configuración de la columna. Recuerda que en modo edición seguirá viéndose para poder editarla.
+
+**He pegado un enlace y no funciona.**
+Revisa que la URL sea segura (`https://`, `http://`, ruta relativa, `#ancla`, `mailto:` o `tel:`). Los enlaces con `javascript:` se eliminan por seguridad.
