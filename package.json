@@ -1,11 +1,11 @@
 {
-  "name": "inner-blocks",
+  "name": "inner-block",
   "version": "1.0.0",
   "private": true,
   "description": "",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22"
   },
   "scripts": {
     "login": "frontify-cli login",
@@ -17,30 +17,35 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@frontify/app-bridge": "^4.0.0",
-    "@frontify/fondue": "^14.0.0-rc.3",
-    "@frontify/guideline-blocks-settings": "^4.0.1",
+    "@frontify/app-bridge": "^3.12.10",
+    "@frontify/guideline-blocks-settings": "2.1.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@frontify/frontify-cli": "6.5.1",
+    "@frontify/frontify-cli": "6.2.6",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "sinon": "^22",
+    "sinon": "^21",
     "terser": "^5.51.2",
     "typescript": "^5.4.0",
-    "vite": "^8.4.4"
+    "vite": "^5.4.10"
+  },
+  "overrides": {
+    "@udecode/plate-common": "36.5.9",
+    "zustand": "4.5.7",
+    "slate": "0.126.2"
+  },
+  "resolutions": {
+    "@udecode/plate-common": "36.5.9",
+    "zustand": "4.5.7",
+    "slate": "0.126.2"
   },
   "pnpm": {
     "overrides": {
       "@udecode/plate-common": "36.5.9",
-      "katex": "0.19.1",
       "zustand": "4.5.7",
-      "slate": "0.102.0",
-      "slate-history": "0.100.0",
-      "slate-hyperscript": "0.100.0",
-      "slate-react": "0.102.0"
+      "slate": "0.126.2"
     }
   }
 }

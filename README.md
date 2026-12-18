@@ -1,37 +1,37 @@
 # Entorno local para bloques de Frontify
 
-Entorno de desarrollo con React, Vite y pnpm para previsualizar custom blocks de Frontify en el navegador con datos ficticios, y para prepararlos y subirlos a Frontify con el CLI oficial.
+Entorno de desarrollo con React, Vite y npm para previsualizar custom blocks de Frontify en el navegador con datos ficticios, y para prepararlos y subirlos a Frontify con el CLI oficial.
 
 ## Requisitos
 
-- Node.js >= 22.12 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
-- pnpm 9.15.4 (`corepack enable` o `npm i -g pnpm@9.15.4`).
+- Node.js >= 22 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
+- npm 11 (incluido con Node 26; comprueba con `npm -v`).
 
 ## Primeros pasos
 
 ```bash
-pnpm install
-pnpm preview    # sandbox en http://localhost:5173
+npm install
+npm run preview    # sandbox en http://localhost:5173
 ```
 
-`pnpm preview` arranca el servidor de desarrollo de Vite con `preview/vite.config.ts`, que sirve `sandbox/` en http://localhost:5173 con recarga automática.
+`npm run preview` arranca el servidor de desarrollo de Vite con `preview/vite.config.ts`, que sirve `sandbox/` en http://localhost:5173 con recarga automática.
 
 ## Scripts
 
 | Comando                  | Qué hace                                                        |
 | ------------------------ | --------------------------------------------------------------- |
-| `pnpm login`             | Inicia sesión en tu instancia de Frontify (CLI oficial)         |
-| `pnpm serve`             | Sirve el bloque con el CLI oficial                              |
-| `pnpm preview`           | Sandbox local con datos ficticios en http://localhost:5173     |
-| `pnpm verify-manifest`   | Verifica `manifest.json` contra la instancia de Frontify        |
-| `pnpm deploy`            | Sube el bloque a Frontify con el CLI oficial                    |
-| `pnpm publish`           | Publica la app en el marketplace (disponibilidad `PRIVATE`)     |
-| `pnpm typecheck`         | Comprueba tipos con TypeScript sin generar build                |
+| `npm run login`             | Inicia sesión en tu instancia de Frontify (CLI oficial)         |
+| `npm run serve`             | Sirve el bloque con el CLI oficial                              |
+| `npm run preview`           | Sandbox local con datos ficticios en http://localhost:5173     |
+| `npm run verify-manifest`   | Verifica `manifest.json` contra la instancia de Frontify        |
+| `npm run deploy`            | Sube el bloque a Frontify con el CLI oficial                    |
+| `npm run publish`           | Publica la app en el marketplace (disponibilidad `PRIVATE`)     |
+| `npm run typecheck`         | Comprueba tipos con TypeScript sin generar build                |
 
 Para comprobar el build de producción manualmente:
 
 ```bash
-pnpm exec vite build --config preview/vite.config.ts
+npx vite build --config preview/vite.config.ts
 ```
 
 ## Estructura
@@ -67,7 +67,7 @@ El sandbox detecta los bloques automáticamente y no hay que tocar `sandbox/main
 | Datos         | `mock.json` vía `withAppBridgeBlockStubs` (solo sandbox)  | Datos reales de la instancia a través de `appBridge`  |
 | Configuración | Valores de `mock.json`                                    | Ajustes que el usuario define en el editor de Frontify |
 | Renderizado   | Sandbox de Vite                                           | Runtime de Frontify                                   |
-| Autenticación | No necesaria                                              | `pnpm login` o token con `--token` al hacer deploy    |
+| Autenticación | No necesaria                                              | `npm run login` o token con `--token` al hacer deploy    |
 | Código de pruebas | Solo en `sandbox/` y `mock.json`                      | Nunca debe incluirse en el bloque                     |
 
 Puntos a tener en cuenta:
@@ -78,20 +78,20 @@ Puntos a tener en cuenta:
 
 Pasos. Marca cada uno al completarlo:
 
-- [ ] Node >= 22.12 activo (`node -v`; el repo usa v26 con `.nvmrc`).
-- [ ] `pnpm install` terminado sin errores.
-- [ ] `pnpm typecheck` termina sin errores.
-- [ ] Has iniciado sesión: `pnpm login` y pon la URL de tu instancia (ejemplo: `weare.frontify.com`).
+- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
+- [ ] `npm install` terminado sin errores.
+- [ ] `npm run typecheck` termina sin errores.
+- [ ] Has iniciado sesión: `npm run login` y pon la URL de tu instancia (ejemplo: `weare.frontify.com`).
 - [ ] Has revisado `manifest.json` y sustituido `<Your app ID>` por el identificador real de tu app.
-- [ ] Has probado el bloque con `pnpm serve` y lo ves bien en Frontify.
-- [ ] Ejecutas `pnpm deploy`.
+- [ ] Has probado el bloque con `npm run serve` y lo ves bien en Frontify.
+- [ ] Ejecutas `npm run deploy`.
 
 ## Checklist al terminar de trabajar en local
 
 Antes de dar el trabajo por terminado o de subir el bloque:
 
-- [ ] `pnpm typecheck` pasa sin errores.
-- [ ] La vista previa (`pnpm preview`) carga sin errores en consola.
+- [ ] `npm run typecheck` pasa sin errores.
+- [ ] La vista previa (`npm run preview`) carga sin errores en consola.
 - [ ] `mock.json` no contiene datos reales ni información confidencial.
 - [ ] No quedan `console.log`, `debugger` ni código de prueba en `blocks/`.
 - [ ] Los valores por defecto de `settings.ts` tienen sentido para cualquier usuario.
@@ -102,9 +102,9 @@ Antes de dar el trabajo por terminado o de subir el bloque:
 
 ## Notas
 
-- `package.json` mantiene la estructura del v1 corregido (nombre `inner-blocks`, `version` `1.0.0`, `description` vacía, `engines.node >=22.12` para Vite 8, scripts `login`, `serve`, `preview`, `verify-manifest`, `deploy`, `publish` y `typecheck`) con las dependencias vulnerables actualizadas: React `18.3.1`, TypeScript `^5.4.0`, Vite `^8.4.4`, `@frontify/frontify-cli` `6.5.1`, `@frontify/app-bridge` `^4.0.0`, `@frontify/guideline-blocks-settings` `^4.0.1`, `@frontify/fondue` `^14.0.0-rc.3` y `sinon` `^22`. Los overrides (`@udecode/plate-common`, `katex 0.19.1`, `zustand`, `slate`, `slate-react`, `slate-history`, `slate-hyperscript`) se declaran solo en `pnpm.overrides`, porque el proyecto usa únicamente pnpm.
-- Se corrigieron las erratas del v1 y se adaptaron rutas: `typescript` es `^5.4.0`, los scripts apuntan a `blocks/inner-blocks/src/index.ts`, y `preview` usa `preview/vite.config.ts` para servir `sandbox/`. No se incluyen ESLint, Prettier ni `@vitejs/plugin-react`; no existen `pnpm dev`, `pnpm build`, `pnpm lint` ni `pnpm check`.
-- **`pnpm audit` sin vulnerabilidades conocidas** con las versiones actuales (Vite `8.4.4`, `frontify-cli` `6.5.1`, `guideline-blocks-settings` `4.0.1`, `fondue` `14.0.0-rc.11`). No bajes estas versiones sin acordarlo; el servidor de `pnpm preview` sigue escuchando solo en `localhost` (`server.host` no está abierto en `preview/vite.config.ts`).
-- El comando correcto para el CLI actual (6.5.1) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
-- `pnpm preview` abre el sandbox con datos ficticios en `http://localhost:5173`. `pnpm serve` sirve el bloque con el CLI oficial, en `http://localhost:5600` (si el puerto está ocupado, usa el siguiente que indique la consola).
-- En `blocks/inner-blocks/src/Editors.tsx`, al elegir un activo de Frontify se usa `asset.previewUrl` como URL y `asset.alternativeText ?? asset.title` como texto alternativo.
+- `package.json` sigue el `package.json` v1 corregido: nombre `inner-block`, `version` `1.0.0`, `description` vacía, `engines.node >=22`, React `18.3.1`, TypeScript `^5.4.0`, Vite `^5.4.10`, `@frontify/frontify-cli` `6.2.6`, `@frontify/app-bridge` `^3.12.10`, `@frontify/guideline-blocks-settings` `2.1.11` y `sinon` `^21` (peer de app-bridge 3). Los overrides (`@udecode/plate-common`, `zustand`, `slate`) se aplican desde `overrides` (npm); el archivo conserva también `pnpm.overrides` y `resolutions` por compatibilidad, aunque npm los ignora.
+- Se corrigieron las erratas del v1 y se adaptaron rutas: `typescript` es `^5.4.0`, los scripts apuntan a `blocks/inner-blocks/src/index.ts`, y `preview` usa `preview/vite.config.ts` para servir `sandbox/`. No se incluyen ESLint, Prettier ni `@vitejs/plugin-react`; no existen los scripts `dev`, `build`, `lint` ni `check`.
+- **Avisos conocidos de `npm audit`**: las versiones del v1 arrastran vulnerabilidades en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y dependencias transitivas de `guideline-blocks-settings` 2.1.11). Se asumen de forma consciente para mantener la compatibilidad con el v1. No expongas el servidor de `npm run preview` fuera de `localhost` (`server.host` no está abierto en `preview/vite.config.ts`) y no lo publiques en redes no confiables. El bloque compilado no usa Vite ni el CLI en tiempo de ejecución.
+- El comando correcto para el CLI actual (6.2.6) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
+- `npm run preview` abre el sandbox con datos ficticios en `http://localhost:5173`. `npm run serve` sirve el bloque con el CLI oficial, en `http://localhost:5600` (si el puerto está ocupado, usa el siguiente que indique la consola).
+- En `blocks/inner-blocks/src/Editors.tsx`, al elegir un activo de Frontify se usa `asset.previewUrl` como URL y `asset.title` como texto alternativo: `Asset.alternativeText` no existe en `@frontify/app-bridge` 3.x.

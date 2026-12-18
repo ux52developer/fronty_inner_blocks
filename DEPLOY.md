@@ -4,15 +4,15 @@ Estas instrucciones son para subir el bloque de `blocks/inner-blocks` (o el que 
 
 ## Requisitos previos
 
-- [ ] Node >= 22.12 activo (`node -v`; el repo usa v26 con `.nvmrc`).
-- [ ] pnpm 9.15.4 instalado (`pnpm -v`).
+- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
+- [ ] npm 11 instalado (`npm -v`).
 - [ ] Acceso a tu instancia de Frontify (URL, por ejemplo `weare.frontify.com`) con permisos para crear o publicar apps.
 - [ ] El ID de tu app de Frontify. Debe tener exactamente 25 caracteres. Dónde aparece en la interfaz no está confirmado; búscalo en la sección de bloques o de apps de tu instancia.
 
 ## Paso 1: instalar dependencias
 
 ```bash
-pnpm install
+npm install
 ```
 
 ## Paso 2: configurar el ID de la app
@@ -30,7 +30,7 @@ El CLI valida que el ID tenga 25 caracteres. Si no los tiene, el deploy fallará
 ## Paso 3: iniciar sesión en Frontify
 
 ```bash
-pnpm login
+npm run login
 ```
 
 Introduce la URL de tu instancia cuando el CLI la pida (por ejemplo `weare.frontify.com`).
@@ -38,17 +38,17 @@ Introduce la URL de tu instancia cuando el CLI la pida (por ejemplo `weare.front
 ## Paso 4: probar el bloque con el servidor oficial
 
 ```bash
-pnpm serve
+npm run serve
 ```
 
 El servidor queda en `http://localhost:5600`. Esa URL solo responde `OK`: Frontify la carga desde su editor, no se abre en el navegador. Usa el editor de Frontify para comprobar que el bloque se ve y funciona.
 
-El sandbox local con datos ficticios sigue disponible con `pnpm preview` en `http://localhost:5173`.
+El sandbox local con datos ficticios sigue disponible con `npm run preview` en `http://localhost:5173`.
 
 ## Paso 5: comprobación previa
 
 ```bash
-pnpm typecheck
+npm run typecheck
 ```
 
 Debe terminar sin errores de tipos. Recuerda que ningún bloque debe importar `@frontify/app-bridge/testing`.
@@ -63,14 +63,14 @@ Debe terminar sin errores de tipos. Recuerda que ningún bloque debe importar `@
 ## Paso 7: subir el bloque
 
 ```bash
-pnpm deploy
+npm run deploy
 ```
 
 Si el login no funciona, el CLI acepta un token con `--token`. No lo pegues en el código ni en el README; si lo usas, guárdalo en `.env.local` (ya ignorado por Git).
 
 ## Problemas frecuentes
 
-- **Pide login o falla la autenticación:** repite `pnpm login` con la URL correcta de tu instancia.
+- **Pide login o falla la autenticación:** repite `npm run login` con la URL correcta de tu instancia.
 - **Error de `appId`:** revisa que `manifest.json` tenga el ID de tu app (25 caracteres) y no el texto de ejemplo.
 - **El bloque no aparece en Frontify:** revisa que el deploy haya terminado sin errores y que estés en la instancia correcta.
-- **`pnpm typecheck` falla:** corrige los errores que muestra antes de subir.
+- **`npm run typecheck` falla:** corrige los errores que muestra antes de subir.

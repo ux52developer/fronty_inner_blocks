@@ -499,7 +499,7 @@ function ImageSourceFields({ appBridge, value, onChange }: {
 
     const chooseAsset = () => openAssetChooser(([asset]) => {
         if (!asset) return;
-        onChange({ assetId: asset.id, url: asset.previewUrl, alt: asset.alternativeText ?? asset.title });
+        onChange({ assetId: asset.id, url: asset.previewUrl, alt: asset.title });
     }, {
         objectTypes: [AssetChooserObjectType.ImageVideo],
         multiSelection: false,
