@@ -2,24 +2,19 @@
   "name": "inner-blocks",
   "version": "1.0.0",
   "private": true,
+  "description": "",
   "type": "module",
-  "packageManager": "pnpm@9.15.4",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "check:mocks": "node scripts/check-mocks.mjs",
-    "check": "pnpm check:mocks && pnpm lint && pnpm build",
-    "cli:login": "frontify-cli login",
-    "cli:serve": "frontify-cli serve --entryPath blocks/inner-blocks/src/index.ts",
-    "cli:verify-manifest": "frontify-cli verify-manifest",
-    "cli:deploy": "frontify-cli deploy --entryPath blocks/inner-blocks/src/index.ts --appType=content-block",
-    "cli:publish": "frontify-cli publish --availability PRIVATE"
+    "login": "frontify-cli login",
+    "serve": "frontify-cli serve --entryPath blocks/inner-blocks/src/index.ts",
+    "preview": "vite --config preview/vite.config.ts",
+    "verify-manifest": "frontify-cli verify-manifest",
+    "deploy": "frontify-cli deploy --entryPath blocks/inner-blocks/src/index.ts --appType=content-block --noVerify",
+    "publish": "frontify-cli publish --availability PRIVATE",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@frontify/app-bridge": "^3.12.10",
@@ -28,40 +23,28 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@frontify/eslint-config-react": "1.0.16",
     "@frontify/frontify-cli": "6.2.6",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^10.12.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "globals": "^16.0.0",
-    "prettier": "^3.9.10",
-    "sinon": "^21",
     "terser": "^5.51.2",
     "typescript": "^5.4.0",
-    "typescript-eslint": "^8.18.0",
     "vite": "^5.4.10"
-  },
-  "pnpm": {
-    "overrides": {
-      "@udecode/plate-common": "36.5.9",
-      "katex": "0.19.1",
-      "zustand": "4.5.7",
-      "slate": "0.126.2"
-    }
   },
   "overrides": {
     "@udecode/plate-common": "36.5.9",
-    "katex": "0.19.1",
     "zustand": "4.5.7",
     "slate": "0.126.2"
   },
   "resolutions": {
     "@udecode/plate-common": "36.5.9",
-    "katex": "0.19.1",
     "zustand": "4.5.7",
     "slate": "0.126.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "@udecode/plate-common": "36.5.9",
+      "zustand": "4.5.7",
+      "slate": "0.126.2"
+    }
   }
 }

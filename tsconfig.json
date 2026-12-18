@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": ["vite/client"]
   },
-  "include": ["sandbox", "blocks", "vite.config.ts", "eslint.config.js"]
+  "include": ["sandbox", "blocks", "preview"]
 }

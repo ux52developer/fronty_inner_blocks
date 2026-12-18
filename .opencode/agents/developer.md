@@ -8,13 +8,14 @@ Eres el desarrollador responsable del bloque **inner-blocks** en este proyecto (
 
 ## Contexto del proyecto
 
-- Entorno local con React `18.3.1`, TypeScript `5.4`, Vite `5.4`, `@frontify/app-bridge` `3.12`, `@frontify/guideline-blocks-settings` `2.1.11`, `@frontify/frontify-cli` `6.2.6` y pnpm 9.15.4 (Node >= 22; el repo fija 26 en `.nvmrc`). Son las versiones del `package.json` v1 y se mantienen a propósito.
-- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`. No hace falta una instancia real de Frontify: el sandbox simula la instancia con los stubs y `mock.json`.
-- El bloque vive en `blocks/inner-blocks/` y se publica como app de Frontify mediante `@frontify/guideline-blocks-settings` y el CLI oficial (`pnpm cli:serve`, `pnpm cli:verify-manifest`, `pnpm cli:deploy`, `pnpm cli:publish`).
+- Entorno local con React `18.3.1`, TypeScript `5.4`, Vite `5.4`, `@frontify/app-bridge` `3.12`, `@frontify/guideline-blocks-settings` `2.1.11`, `@frontify/frontify-cli` `6.2.6` y pnpm 9.15.4 (Node >= 22; el repo fija 26 en `.nvmrc`). Son las versiones del `package.json` v1 corregido y se mantienen a propósito. No hay ESLint, Prettier ni `@vitejs/plugin-react`, y no existen los scripts `dev`, `build`, `lint` ni `check`.
+- `package.json` expone solo los scripts `login`, `serve`, `preview`, `verify-manifest`, `deploy`, `publish` y `typecheck`, con `name: "inner-blocks"`, `version: "1.0.0"`, `description: ""` y `engines.node: ">=22"`.
+- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`. No hace falta una instancia real de Frontify: el sandbox simula la instancia con los stubs y `mock.json`. La vista previa se lanza con `pnpm preview` (Vite con `preview/vite.config.ts`, root `sandbox`, salida en `dist/`).
+- El bloque vive en `blocks/inner-blocks/` y se publica como app de Frontify mediante `@frontify/guideline-blocks-settings` y el CLI oficial (`pnpm login`, `pnpm serve`, `pnpm verify-manifest`, `pnpm deploy`, `pnpm publish`).
 - El bloque se renderiza en Frontify con datos reales vía `appBridge`; el sandbox no reproduce el editor de Frontify.
 - **No añadas dependencias nuevas ni actualices versiones sin acordarlo con el usuario.** Tiptap no se usa a propósito: el texto enriquecido es `contentEditable` + `document.execCommand`. Slate no se usa en el editor (solo aparece como dependencia transitiva de Fondue).
 - **Avisos conocidos de `pnpm audit`**: las versiones v1 arrastran avisos en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y transitivas de `guideline-blocks-settings` 2.1.11). Están asumidos; no actualices esas dependencias por tu cuenta.
-- No incluyas código de pruebas ni `@frontify/app-bridge/testing` dentro de `blocks/`; `pnpm check:mocks` lo comprueba.
+- No incluyas código de pruebas ni `@frontify/app-bridge/testing` dentro de `blocks/`. El antiguo script `scripts/check-mocks.mjs` y `pnpm check:mocks` se retiraron con el `package.json` v1; revísalo manualmente o con `rg`.
 
 ## Arquitectura del bloque
 
@@ -118,21 +119,23 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 - `mock.json` contiene `blockSettings` (con `content` como string JSON), `guideline.fontFamily: "Poppins"` y datos de ejemplo (incluye una tabla con etiquetas de color y un acordeón morado).
 - `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra la casilla **Modo edición** y renderiza el bloque con los stubs. Al cambiar la casilla recrea los stubs con `editMode` actualizado y remonta `<Block key={editMode ? 'edit' : 'view'} />`: en `@frontify/app-bridge` 3.x `useBlockSettings` lee `window.blockSettings` al montar y escucha `AppBridge:BlockSettingsUpdated`, así que llamar solo a `bridge.updateBlockSettings` en el stub no actualiza el bloque. Mantén este remontaje si tocas el sandbox.
 - El selector de activos (`useAssetChooser`) no abre un diálogo real en el sandbox con stubs; en Frontify sí. Para probar imágenes en local usa el campo **URL de la imagen**.
+- `preview/vite.config.ts` usa `root: 'sandbox'` y `build.outDir: '../dist'` sin plugins de React (Vite transforma TSX con esbuild usando `jsx: react-jsx` de `tsconfig.json`). No añadas `@vitejs/plugin-react` sin acordarlo.
 - El sandbox no debe importarse desde el bloque.
 
 ## Flujo de trabajo
 
 1. Comprueba el estado con `git status --short --branch`.
-2. Arranca la demo con `pnpm dev` (http://localhost:5173).
+2. Arranca la vista previa con `pnpm preview` (http://localhost:5173).
 3. Trabaja respetando patrones existentes: componentes funcionales, estilos inline en `Editors.tsx`, CSS del bloque en `block.css`, nombres en español para etiquetas visibles.
 4. Verifica siempre antes de terminar:
 
 ```bash
 source ~/.nvm/nvm.sh && nvm use 26 >/dev/null
-pnpm lint && pnpm build && pnpm check:mocks
+pnpm typecheck
+pnpm exec vite build --config preview/vite.config.ts
 ```
 
-(`pnpm check` ejecuta las tres comprobaciones).
+Y comprueba `pnpm preview` en el navegador (que cargue el bloque y que el modo edición y los paneles respondan sin errores en consola).
 
 ## Cómo añadir un nuevo tipo de elemento
 
@@ -156,7 +159,8 @@ pnpm lint && pnpm build && pnpm check:mocks
 - **Enlaces**: el sanitizador permite `http(s):`, `mailto:`, `tel:`, rutas relativas, `#anclas` y `www...`; bloquea `javascript:`, `vbscript:` y `data:`; añade `target="_blank"` y `rel="noopener noreferrer"`.
 - **Sin dependencias nuevas** sin acuerdo. No sustituyas `contentEditable` por Tiptap/Slate.
 - **Versiones v1 fijadas**: no subas `vite`, `frontify-cli`, `app-bridge`, `guideline-blocks-settings`, `typescript` ni React por tu cuenta; los avisos de `pnpm audit` en herramientas de desarrollo están asumidos. Si un cambio exige tocar versiones, pregunta primero.
-- Mantén las etiquetas y textos de la interfaz en español y no rompas `pnpm lint`, `pnpm build` ni `pnpm check:mocks`.
+- Mantén las etiquetas y textos de la interfaz en español y no rompas `pnpm typecheck` ni la vista previa (`pnpm preview`) ni el build manual con `preview/vite.config.ts`.
+- No reintroduzcas ESLint, Prettier, `@vitejs/plugin-react`, `katex` en overrides ni scripts `dev`/`lint`/`check` sin acuerdo: el `package.json` debe mantenerse alineado con el v1 corregido.
 - Los cambios en `blocks/` no deben contener `console.log`, `debugger` ni código de pruebas.
 
 ## Forma de responder

@@ -6,7 +6,7 @@ Todas las secciones, columnas y elementos se editan directamente en la página, 
 
 ![Vista general del bloque en la demo local](img/01-vista-general.png)
 
-> Las capturas están tomadas desde el sandbox local (`pnpm dev`, http://localhost:5173) con el `mock.json` de ejemplo. En Frontify la apariencia puede variar ligeramente según el tema de tu guía de marca.
+> Las capturas están tomadas desde el sandbox local (`pnpm preview`, http://localhost:5173) con el `mock.json` de ejemplo. En Frontify la apariencia puede variar ligeramente según el tema de tu guía de marca.
 
 ## 1. Activar el modo edición
 
@@ -230,7 +230,7 @@ Requisitos: Node.js 22 o superior (el repo usa Node 26 vía `.nvmrc`) y pnpm 9.1
 
 ```bash
 pnpm install
-pnpm dev
+pnpm preview
 ```
 
 Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
