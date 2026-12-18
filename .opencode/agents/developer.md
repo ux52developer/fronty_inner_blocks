@@ -52,12 +52,12 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 - Usa `useBlockSettings<Partial<BlockSettings>>(appBridge)`. `content` es un JSON `{ columns: Column[] }`; `save(columns)` lo serializa con `setSettings`.
 - Estado local: `openColumnId`, `openElementId`, `copiedElement`.
 - `editMode = settings.editMode !== false`.
-- Renderiza `.csb-root` con ancho máximo/padding/fondo de sección, el botón **Añadir columna** (icono `columnAdd`) y `.csb-section` con las columnas en flex-wrap.
-- Estilos de columna: `columnStyle(style)` (fondo, padding, margen, borde, radio, `justifyContent` según `verticalAlign`, variable CSS `--csb-mobile-order`). El ancho usa `flex: width 1 calc((width/total)*100% - gap)`.
-- `visibilityClass(style, editMode)`: las clases `csb-hide-desktop`/`csb-hide-mobile` solo se aplican si `editMode` está desactivado (en edición las columnas ocultas siguen visibles).
+- Renderiza `.ib-root` con ancho máximo/padding/fondo de sección, el botón **Añadir columna** (icono `columnAdd`) y `.ib-section` con las columnas en flex-wrap.
+- Estilos de columna: `columnStyle(style)` (fondo, padding, margen, borde, radio, `justifyContent` según `verticalAlign`, variable CSS `--ib-mobile-order`). El ancho usa `flex: width 1 calc((width/total)*100% - gap)`.
+- `visibilityClass(style, editMode)`: las clases `ib-hide-desktop`/`ib-hide-mobile` solo se aplican si `editMode` está desactivado (en edición las columnas ocultas siguen visibles).
 - Herramientas de columna: eliminar (si hay >1 columna) y configurar (`openColumnId`).
-- Cada elemento se envuelve en `.csb-element`, con `ElementToolbar` en modo edición y `ElementView` dentro de `.csb-element-body`.
-- Los estilos comunes del elemento (`background`, `padding`, `borderRadius`, `overflow: hidden` si hay radio) se aplican en `.csb-element-body` **excepto para `accordion`**, que los aplica en su `<summary>`.
+- Cada elemento se envuelve en `.ib-element`, con `ElementToolbar` en modo edición y `ElementView` dentro de `.ib-element-body`.
+- Los estilos comunes del elemento (`background`, `padding`, `borderRadius`, `overflow: hidden` si hay radio) se aplican en `.ib-element-body` **excepto para `accordion`**, que los aplica en su `<summary>`.
 - Callbacks de toolbar:
   - `onCopy`: guarda `element` en `copiedElement`.
   - `onPaste`: clona el elemento copiado y lo inserta **justo antes** del elemento actual (encima).
@@ -68,7 +68,7 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 ### `Elements.tsx`
 
 - `ElementView({ element })`: `switch` por `element.type` con el render de cada uno:
-  - `heading` (h1–h6), `text` (HTML sanitizado), `image`, `button`, `divider`, `quote`, `video` (usa `videoEmbedUrl`), `accordion` (`<details class="csb-accordion">` con chevron SVG a la derecha), `spacer`, `table`, `icon`, `tabs` (`TabsView`), `card` (`CardView`).
+  - `heading` (h1–h6), `text` (HTML sanitizado), `image`, `button`, `divider`, `quote`, `video` (usa `videoEmbedUrl`), `accordion` (`<details class="ib-accordion">` con chevron SVG a la derecha), `spacer`, `table`, `icon`, `tabs` (`TabsView`), `card` (`CardView`).
 - `TabsView`: estado local `active`; cabecera `role="tablist"` con scroll horizontal y línea activa; panel con `sanitizeHtml`. No hay gestión de teclado ni ids ARIA.
 - `CardView`: imagen opcional, título, texto y botón enlazado; la alineación se aplica al contenido y al botón.
 - `buttonStyle(element)`: botón sólido u outline con borde de 2px, padding `12px 24px`, radio configurable.
@@ -89,9 +89,9 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 - Iconos SVG de acciones (`actionIconPaths`) y del editor enriquecido (`richTextIconPaths`).
 - `IconButton`: botón redondo con `aria-label`, `data-tooltip` (opcional) y estado `expanded`/`disabled`/`inverse`.
 - Campos de formulario: `Field`, `TextField`, `TextAreaField`, `CheckboxField`, `SelectField`, `AlignField`, `RichTextField`.
-  - `Field`: etiqueta + control; aplica clases de ancho (`csb-field--full` para Título/Enlace o `full`, `csb-field--quarter` para etiquetas que empiezan por Alineación/Color/Padding/Radio). Soporta `action` (nodo a la derecha de la etiqueta) y `hideLabel`.
+  - `Field`: etiqueta + control; aplica clases de ancho (`ib-field--full` para Título/Enlace o `full`, `ib-field--quarter` para etiquetas que empiezan por Alineación/Color/Padding/Radio). Soporta `action` (nodo a la derecha de la etiqueta) y `hideLabel`.
   - `fieldStyle`: inputs compactos con `fontSize: 10`, `padding: '7px 8px'`, `minHeight: 32`, `width: '100%'`. No cambies estas medidas sin revisar el resto de paneles.
-  - `AlignField`: botones de icono redondos con tooltip y clase activa `csb-rte-button--active`.
+  - `AlignField`: botones de icono redondos con tooltip y clase activa `ib-rte-button--active`.
   - `RichTextField`: editor `contentEditable` con `document.execCommand` (`styleWithCSS`), barra con negrita, cursiva, subrayado, listas, enlace (prompt de URL), alineación izquierda/centro/derecha, selector de color circular, desplegable de tamaño (60px de ancho) y botón de HTML que abre un `<textarea>` con **Aplicar HTML**/**Cancelar**. Guarda selección con `Range` para no perderla al pulsar botones. Sanitiza en `commit` (blur) y al aplicar HTML.
 - `ImageSourceFields`: usa `useAssetChooser(appBridge)` con `AssetChooserObjectType.ImageVideo` para elegir imagen de Frontify; también acepta URL y texto alternativo. El campo URL oculta la etiqueta y usa placeholder.
 - Editores por elemento:
@@ -101,16 +101,16 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 - `ElementPanel`: panel flotante con cabecera `Configuración de <elemento>`, campos del `ElementFields`, campos comunes (`background`, `padding`, `radius`; en acordeón con etiqueta "(cabecera)") y botón de cerrar sin tooltip.
 - `ColumnEditor`: panel flotante con **Proporción**, **Fondo**, **Padding**, **Margen**, **Color del borde**, **Grosor del borde**, **Radio de esquina**, **Alineación vertical**, **Orden en móvil**, checkboxes de ocultar y la rejilla de botones **Añadir elemento**.
 - `usePanelDrag`: arrastre por la cabecera con Pointer Events y `setPointerCapture`; aplica `transform: translate(...)`.
-- `usePanelMinWidth`: observa el ancho de `.csb-root` con `ResizeObserver` y fija el ancho mínimo del panel al 50%.
+- `usePanelMinWidth`: observa el ancho de `.ib-root` con `ResizeObserver` y fija el ancho mínimo del panel al 50%.
 - Los paneles usan `position: absolute` y `resize: both` desde CSS; no los conviertas en modales ni los saques del flujo del bloque.
 
 ### `block.css`
 
 - Variables de tema de Frontify: `--f-theme-settings-body-font-family`, `heading1..4-font-family`, `quote-font-family`, color y tamaño de cuerpo.
-- Estilos de UI de edición: `.csb-rte-button` (28×28, radio 6), `.csb-rte-color` (circular), `.csb-icon-button` (redondo 28×28, variante `--inverse` morada), `.csb-add-element-button` (fondo negro, texto blanco semibold, radio 10).
+- Estilos de UI de edición: `.ib-rte-button` (28×28, radio 6), `.ib-rte-color` (circular), `.ib-icon-button` (redondo 28×28, variante `--inverse` morada), `.ib-add-element-button` (fondo negro, texto blanco semibold, radio 10).
 - Tooltips CSS con `data-tooltip` en `::after` (los botones de cerrar no llevan tooltip).
-- `.csb-section` flex-wrap; `.csb-column` flex column con `gap: 12px`; `.csb-column-tools` y `.csb-element-toolbar` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
-- `.csb-accordion > summary` flex con chevron a la derecha y rotación con `[open]`.
+- `.ib-section` flex-wrap; `.ib-column` flex column con `gap: 12px`; `.ib-column-tools` y `.ib-element-toolbar` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
+- `.ib-accordion > summary` flex con chevron a la derecha y rotación con `[open]`.
 
 ### `mock.json` y `sandbox/`
 
@@ -144,7 +144,7 @@ pnpm lint && pnpm build && pnpm check:mocks
 
 ## Reglas y trampas conocidas
 
-- **Acordeón**: `background`, `padding` y `radius` se aplican solo a `<summary>`, no al wrapper `.csb-element-body`. Mantén el chevron a la derecha.
+- **Acordeón**: `background`, `padding` y `radius` se aplican solo a `<summary>`, no al wrapper `.ib-element-body`. Mantén el chevron a la derecha.
 - **Icono**: el icono es siempre cuadrado con `element.size`. `fill` activa `iconBackground` e `iconRadius` (la insignia); `background`/`padding`/`radius` comunes van al wrapper del elemento. La alineación se coloca después de **Radio del icono** en el panel.
 - **Pestañas**: el botón de eliminar pestaña va en la línea de la etiqueta del título (prop `action` de `TextField`), no al lado del input. El contenido lleva su propia etiqueta "Contenido" y ocupa el 100%. Máximo 6 pestañas.
 - **Tabla**: las celdas se editan como HTML y se renderizan con `sanitizeHtml`; tanto `th` como `td` son HTML. `Quitar columna` elimina la última columna de todas las filas y se deshabilita con una sola columna.

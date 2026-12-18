@@ -33,19 +33,19 @@ function columnStyle(style: ColumnStyle): CSSProperties {
             : undefined,
         borderRadius: style.radius || undefined,
         justifyContent: justifyByAlign[style.verticalAlign],
-        '--csb-mobile-order': style.mobileOrder || undefined,
+        '--ib-mobile-order': style.mobileOrder || undefined,
     } as CSSProperties;
 }
 
 function visibilityClass(style: ColumnStyle, editMode: boolean): string {
     if (editMode) return '';
     return [
-        style.hideOnDesktop && 'csb-hide-desktop',
-        style.hideOnMobile && 'csb-hide-mobile',
+        style.hideOnDesktop && 'ib-hide-desktop',
+        style.hideOnMobile && 'ib-hide-mobile',
     ].filter(Boolean).join(' ');
 }
 
-export const CustomSectionsBlock: FC<BlockProps> = ({ appBridge }) => {
+export const InnerBlocks: FC<BlockProps> = ({ appBridge }) => {
     const [settings, setSettings] = useBlockSettings<Partial<BlockSettings>>(appBridge);
     const section = parseSection(settings.content);
     const editMode = settings.editMode !== false;
@@ -63,14 +63,14 @@ export const CustomSectionsBlock: FC<BlockProps> = ({ appBridge }) => {
     const totalWidth = section.columns.reduce((sum, column) => sum + column.width, 0) || 1;
 
     return (
-        <div className="csb-root" style={{
+        <div className="ib-root" style={{
             maxWidth: limitWidth ? '1200px' : undefined,
             margin: limitWidth ? '0 auto' : undefined,
             background: settings.background || undefined,
             padding: settings.padding || undefined,
         }}>
             {editMode && section.columns.length < MAX_COLUMNS && (
-                <div className="csb-section-actions">
+                <div className="ib-section-actions">
                     <IconButton
                         icon="columnAdd"
                         label="Añadir columna"
@@ -79,18 +79,18 @@ export const CustomSectionsBlock: FC<BlockProps> = ({ appBridge }) => {
                     />
                 </div>
             )}
-            <div className="csb-section" style={{ gap }}>
+            <div className="ib-section" style={{ gap }}>
                 {section.columns.map((column) => (
                     <div
                         key={column.id}
-                        className={['csb-column', visibilityClass(column.style, editMode)].filter(Boolean).join(' ')}
+                        className={['ib-column', visibilityClass(column.style, editMode)].filter(Boolean).join(' ')}
                         style={{
                             flex: `${column.width} 1 calc(${(column.width / totalWidth) * 100}% - ${gap})`,
                             ...columnStyle(column.style),
                         }}
                     >
                         {editMode && (
-                            <div className="csb-column-tools">
+                            <div className="ib-column-tools">
                                 {section.columns.length > 1 && (
                                     <IconButton
                                         icon="trash"
@@ -110,7 +110,7 @@ export const CustomSectionsBlock: FC<BlockProps> = ({ appBridge }) => {
                             </div>
                         )}
                         {column.elements.map((element, index) => (
-                            <div key={element.id} className="csb-element">
+                            <div key={element.id} className="ib-element">
                                 {editMode && (
                                     <ElementToolbar
                                         element={element}
@@ -146,7 +146,7 @@ export const CustomSectionsBlock: FC<BlockProps> = ({ appBridge }) => {
                                     />
                                 )}
                                 <div
-                                    className="csb-element-body"
+                                    className="ib-element-body"
                                     style={element.type === 'accordion' ? undefined : {
                                         background: element.background || undefined,
                                         padding: element.padding || undefined,
