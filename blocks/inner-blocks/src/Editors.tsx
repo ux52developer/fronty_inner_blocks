@@ -343,17 +343,29 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
     const applyFontSize = (nextSize: string) => {
         setFontSize(nextSize);
         restoreSelection();
-        withStyleCss();
+        document.execCommand('styleWithCSS', false, 'false');
         document.execCommand('fontSize', false, '7');
         const editor = editorRef.current;
         if (!editor) return;
+        const spans: HTMLSpanElement[] = [];
         for (const font of Array.from(editor.querySelectorAll('font[size="7"]'))) {
             const span = document.createElement('span');
             span.style.fontSize = nextSize;
             while (font.firstChild) span.appendChild(font.firstChild);
             font.replaceWith(span);
+            spans.push(span);
         }
-        saveSelection();
+        if (spans.length > 0) {
+            const range = document.createRange();
+            range.setStartBefore(spans[0]);
+            range.setEndAfter(spans[spans.length - 1]);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            savedRangeRef.current = range.cloneRange();
+        } else {
+            saveSelection();
+        }
     };
 
     const commit = () => {
