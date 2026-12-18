@@ -11,5 +11,9 @@ allowBuilds:
 # Keeps Fondue's rich text editor dependencies on compatible versions (npm and yarn read these from package.json).
 overrides:
     '@udecode/plate-common': 36.5.9
+    katex: 0.19.1
     zustand: 4.5.7
-    slate: 0.126.2
+    slate: 0.102.0
+    slate-history: 0.100.0
+    slate-hyperscript: 0.100.0
+    slate-react: 0.102.0

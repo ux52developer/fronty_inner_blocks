@@ -4,7 +4,7 @@ Entorno de desarrollo con React, Vite y pnpm para previsualizar custom blocks de
 
 ## Requisitos
 
-- Node.js >= 22 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
+- Node.js >= 22.12 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
 - pnpm 9.15.4 (`corepack enable` o `npm i -g pnpm@9.15.4`).
 
 ## Primeros pasos
@@ -78,7 +78,7 @@ Puntos a tener en cuenta:
 
 Pasos. Marca cada uno al completarlo:
 
-- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
+- [ ] Node >= 22.12 activo (`node -v`; el repo usa v26 con `.nvmrc`).
 - [ ] `pnpm install` terminado sin errores.
 - [ ] `pnpm typecheck` termina sin errores.
 - [ ] Has iniciado sesión: `pnpm login` y pon la URL de tu instancia (ejemplo: `weare.frontify.com`).
@@ -102,9 +102,9 @@ Antes de dar el trabajo por terminado o de subir el bloque:
 
 ## Notas
 
-- `package.json` sigue el `package.json` v1 corregido: nombre `inner-blocks`, `version` `1.0.0`, `description` vacía, `engines.node >=22`, React `18.3.1`, TypeScript `^5.4.0`, Vite `^5.4.10`, `@frontify/frontify-cli` `6.2.6`, `@frontify/app-bridge` `^3.12.10` y `@frontify/guideline-blocks-settings` `2.1.11`. Los overrides (`@udecode/plate-common`, `zustand`, `slate`) se declaran en `pnpm.overrides`, `overrides` y `resolutions` para pnpm, npm y Yarn.
+- `package.json` mantiene la estructura del v1 corregido (nombre `inner-blocks`, `version` `1.0.0`, `description` vacía, `engines.node >=22.12` para Vite 8, scripts `login`, `serve`, `preview`, `verify-manifest`, `deploy`, `publish` y `typecheck`) con las dependencias vulnerables actualizadas: React `18.3.1`, TypeScript `^5.4.0`, Vite `^8.4.4`, `@frontify/frontify-cli` `6.5.1`, `@frontify/app-bridge` `^4.0.0`, `@frontify/guideline-blocks-settings` `^4.0.1`, `@frontify/fondue` `^14.0.0-rc.3` y `sinon` `^22`. Los overrides (`@udecode/plate-common`, `katex 0.19.1`, `zustand`, `slate`, `slate-react`, `slate-history`, `slate-hyperscript`) se declaran en `pnpm.overrides`, `overrides` y `resolutions` para pnpm, npm y Yarn.
 - Se corrigieron las erratas del v1 y se adaptaron rutas: `typescript` es `^5.4.0`, los scripts apuntan a `blocks/inner-blocks/src/index.ts`, y `preview` usa `preview/vite.config.ts` para servir `sandbox/`. No se incluyen ESLint, Prettier ni `@vitejs/plugin-react`; no existen `pnpm dev`, `pnpm build`, `pnpm lint` ni `pnpm check`.
-- **Avisos conocidos de `pnpm audit`**: las versiones del v1 arrastran vulnerabilidades en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y dependencias transitivas de `guideline-blocks-settings` 2.1.11). Se asumen de forma consciente para mantener la compatibilidad con el v1. No expongas el servidor de `pnpm preview` fuera de `localhost` (`server.host` no está abierto en `preview/vite.config.ts`) y no lo publiques en redes no confiables. El bloque compilado no usa Vite ni el CLI en tiempo de ejecución.
-- El comando correcto para el CLI actual (6.2.6) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
+- **`pnpm audit` sin vulnerabilidades conocidas** con las versiones actuales (Vite `8.4.4`, `frontify-cli` `6.5.1`, `guideline-blocks-settings` `4.0.1`, `fondue` `14.0.0-rc.11`). No bajes estas versiones sin acordarlo; el servidor de `pnpm preview` sigue escuchando solo en `localhost` (`server.host` no está abierto en `preview/vite.config.ts`).
+- El comando correcto para el CLI actual (6.5.1) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
 - `pnpm preview` abre el sandbox con datos ficticios en `http://localhost:5173`. `pnpm serve` sirve el bloque con el CLI oficial, en `http://localhost:5600` (si el puerto está ocupado, usa el siguiente que indique la consola).
-- En `blocks/inner-blocks/src/Editors.tsx`, al elegir un activo de Frontify se usa `asset.previewUrl` como URL y `asset.title` como texto alternativo: `Asset.alternativeText` no existe en `@frontify/app-bridge` 3.x.
+- En `blocks/inner-blocks/src/Editors.tsx`, al elegir un activo de Frontify se usa `asset.previewUrl` como URL y `asset.alternativeText ?? asset.title` como texto alternativo.

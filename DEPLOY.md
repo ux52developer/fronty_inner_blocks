@@ -4,7 +4,7 @@ Estas instrucciones son para subir el bloque de `blocks/inner-blocks` (o el que 
 
 ## Requisitos previos
 
-- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
+- [ ] Node >= 22.12 activo (`node -v`; el repo usa v26 con `.nvmrc`).
 - [ ] pnpm 9.15.4 instalado (`pnpm -v`).
 - [ ] Acceso a tu instancia de Frontify (URL, por ejemplo `weare.frontify.com`) con permisos para crear o publicar apps.
 - [ ] El ID de tu app de Frontify. Debe tener exactamente 25 caracteres. Dónde aparece en la interfaz no está confirmado; búscalo en la sección de bloques o de apps de tu instancia.

@@ -226,7 +226,7 @@ El bloque usa las variables de tema de Frontify para la tipografía del cuerpo, 
 
 ## 9. Probar el bloque en local
 
-Requisitos: Node.js 22 o superior (el repo usa Node 26 vía `.nvmrc`) y pnpm 9.15.4.
+Requisitos: Node.js 22.12 o superior (el repo usa Node 26 vía `.nvmrc`) y pnpm 9.15.4.
 
 ```bash
 pnpm install
