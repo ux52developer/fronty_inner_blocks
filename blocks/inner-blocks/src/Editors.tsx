@@ -99,6 +99,8 @@ const richTextIconPaths = {
     alignCenter: 'M7 15v2h10v-2H7zm-4 6h18v-2H3v2zm0-8h18v-2H3v2zm4-6v2h10V7H7zM3 3v2h18V3H3z',
     alignRight: 'M3 21h18v-2H3v2zm6-4h12v-2H9v2zm-6-4h18v-2H3v2zm6-4h12V7H9v2zM3 3v2h18V3H3z',
     html: 'M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
+    check: 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+    close: 'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
 } as const;
 
 type RichTextIconName = keyof typeof richTextIconPaths;
@@ -479,15 +481,28 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         }}
                     />
                     <div style={{ display: 'flex', gap: 4 }}>
-                        <button type="button" onClick={toggleHtml}>Aplicar HTML</button>
                         <button
                             type="button"
+                            className="ib-rte-button"
+                            aria-label="Aplicar HTML"
+                            data-tooltip="Aplicar HTML"
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={toggleHtml}
+                        >
+                            <RichTextIcon name="check" />
+                        </button>
+                        <button
+                            type="button"
+                            className="ib-rte-button"
+                            aria-label="Cancelar"
+                            data-tooltip="Cancelar"
+                            onMouseDown={(event) => event.preventDefault()}
                             onClick={() => {
                                 setHtmlDraft(sanitizeHtml(editorRef.current?.innerHTML ?? html));
                                 setShowHtml(false);
                             }}
                         >
-                            Cancelar
+                            <RichTextIcon name="close" />
                         </button>
                     </div>
                 </>
