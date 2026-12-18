@@ -1,5 +1,5 @@
 {
-  "name": "frontify-local-environment",
+  "name": "inner-blocks",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,8 +16,8 @@
     "check:mocks": "node scripts/check-mocks.mjs",
     "check": "pnpm check:mocks && pnpm lint && pnpm build",
     "cli:login": "frontify-cli login",
-    "cli:serve": "frontify-cli serve --entryPath blocks/custom-sections-block/src/index.ts",
-    "cli:deploy": "frontify-cli deploy --entryPath blocks/custom-sections-block/src/index.ts"
+    "cli:serve": "frontify-cli serve --entryPath blocks/inner-blocks/src/index.ts",
+    "cli:deploy": "frontify-cli deploy --entryPath blocks/inner-blocks/src/index.ts"
   },
   "dependencies": {
     "@frontify/app-bridge": "^4.0.0",

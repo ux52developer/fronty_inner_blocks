@@ -1,6 +1,6 @@
 # Instrucciones para subir un bloque a Frontify
 
-Estas instrucciones son para subir el bloque de `blocks/custom-sections-block` (o el que indiques) a tu instancia de Frontify con el CLI oficial.
+Estas instrucciones son para subir el bloque de `blocks/inner-blocks` (o el que indiques) a tu instancia de Frontify con el CLI oficial.
 
 ## Requisitos previos
 

@@ -1,6 +1,6 @@
 # Guía de usuario: bloque de secciones personalizadas
 
-El bloque **Secciones personalizadas** (`custom-sections-block`) sirve para construir secciones de contenido dentro de una página de Frontify. Cada sección se organiza en **columnas** (de 1 a 4) y cada columna contiene **elementos** de distintos tipos: títulos, textos enriquecidos, imágenes, botones, tablas, acordeones, pestañas, tarjetas, iconos, etc.
+El bloque **Secciones personalizadas** (`inner-blocks`) sirve para construir secciones de contenido dentro de una página de Frontify. Cada sección se organiza en **columnas** (de 1 a 4) y cada columna contiene **elementos** de distintos tipos: títulos, textos enriquecidos, imágenes, botones, tablas, acordeones, pestañas, tarjetas, iconos, etc.
 
 Todas las secciones, columnas y elementos se editan directamente en la página, sin tocar código.
 
@@ -233,7 +233,7 @@ pnpm install
 pnpm dev
 ```
 
-Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/custom-sections-block/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
 
 ## 10. Preguntas frecuentes
 

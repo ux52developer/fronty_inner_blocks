@@ -30,7 +30,7 @@ pnpm dev        # sandbox en http://localhost:5173
 
 ```
 blocks/
-  custom-sections-block/
+  inner-blocks/
     src/
       index.ts           # defineBlock({ block, settings }); es la entrada del CLI
       Block.tsx          # componente del bloque, recibe appBridge
@@ -46,9 +46,9 @@ manifest.json            # identificador de la app (appId) que usa el CLI
 
 ## Cómo crear un bloque nuevo
 
-1. Copia `blocks/custom-sections-block` y renómbrala en minúsculas, con guiones bajos si hace falta (por ejemplo `mi_bloque`).
+1. Copia `blocks/inner-blocks` y renómbrala en minúsculas, con guiones bajos si hace falta (por ejemplo `mi_bloque`).
 2. Edita `src/settings.ts`, `src/Block.tsx` y `mock.json` con los datos ficticios que necesite.
-3. Para subirlo, cambia `blocks/custom-sections-block/src/index.ts` en los scripts `cli:serve` y `cli:deploy` de `package.json` por la ruta de tu bloque.
+3. Para subirlo, cambia `blocks/inner-blocks/src/index.ts` en los scripts `cli:serve` y `cli:deploy` de `package.json` por la ruta de tu bloque.
 
 El sandbox detecta los bloques automáticamente y no hay que tocar `sandbox/main.tsx`.
 
