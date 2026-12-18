@@ -4,7 +4,7 @@ Entorno de desarrollo con React, Vite y npm para previsualizar custom blocks de 
 
 ## Requisitos
 
-- Node.js >= 22 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
+- Node.js >= 22.12.0 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
 - npm 11 (incluido con Node 26; comprueba con `npm -v`).
 
 ## Primeros pasos
@@ -78,7 +78,7 @@ Puntos a tener en cuenta:
 
 Pasos. Marca cada uno al completarlo:
 
-- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
+- [ ] Node >= 22.12.0 activo (`node -v`; el repo usa v26 con `.nvmrc`).
 - [ ] `npm install` terminado sin errores.
 - [ ] `npm run typecheck` termina sin errores.
 - [ ] Has iniciado sesión: `npm run login` y pon la URL de tu instancia (ejemplo: `weare.frontify.com`).
@@ -102,7 +102,7 @@ Antes de dar el trabajo por terminado o de subir el bloque:
 
 ## Notas
 
-- `package.json` sigue el `package.json` v1 corregido: nombre `inner-block`, `version` `1.0.0`, `description` vacía, `engines.node >=22`, React `18.3.1`, TypeScript `^5.4.0`, Vite `^5.4.10`, `@frontify/frontify-cli` `6.2.6`, `@frontify/app-bridge` `^3.12.10`, `@frontify/guideline-blocks-settings` `2.1.11` y `sinon` `^21` (peer de app-bridge 3). Los overrides (`@udecode/plate-common`, `zustand`, `slate`) se aplican desde `overrides` (npm); el archivo conserva también `pnpm.overrides` y `resolutions` por compatibilidad, aunque npm los ignora.
+- `package.json` sigue el `package.json` v1 corregido: nombre `inner-block`, `version` `1.0.0`, `description` vacía, `engines.node >=22.12.0`, React `18.3.1`, TypeScript `^5.4.0`, Vite `^5.4.10`, `@frontify/frontify-cli` `6.2.6`, `@frontify/app-bridge` `^3.12.10`, `@frontify/guideline-blocks-settings` `2.1.11` y `sinon` `^21` (peer de app-bridge 3). Los overrides (`@udecode/plate-common`, `zustand`, `slate`) se aplican desde `overrides` (npm); el archivo conserva también `pnpm.overrides` y `resolutions` por compatibilidad, aunque npm los ignora.
 - Se corrigieron las erratas del v1 y se adaptaron rutas: `typescript` es `^5.4.0`, los scripts apuntan a `blocks/inner-blocks/src/index.ts`, y `preview` usa `preview/vite.config.ts` para servir `sandbox/`. No se incluyen ESLint, Prettier ni `@vitejs/plugin-react`; no existen los scripts `dev`, `build`, `lint` ni `check`.
 - **Avisos conocidos de `npm audit`**: las versiones del v1 arrastran vulnerabilidades en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y dependencias transitivas de `guideline-blocks-settings` 2.1.11). Se asumen de forma consciente para mantener la compatibilidad con el v1. No expongas el servidor de `npm run preview` fuera de `localhost` (`server.host` no está abierto en `preview/vite.config.ts`) y no lo publiques en redes no confiables. El bloque compilado no usa Vite ni el CLI en tiempo de ejecución.
 - El comando correcto para el CLI actual (6.2.6) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
