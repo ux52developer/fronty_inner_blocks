@@ -34,7 +34,7 @@ blocks/inner-blocks/
 
 ### `settings.ts`
 
-Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`), `sectionWidth` (`full` | `max`), `gap`, `background`, `padding` y `content` (oculto, guarda el JSON de la sección).
+Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, `background`, `padding` y `content` (oculto, guarda el JSON de la sección).
 
 ### `model.ts`
 
@@ -53,7 +53,7 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 
 - Usa `useBlockSettings<Partial<BlockSettings>>(appBridge)`. `content` es un JSON `{ columns: Column[] }`; `save(columns)` lo serializa con `setSettings`.
 - Estado local: `openColumnId`, `openElementId`, `copiedElement`.
-- `editMode = settings.editMode !== false`.
+- `editMode = useEditorState(appBridge)`: Frontify indica si la página está en modo edición y el hook se actualiza en vivo al entrar o salir.
 - Renderiza `.ib-root` con ancho máximo/padding/fondo de sección, el botón **Añadir columna** (icono `columnAdd`) y `.ib-section` con las columnas en flex-wrap.
 - Estilos de columna: `columnStyle(style)` (fondo, padding, margen, borde, radio, `justifyContent` según `verticalAlign`, variable CSS `--ib-mobile-order`). El ancho usa `flex: width 1 calc((width/total)*100% - gap)`.
 - `visibilityClass(style, editMode)`: las clases `ib-hide-desktop`/`ib-hide-mobile` solo se aplican si `editMode` está desactivado (en edición las columnas ocultas siguen visibles).
@@ -117,7 +117,7 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 ### `mock.json` y `sandbox/`
 
 - `mock.json` contiene `blockSettings` (con `content` como string JSON), `guideline.fontFamily: "Poppins"` y datos de ejemplo (incluye una tabla con etiquetas de color y un acordeón morado).
-- `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra la casilla **Modo edición** y renderiza el bloque con los stubs. Al cambiar la casilla recrea los stubs con `editMode` actualizado y remonta `<Block key={editMode ? 'edit' : 'view'} />`: en `@frontify/app-bridge` 3.x `useBlockSettings` lee `window.blockSettings` al montar y escucha `AppBridge:BlockSettingsUpdated`, así que llamar solo a `bridge.updateBlockSettings` en el stub no actualiza el bloque. Mantén este remontaje si tocas el sandbox.
+- `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra un header negro y bajo con un toggle **Modo edición** y renderiza el bloque con los stubs. El toggle pasa `editorState` a `withAppBridgeBlockStubs` y remonta `<Block key={editMode ? 'edit' : 'view'} />`: `useEditorState` lee el estado del stub al montar y observa mutaciones de `document.body`, que el stub no provoca, así que el remontaje es lo que aplica el cambio en local. Mantén este remontaje si tocas el sandbox.
 - El selector de activos (`useAssetChooser`) no abre un diálogo real en el sandbox con stubs; en Frontify sí. Para probar imágenes en local usa el campo **URL de la imagen**.
 - `preview/vite.config.ts` usa `root: 'sandbox'` y `build.outDir: '../dist'` sin plugins de React (Vite transforma TSX con esbuild usando `jsx: react-jsx` de `tsconfig.json`). No añadas `@vitejs/plugin-react` sin acordarlo.
 - El sandbox no debe importarse desde el bloque.
@@ -154,7 +154,7 @@ Y comprueba `npm run preview` en el navegador (que cargue el bloque y que el mod
 - **Pestañas**: el botón de eliminar pestaña va en la línea de la etiqueta del título (prop `action` de `TextField`), no al lado del input. El contenido lleva su propia etiqueta "Contenido" y ocupa el 100%. Máximo 6 pestañas.
 - **Tabla**: las celdas se editan como HTML y se renderizan con `sanitizeHtml`; tanto `th` como `td` son HTML. `Quitar columna` elimina la última columna de todas las filas y se deshabilita con una sola columna.
 - **Copiar/pegar**: pegar inserta una copia encima del elemento pulsado; el botón de pegar aparece en todas las toolbars si `copiedElement` no es null.
-- **Visibilidad de columnas**: las clases de ocultar solo se aplican cuando `editMode` es false; no cambies esto o no se podrían editar columnas ocultas.
+- **Visibilidad de columnas**: las clases de ocultar solo se aplican cuando `editMode` es false (viene de `useEditorState`); no cambies esto o no se podrían editar columnas ocultas.
 - **Sanitizador**: no lo debilites ni lo rodees. Cualquier etiqueta o estilo nuevo debe añadirse a las listas blancas y seguir validándose con `CSS.supports` y `unsafeCssValue`.
 - **Enlaces**: el sanitizador permite `http(s):`, `mailto:`, `tel:`, rutas relativas, `#anclas` y `www...`; bloquea `javascript:`, `vbscript:` y `data:`; añade `target="_blank"` y `rel="noopener noreferrer"`.
 - **Sin dependencias nuevas** sin acuerdo. No sustituyas `contentEditable` por Tiptap/Slate.

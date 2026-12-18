@@ -10,10 +10,10 @@ Todas las secciones, columnas y elementos se editan directamente en la página, 
 
 ## 1. Activar el modo edición
 
-El bloque tiene un ajuste **Modo edición**:
+El bloque muestra las herramientas de edición solo cuando la página de Frontify está en modo edición (lo detecta con `useEditorState` de app-bridge):
 
-- En Frontify, actívalo o desactívalo en los ajustes del bloque.
-- En el sandbox local, usa la casilla **Modo edición (editMode en el JSON)**.
+- En Frontify, entra o sal en el modo edición de la página: las herramientas aparecen y desaparecen solas.
+- En el sandbox local, usa el toggle **Modo edición** del header negro.
 
 Con el modo edición activado aparecen las herramientas de edición: botones redondos sobre las columnas y sobre cada elemento, el botón para añadir columnas y los paneles de configuración.
 

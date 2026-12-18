@@ -8,12 +8,6 @@ const lengthRule = {
 export const settings = defineSettings({
     main: [
         {
-            id: 'editMode',
-            label: 'Modo edición',
-            type: 'switch',
-            defaultValue: true,
-        },
-        {
             id: 'sectionWidth',
             label: 'Ancho de la sección',
             type: 'dropdown',
