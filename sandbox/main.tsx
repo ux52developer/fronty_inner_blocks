@@ -1,4 +1,4 @@
-import { StrictMode, useMemo, useState, type ComponentType, type CSSProperties } from 'react';
+import { StrictMode, useMemo, useRef, useState, type ComponentType, type CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 import { withAppBridgeBlockStubs } from '@frontify/app-bridge/testing';
 import type { BlockProps } from '@frontify/guideline-blocks-settings';
@@ -54,11 +54,20 @@ function EditModeToggle({ checked, onChange }: { checked: boolean; onChange: (ch
 
 function Preview({ name, block, mock }: { name: string; block: ComponentType<BlockProps>; mock: Record<string, unknown> }) {
   const [editMode, setEditMode] = useState(true);
+  // Ajustes editados en esta sesión: se conservan al recrear el stub (cambio de modo).
+  const sessionSettings = useRef<Record<string, unknown>>({});
 
-  const [Block] = useMemo(
-    () => withAppBridgeBlockStubs(block, { ...mock, editorState: editMode }),
-    [block, mock, editMode],
-  );
+  const [Block] = useMemo(() => {
+    const [Component, stub] = withAppBridgeBlockStubs(block, {
+      ...mock,
+      blockSettings: { ...(mock.blockSettings as Record<string, unknown> | undefined), ...sessionSettings.current },
+      editorState: editMode,
+    });
+    stub.context('settings').subscribe((settings: Record<string, unknown>) => {
+      sessionSettings.current = { ...settings };
+    });
+    return [Component];
+  }, [block, mock, editMode]);
 
   const guidelineFont = (mock.guideline as { fontFamily?: string } | undefined)?.fontFamily;
   const themeStyle = guidelineFont
