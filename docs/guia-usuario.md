@@ -226,21 +226,21 @@ El bloque usa las variables de tema de Frontify para la tipografía del cuerpo, 
 
 ## 9. Probar el bloque en local
 
-Requisitos: Node.js 22 o superior (el repo usa Node 26 vía `.nvmrc`) y npm 11 (incluido con Node 26).
+Requisitos: Node.js 22.12 o superior (el repo usa Node 26 vía `.nvmrc`) y npm 11 (incluido con Node 26).
 
 ```bash
 npm install
 npm run preview
 ```
 
-Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa el toggle **Modo edición** del header para alternar entre la vista de visitante y la vista de edición.
 
-En el sandbox local la instancia de Frontify está simulada con stubs y datos ficticios: los cambios que hagas en la página no se guardan en un servidor y al alternar **Modo edición** se vuelve a cargar el contenido de ejemplo. El botón **Elegir imagen de Frontify** no abre el selector real de activos en el sandbox; para probar imágenes en local usa el campo **URL de la imagen**. En Frontify ambos funcionan con la instancia real.
+En el sandbox local la instancia de Frontify está simulada con stubs y datos ficticios: los cambios que hagas no se guardan en un servidor, pero se conservan durante la sesión aunque alternes **Modo edición**; al recargar la página se vuelve al contenido de ejemplo de `mock.json`. El botón **Elegir imagen de Frontify** no abre el selector real de activos en el sandbox; para probar imágenes en local usa el campo **URL de la imagen**. En Frontify ambos funcionan con la instancia real.
 
 ## 10. Preguntas frecuentes
 
 **¿Por qué no veo las herramientas de edición?**
-Comprueba que **Modo edición** esté activado en los ajustes del bloque (o en la casilla del sandbox).
+Activa el toggle **Modo edición** del header del sandbox. En Frontify, entra en el modo edición de la página: el bloque lo detecta automáticamente.
 
 **¿Cómo muevo un elemento a otra columna?**
 Cópialo con la herramienta de copiar y pégalo desde cualquier elemento de la otra columna; se insertará encima de ese elemento.
