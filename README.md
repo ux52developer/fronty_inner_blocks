@@ -4,7 +4,7 @@ Entorno de desarrollo con React, Vite y pnpm para previsualizar custom blocks de
 
 ## Requisitos
 
-- Node.js 26 (ver `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
+- Node.js >= 22 (el repo fija Node 26 en `.nvmrc`). Con nvm: `nvm install 26 && nvm use 26`.
 - pnpm 9.15.4 (ver `packageManager` en `package.json`). Con corepack: `corepack enable`.
 
 ## Primeros pasos
@@ -18,13 +18,17 @@ pnpm dev        # sandbox en http://localhost:5173
 
 | Comando             | Qué hace                                                        |
 | ------------------- | --------------------------------------------------------------- |
-| `pnpm dev`          | Sandbox local con recarga automática                            |
-| `pnpm build`        | Comprueba tipos con TypeScript y genera `dist/`                 |
-| `pnpm lint`         | Revisa el código con ESLint                                     |
-| `pnpm check`        | Ejecuta `check:mocks`, `lint` y `build` (comprobación previa)  |
-| `pnpm cli:login`    | Inicia sesión en tu instancia de Frontify (CLI oficial)         |
-| `pnpm cli:serve`    | Sirve el bloque con el CLI oficial                              |
-| `pnpm cli:deploy`   | Sube el bloque a Frontify con el CLI oficial                    |
+| `pnpm dev`               | Sandbox local con recarga automática                            |
+| `pnpm build`             | Comprueba tipos con TypeScript y genera `dist/`                 |
+| `pnpm lint`              | Revisa el código con ESLint                                     |
+| `pnpm typecheck`         | Comprueba tipos con TypeScript sin generar build                |
+| `pnpm preview`           | Sirve el build de `dist/`                                       |
+| `pnpm check`             | Ejecuta `check:mocks`, `lint` y `build` (comprobación previa)  |
+| `pnpm cli:login`         | Inicia sesión en tu instancia de Frontify (CLI oficial)         |
+| `pnpm cli:serve`         | Sirve el bloque con el CLI oficial                              |
+| `pnpm cli:verify-manifest` | Verifica `manifest.json` contra la instancia de Frontify      |
+| `pnpm cli:deploy`        | Sube el bloque a Frontify con el CLI oficial                    |
+| `pnpm cli:publish`       | Publica la app en el marketplace (disponibilidad `PRIVATE`)     |
 
 ## Estructura
 
@@ -70,7 +74,7 @@ Puntos a tener en cuenta:
 
 Pasos. Marca cada uno al completarlo:
 
-- [ ] Node 26 activo (`node -v` muestra v26).
+- [ ] Node >= 22 activo (`node -v`; el repo usa v26 con `.nvmrc`).
 - [ ] `pnpm install` terminado sin errores.
 - [ ] `pnpm check` termina sin errores.
 - [ ] Has iniciado sesión: `pnpm cli:login` y pon la URL de tu instancia (ejemplo: `weare.frontify.com`).
@@ -93,6 +97,8 @@ Antes de dar el trabajo por terminado o de subir el bloque:
 
 ## Notas
 
-- Las peer dependencies de `@frontify/fondue` y de Slate muestran avisos al instalar. El build funciona con las versiones fijadas en `package.json` y `pnpm-workspace.yaml`; no las cambies sin volver a ejecutar `pnpm build`.
-- El comando correcto para el CLI actual (6.5.1) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos, incluido el README del repositorio del CLI, muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
+- Versiones heredadas del `package.json` v1: React `18.3.1`, TypeScript `^5.4.0`, Vite `^5.4.10`, `@frontify/frontify-cli` `6.2.6`, `@frontify/app-bridge` `^3.12.10` y `@frontify/guideline-blocks-settings` `2.1.11`. Los overrides se declaran en `pnpm.overrides`, `overrides` y `resolutions` para que funcionen con pnpm, npm y Yarn; `katex` se mantiene en `0.19.1` por la alerta de seguridad.
+- **Avisos conocidos de `pnpm audit`**: las versiones del v1 arrastran vulnerabilidades en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y dependencias transitivas de `guideline-blocks-settings` 2.1.11). Se asumen de forma consciente para mantener la compatibilidad con el v1. No expongas `pnpm dev` fuera de `localhost` (`server.host` no está abierto en `vite.config.ts`) y no publiques el servidor de desarrollo en redes no confiables. El bloque compilado no usa Vite ni el CLI en tiempo de ejecución.
+- El comando correcto para el CLI actual (6.2.6) es `frontify-cli serve` (y `frontify-cli deploy`). Algunos ejemplos antiguos, incluido el README del repositorio del CLI, muestran `frontify-cli block serve`, que ya no existe. Usa siempre los scripts de `package.json`.
 - `pnpm dev` abre el sandbox con datos ficticios en `http://localhost:5173`. `pnpm cli:serve` sirve el bloque con el CLI oficial, en `http://localhost:5600` (si el puerto está ocupado, usa el siguiente que indique la consola).
+- En `blocks/inner-blocks/src/Editors.tsx`, al elegir un activo de Frontify se usa `asset.previewUrl` como URL y `asset.title` como texto alternativo: `Asset.alternativeText` no existe en `@frontify/app-bridge` 3.x.

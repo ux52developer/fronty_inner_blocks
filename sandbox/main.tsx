@@ -20,17 +20,16 @@ function Preview({ name, block, mock }: { name: string; block: ComponentType<Blo
   const initialEditMode = (mock.blockSettings as Record<string, unknown> | undefined)?.editMode !== false;
   const [editMode, setEditMode] = useState(initialEditMode);
 
-  const [Block, bridge] = useMemo(() => {
+  const [Block] = useMemo(() => {
     const settings = mock.blockSettings as Record<string, unknown> | undefined;
     return withAppBridgeBlockStubs(block, {
       ...mock,
-      blockSettings: { ...settings, editMode: initialEditMode },
+      blockSettings: { ...settings, editMode },
     });
-  }, [block, mock, initialEditMode]);
+  }, [block, mock, editMode]);
 
   const changeEditMode = (checked: boolean) => {
     setEditMode(checked);
-    void bridge.updateBlockSettings({ editMode: checked });
   };
 
   const guidelineFont = (mock.guideline as { fontFamily?: string } | undefined)?.fontFamily;
@@ -53,7 +52,7 @@ function Preview({ name, block, mock }: { name: string; block: ComponentType<Blo
         Modo edición (editMode en el JSON)
       </label>
       <div style={themeStyle}>
-        <Block />
+        <Block key={editMode ? 'edit' : 'view'} />
       </div>
     </section>
   );

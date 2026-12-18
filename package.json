@@ -1,11 +1,11 @@
 {
   "name": "inner-blocks",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.4",
   "engines": {
-    "node": ">=26"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "vite",
@@ -17,45 +17,51 @@
     "check": "pnpm check:mocks && pnpm lint && pnpm build",
     "cli:login": "frontify-cli login",
     "cli:serve": "frontify-cli serve --entryPath blocks/inner-blocks/src/index.ts",
-    "cli:deploy": "frontify-cli deploy --entryPath blocks/inner-blocks/src/index.ts"
+    "cli:verify-manifest": "frontify-cli verify-manifest",
+    "cli:deploy": "frontify-cli deploy --entryPath blocks/inner-blocks/src/index.ts --appType=content-block",
+    "cli:publish": "frontify-cli publish --availability PRIVATE"
   },
   "dependencies": {
-    "@frontify/app-bridge": "^4.0.0",
-    "@frontify/fondue": "^14.0.0-rc.3",
-    "@frontify/guideline-blocks-settings": "^4.0.0",
+    "@frontify/app-bridge": "^3.12.10",
+    "@frontify/guideline-blocks-settings": "2.1.11",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "slate": "0.102.0",
-    "slate-history": "0.100.0",
-    "slate-hyperscript": "0.100.0",
-    "slate-react": "0.102.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@frontify/eslint-config-react": "1.0.16",
-    "@frontify/frontify-cli": "^6.5.1",
-    "@types/react": "^18.3.31",
-    "@types/react-dom": "^18.3.7",
+    "@frontify/frontify-cli": "6.2.6",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^10.12.0",
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^16.0.0",
     "prettier": "^3.9.10",
-    "sinon": "^22",
+    "sinon": "^21",
     "terser": "^5.51.2",
-    "typescript": "^6.0.3",
+    "typescript": "^5.4.0",
     "typescript-eslint": "^8.18.0",
-    "vite": "^6.0.5"
+    "vite": "^5.4.10"
   },
   "pnpm": {
     "overrides": {
       "@udecode/plate-common": "36.5.9",
       "katex": "0.19.1",
       "zustand": "4.5.7",
-      "slate": "0.102.0",
-      "slate-react": "0.102.0",
-      "slate-history": "0.100.0",
-      "slate-hyperscript": "0.100.0"
+      "slate": "0.126.2"
     }
+  },
+  "overrides": {
+    "@udecode/plate-common": "36.5.9",
+    "katex": "0.19.1",
+    "zustand": "4.5.7",
+    "slate": "0.126.2"
+  },
+  "resolutions": {
+    "@udecode/plate-common": "36.5.9",
+    "katex": "0.19.1",
+    "zustand": "4.5.7",
+    "slate": "0.126.2"
   }
 }

@@ -226,7 +226,7 @@ El bloque usa las variables de tema de Frontify para la tipografía del cuerpo, 
 
 ## 9. Probar el bloque en local
 
-Requisitos: Node 26 y pnpm 9.15.4.
+Requisitos: Node.js 22 o superior (el repo usa Node 26 vía `.nvmrc`) y pnpm 9.15.4.
 
 ```bash
 pnpm install
@@ -234,6 +234,8 @@ pnpm dev
 ```
 
 Abre http://localhost:5173. Verás el bloque con los datos de ejemplo de `blocks/inner-blocks/mock.json`. Usa la casilla **Modo edición** para alternar entre la vista de visitante y la vista de edición.
+
+En el sandbox local la instancia de Frontify está simulada con stubs y datos ficticios: los cambios que hagas en la página no se guardan en un servidor y al alternar **Modo edición** se vuelve a cargar el contenido de ejemplo. El botón **Elegir imagen de Frontify** no abre el selector real de activos en el sandbox; para probar imágenes en local usa el campo **URL de la imagen**. En Frontify ambos funcionan con la instancia real.
 
 ## 10. Preguntas frecuentes
 

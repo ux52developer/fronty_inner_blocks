@@ -8,11 +8,12 @@ Eres el desarrollador responsable del bloque **inner-blocks** en este proyecto (
 
 ## Contexto del proyecto
 
-- Entorno local con React 18, TypeScript, Vite 6 y pnpm 9.15.4 (Node >= 26).
-- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`.
-- El bloque vive en `blocks/inner-blocks/` y se publica como app de Frontify mediante `@frontify/guideline-blocks-settings` y el CLI oficial (`pnpm cli:serve`, `pnpm cli:deploy`).
+- Entorno local con React `18.3.1`, TypeScript `5.4`, Vite `5.4`, `@frontify/app-bridge` `3.12`, `@frontify/guideline-blocks-settings` `2.1.11`, `@frontify/frontify-cli` `6.2.6` y pnpm 9.15.4 (Node >= 22; el repo fija 26 en `.nvmrc`). Son las versiones del `package.json` v1 y se mantienen a propósito.
+- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`. No hace falta una instancia real de Frontify: el sandbox simula la instancia con los stubs y `mock.json`.
+- El bloque vive en `blocks/inner-blocks/` y se publica como app de Frontify mediante `@frontify/guideline-blocks-settings` y el CLI oficial (`pnpm cli:serve`, `pnpm cli:verify-manifest`, `pnpm cli:deploy`, `pnpm cli:publish`).
 - El bloque se renderiza en Frontify con datos reales vía `appBridge`; el sandbox no reproduce el editor de Frontify.
-- **No añadas dependencias nuevas sin acordarlo con el usuario.** Tiptap no se usa a propósito: el texto enriquecido es `contentEditable` + `document.execCommand`. Slate está instalado pero no se usa en el editor.
+- **No añadas dependencias nuevas ni actualices versiones sin acordarlo con el usuario.** Tiptap no se usa a propósito: el texto enriquecido es `contentEditable` + `document.execCommand`. Slate no se usa en el editor (solo aparece como dependencia transitiva de Fondue).
+- **Avisos conocidos de `pnpm audit`**: las versiones v1 arrastran avisos en herramientas de desarrollo/construcción (Vite 5.4.21, `frontify-cli` 6.2.6 y transitivas de `guideline-blocks-settings` 2.1.11). Están asumidos; no actualices esas dependencias por tu cuenta.
 - No incluyas código de pruebas ni `@frontify/app-bridge/testing` dentro de `blocks/`; `pnpm check:mocks` lo comprueba.
 
 ## Arquitectura del bloque
@@ -93,7 +94,7 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
   - `fieldStyle`: inputs compactos con `fontSize: 10`, `padding: '7px 8px'`, `minHeight: 32`, `width: '100%'`. No cambies estas medidas sin revisar el resto de paneles.
   - `AlignField`: botones de icono redondos con tooltip y clase activa `ib-rte-button--active`.
   - `RichTextField`: editor `contentEditable` con `document.execCommand` (`styleWithCSS`), barra con negrita, cursiva, subrayado, listas, enlace (prompt de URL), alineación izquierda/centro/derecha, selector de color circular, desplegable de tamaño (60px de ancho) y botón de HTML que abre un `<textarea>` con **Aplicar HTML**/**Cancelar**. Guarda selección con `Range` para no perderla al pulsar botones. Sanitiza en `commit` (blur) y al aplicar HTML.
-- `ImageSourceFields`: usa `useAssetChooser(appBridge)` con `AssetChooserObjectType.ImageVideo` para elegir imagen de Frontify; también acepta URL y texto alternativo. El campo URL oculta la etiqueta y usa placeholder.
+- `ImageSourceFields`: usa `useAssetChooser(appBridge)` con `AssetChooserObjectType.ImageVideo` para elegir imagen de Frontify; también acepta URL y texto alternativo. El campo URL oculta la etiqueta y usa placeholder. Al elegir un activo usa `asset.previewUrl` como URL y `asset.title` como alt (`Asset.alternativeText` no existe en app-bridge 3.x).
 - Editores por elemento:
   - `ImageFields`, `CardFields`, `TabsFields`, `TableFields` y el `switch` de `ElementFields`.
   - `TabsFields`: color de texto, color de línea, tarjetas blancas por pestaña; **Título de la pestaña N** con papelera como `action` del campo (solo si hay >1 pestaña), bloque **Contenido** con `RichTextField`; botón `+` para añadir pestaña hasta 6.
@@ -109,13 +110,14 @@ Ajustes de Frontify (`defineSettings`): `editMode` (switch, por defecto `true`),
 - Variables de tema de Frontify: `--f-theme-settings-body-font-family`, `heading1..4-font-family`, `quote-font-family`, color y tamaño de cuerpo.
 - Estilos de UI de edición: `.ib-rte-button` (28×28, radio 6), `.ib-rte-color` (circular), `.ib-icon-button` (redondo 28×28, variante `--inverse` morada), `.ib-add-element-button` (fondo negro, texto blanco semibold, radio 10).
 - Tooltips CSS con `data-tooltip` en `::after` (los botones de cerrar no llevan tooltip).
-- `.ib-section` flex-wrap; `.ib-column` flex column con `gap: 12px`; `.ib-column-tools` y `.ib-element-toolbar` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
+- `.ib-section` flex-wrap; `.ib-column` flex column con `gap: 12px`; `.ib-column-tools` y `.ib-element-tools` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
 - `.ib-accordion > summary` flex con chevron a la derecha y rotación con `[open]`.
 
 ### `mock.json` y `sandbox/`
 
 - `mock.json` contiene `blockSettings` (con `content` como string JSON), `guideline.fontFamily: "Poppins"` y datos de ejemplo (incluye una tabla con etiquetas de color y un acordeón morado).
-- `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra la casilla **Modo edición** que llama a `bridge.updateBlockSettings({ editMode })`, y renderiza el bloque con los stubs.
+- `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra la casilla **Modo edición** y renderiza el bloque con los stubs. Al cambiar la casilla recrea los stubs con `editMode` actualizado y remonta `<Block key={editMode ? 'edit' : 'view'} />`: en `@frontify/app-bridge` 3.x `useBlockSettings` lee `window.blockSettings` al montar y escucha `AppBridge:BlockSettingsUpdated`, así que llamar solo a `bridge.updateBlockSettings` en el stub no actualiza el bloque. Mantén este remontaje si tocas el sandbox.
+- El selector de activos (`useAssetChooser`) no abre un diálogo real en el sandbox con stubs; en Frontify sí. Para probar imágenes en local usa el campo **URL de la imagen**.
 - El sandbox no debe importarse desde el bloque.
 
 ## Flujo de trabajo
@@ -153,6 +155,7 @@ pnpm lint && pnpm build && pnpm check:mocks
 - **Sanitizador**: no lo debilites ni lo rodees. Cualquier etiqueta o estilo nuevo debe añadirse a las listas blancas y seguir validándose con `CSS.supports` y `unsafeCssValue`.
 - **Enlaces**: el sanitizador permite `http(s):`, `mailto:`, `tel:`, rutas relativas, `#anclas` y `www...`; bloquea `javascript:`, `vbscript:` y `data:`; añade `target="_blank"` y `rel="noopener noreferrer"`.
 - **Sin dependencias nuevas** sin acuerdo. No sustituyas `contentEditable` por Tiptap/Slate.
+- **Versiones v1 fijadas**: no subas `vite`, `frontify-cli`, `app-bridge`, `guideline-blocks-settings`, `typescript` ni React por tu cuenta; los avisos de `pnpm audit` en herramientas de desarrollo están asumidos. Si un cambio exige tocar versiones, pregunta primero.
 - Mantén las etiquetas y textos de la interfaz en español y no rompas `pnpm lint`, `pnpm build` ni `pnpm check:mocks`.
 - Los cambios en `blocks/` no deben contener `console.log`, `debugger` ni código de pruebas.
 
