@@ -53,6 +53,7 @@ Campos disponibles:
 | **Proporción** | Peso relativo del ancho de la columna. Con `1`, `2` y `1` la columna central ocupa el doble que las laterales. |
 | **Fondo** | Color de fondo de la columna. |
 | **Padding** | Espacio interior de la columna. |
+| **Gap** | Separación entre los elementos de la columna; acepta valores CSS como `12px` o `1rem`. Por defecto, `12px`. |
 | **Margen** | Espacio exterior de la columna. |
 | **Color del borde** y **Grosor del borde** | Borde de la columna. Si solo indicas uno, se usa `1px` o `#cccccc` como valor de apoyo. |
 | **Radio de esquina** | Redondea las esquinas de la columna. |
@@ -185,10 +186,11 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 
 ### Icono
 
-- **Icono**: Check, Estrella, Corazón, Flecha o Información.
-- **Tamaño** (siempre se dibuja cuadrado), **Color de icono**.
-- **Relleno (fill)**: activa o desactiva el fondo del icono.
-- **Color de fondo del icono** y **Radio del icono** (solo se aplican con el relleno activo).
+- **Icono**: Check, Estrella, Corazón, Flecha, Información, Alerta, Interrogación, Bombilla, Peligro o Error. Se muestran con diseño de línea y extremos redondeados.
+- **Tamaño** (cuadrado) y **Color icono**.
+- **Relleno (fill)**: activa un contenedor para el icono. Al activarlo, el icono queda reducido y centrado con espacio interior; puedes configurar **Color fondo icono** y **Radio icono**.
+- **Texto enriquecido**: contenido opcional que aparece junto al icono y admite la misma barra de formato que el elemento Texto.
+- **Alineación vertical entre icono y texto**: **Arriba**, **Centro** o **Abajo**. Si eliges **Arriba**, el icono se alinea con la primera línea del texto.
 - **Alineación horizontal** (izquierda/centro/derecha) y campos comunes.
 
 ### Pestañas
@@ -202,15 +204,17 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Tarjeta
 
 - **Mostrar imagen**: al activarla aparecen **Elegir imagen de Frontify**, **URL de la imagen** y **Texto alternativo**.
-- **Título**, **Texto**.
+- **Posición imagen**: **Arriba**, **Abajo**, **Izquierda** o **Derecha**.
+- Si la imagen está a la izquierda o derecha, **Ancho imagen** permite elegir el 25 % o el 50 % del ancho de la tarjeta; el contenido ocupa el resto. En pantallas estrechas, la imagen se apila encima del contenido.
+- **Título** y **Texto**. El texto usa el editor enriquecido.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
 - **Alineación horizontal** con botones de icono.
-- **Color del botón** y **Color de texto del botón**.
+- **Color botón** y **Color texto botón**.
 - Campos comunes (fondo, padding, radio).
 
 ## 7. Contenido enriquecido y seguridad
 
-Los textos enriquecidos, el contenido de las pestañas, el interior del acordeón y las celdas de la tabla pasan por un **sanitizador** antes de mostrarse o guardarse:
+Los textos enriquecidos, incluidos los elementos Texto, el texto de las tarjetas e iconos, el contenido de las pestañas, el interior del acordeón y las celdas de la tabla pasan por un **sanitizador** antes de mostrarse o guardarse:
 
 - Se permiten etiquetas de formato habituales: párrafos, saltos de línea, negrita, cursiva, subrayado, listas, enlaces, encabezados, citas, código, `span`, `div`, etc.
 - Se permiten estilos inline seguros: color, fondo, tipografía, tamaños, márgenes, padding, bordes, radio, alineación, etc.
