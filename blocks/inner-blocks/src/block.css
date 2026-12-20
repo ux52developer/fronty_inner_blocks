@@ -220,7 +220,12 @@
     flex: 0 0 100%;
 }
 
-.ib-column-panel > .ib-field,
+.ib-column-panel > .ib-field {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
 .ib-element-panel > .ib-field,
 .ib-element-common-fields > .ib-field {
     flex: 1 1 40%;
@@ -228,10 +233,34 @@
 }
 
 .ib-element-panel > .ib-rte-field,
+.ib-element-panel > .ib-rte-group,
 .ib-column-panel > .ib-add-element-section,
 .ib-column-panel > .ib-field--checkbox,
 .ib-element-panel > .ib-field--checkbox {
     flex: 0 0 100%;
+}
+
+.ib-rte-field,
+.ib-rte-group {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ib-icon-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ib-icon-fields > .ib-field {
+    flex: 1 1 120px;
+    width: auto;
+}
+
+.ib-icon-text > :first-child {
+    margin-top: 0;
 }
 
 .ib-panel-header {
@@ -341,12 +370,20 @@
     font-size: 12px;
 }
 
+.ib-field-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .ib-root input::placeholder,
 .ib-root textarea::placeholder {
     font-size: 12px;
 }
 
-.ib-column-panel > .ib-field--quarter,
 .ib-element-panel > .ib-field--quarter,
 .ib-element-common-fields > .ib-field--quarter {
     flex: 1 1 25%;
@@ -383,4 +420,74 @@
 
 .ib-accordion[open] .ib-accordion-chevron {
     transform: rotate(180deg);
+}
+
+.ib-card {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ib-card-image {
+    min-width: 0;
+}
+
+.ib-card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ib-card-content {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ib-card--side {
+    display: flex;
+}
+
+.ib-card--side .ib-card-image {
+    flex: 0 0 var(--ib-card-image-size, 50%);
+    width: var(--ib-card-image-size, 50%);
+    max-width: var(--ib-card-image-size, 50%);
+    overflow: hidden;
+}
+
+.ib-card--side .ib-card-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.ib-card--side .ib-card-content {
+    flex: 0 0 calc(100% - var(--ib-card-image-size, 50%));
+    width: calc(100% - var(--ib-card-image-size, 50%));
+}
+
+@media (max-width: 640px) {
+    .ib-card--side {
+        flex-direction: column;
+    }
+
+    .ib-card--side .ib-card-image {
+        order: 0;
+    }
+
+    .ib-card--side .ib-card-content {
+        order: 1;
+    }
+
+    .ib-card--side .ib-card-image {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .ib-card--side .ib-card-image img {
+        height: auto;
+    }
+
+    .ib-card--side .ib-card-content {
+        flex: 0 0 auto;
+        width: 100%;
+    }
 }

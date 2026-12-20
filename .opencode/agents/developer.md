@@ -10,7 +10,7 @@ Eres el desarrollador responsable del bloque **inner-blocks** en este proyecto (
 
 - Entorno local con React `18.3.1`, TypeScript `5.4`, Vite `8.4`, `@frontify/app-bridge` `4.0`, `@frontify/guideline-blocks-settings` `4.0.1`, `@frontify/fondue` `14.0.0-rc`, `@frontify/frontify-cli` `6.5.1`, `sinon` `22` y npm 11 (Node >= 22.12; el repo fija 26 en `.nvmrc`). La base es el `package.json` v1 corregido, con las dependencias vulnerables actualizadas. No hay ESLint, Prettier ni `@vitejs/plugin-react`, y no existen los scripts `dev`, `build`, `lint` ni `check`.
 - `package.json` expone solo los scripts `login`, `serve`, `preview`, `verify-manifest`, `deploy`, `publish` y `typecheck`, con `name: "inner-block"`, `version: "1.0.0"`, `description: ""` y `engines.node: ">=22.12"`.
-- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`. No hace falta una instancia real de Frontify: el sandbox simula la instancia con los stubs y `mock.json`. La vista previa se lanza con `npm run preview` (Vite con `preview/vite.config.ts`, root `sandbox`, salida en `dist/`).
+- El sandbox (`sandbox/main.tsx`) descubre automáticamente bloques en `blocks/*/src/index.ts` y carga `blocks/*/mock.json` con `withAppBridgeBlockStubs` de `@frontify/app-bridge/testing`. No hace falta una instancia real de Frontify: el sandbox simula la instancia con los stubs y `mock.json`. La vista previa se lanza con `npm run preview` (Vite con `preview/vite.config.ts`, root `sandbox`); sirve los archivos fuente directamente, sin generar un build.
 - El bloque vive en `blocks/inner-blocks/` y se publica como app de Frontify mediante `@frontify/guideline-blocks-settings` y el CLI oficial (`npm run login`, `npm run serve`, `npm run verify-manifest`, `npm run deploy`, `npm run publish`).
 - El bloque se renderiza en Frontify con datos reales vía `appBridge`; el sandbox no reproduce el editor de Frontify.
 - **No añadas dependencias nuevas ni actualices versiones sin acordarlo con el usuario.** Tiptap no se usa a propósito: el texto enriquecido es `contentEditable` + `document.execCommand`. Slate no se usa en el editor (solo aparece como dependencia transitiva de Fondue).
@@ -55,7 +55,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - Estado local: `openColumnId`, `openElementId`, `copiedElement`.
 - `editMode = useEditorState(appBridge)`: Frontify indica si la página está en modo edición y el hook se actualiza en vivo al entrar o salir.
 - Renderiza `.ib-root` con ancho máximo/padding/fondo de sección, el botón **Añadir columna** (icono `columnAdd`) y `.ib-section` con las columnas en flex-wrap.
-- Estilos de columna: `columnStyle(style)` (fondo, padding, margen, borde, radio, `justifyContent` según `verticalAlign`, variable CSS `--ib-mobile-order`). El ancho usa `flex: width 1 calc((width/total)*100% - gap)`.
+- Estilos de columna: `columnStyle(style)` (fondo, padding, `elementGap` configurable con valor por defecto `12px`, margen, borde, radio, `justifyContent` según `verticalAlign`, variable CSS `--ib-mobile-order`). El ancho usa `flex: width 1 calc((width/total)*100% - gap)`.
 - `visibilityClass(style, editMode)`: las clases `ib-hide-desktop`/`ib-hide-mobile` solo se aplican si `editMode` está desactivado (en edición las columnas ocultas siguen visibles).
 - Herramientas de columna: eliminar (si hay >1 columna) y configurar (`openColumnId`).
 - Cada elemento se envuelve en `.ib-element`, con `ElementToolbar` en modo edición y `ElementView` dentro de `.ib-element-body`.
@@ -75,7 +75,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - `CardView`: imagen opcional, título, texto y botón enlazado; la alineación se aplica al contenido y al botón.
 - `buttonStyle(element)`: botón sólido u outline con borde de 2px, padding `12px 24px`, radio configurable.
 - `videoEmbedUrl(url)`: convierte URLs de YouTube (`watch?v=`, `youtu.be`) y Vimeo a URLs de embed; devuelve `null` si no reconoce la URL.
-- `iconPaths`: paths SVG de los 5 iconos (`check`, `star`, `heart`, `arrow`, `info`). El icono se dibuja siempre cuadrado (`width`/`height` = `element.size`, `aspectRatio: '1 / 1'`, `preserveAspectRatio="xMidYMid meet"`).
+- `iconPaths`: paths SVG de los 10 iconos (`check`, `star`, `heart`, `arrow`, `info`, `alert`, `question`, `lightbulb`, `danger`, `error`). El icono se dibuja siempre cuadrado (`width`/`height` = `element.size`, `aspectRatio: '1 / 1'`, `preserveAspectRatio="xMidYMid meet"`); puede acompañarse de texto enriquecido sanitizado.
 - `sanitizeHtml(html)`:
   - Crea un `<template>`, limpia nodos recursivamente y devuelve el HTML limpio.
   - `allowedTags`: `P, BR, B, STRONG, I, EM, U, S, UL, OL, LI, A, DIV, SPAN, H1–H6, BLOCKQUOTE, CODE, PRE, SMALL, SUB, SUP`.
@@ -111,7 +111,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - Variables de tema de Frontify: `--f-theme-settings-body-font-family`, `heading1..4-font-family`, `quote-font-family`, color y tamaño de cuerpo.
 - Estilos de UI de edición: `.ib-rte-button` (28×28, radio 6), `.ib-rte-color` (circular), `.ib-icon-button` (redondo 28×28, variante `--inverse` morada), `.ib-add-element-button` (fondo negro, texto blanco semibold, radio 10).
 - Tooltips CSS con `data-tooltip` en `::after` (los botones de cerrar no llevan tooltip).
-- `.ib-section` flex-wrap; `.ib-column` flex column con `gap: 12px`; `.ib-column-tools` y `.ib-element-tools` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
+- `.ib-section` flex-wrap; `.ib-column` flex column con `gap` configurable por columna; `.ib-column-tools` y `.ib-element-tools` posicionados; paneles con ancho mínimo/máximo y layout compacto de campos.
 - `.ib-accordion > summary` flex con chevron a la derecha y rotación con `[open]`.
 
 ### `mock.json` y `sandbox/`
@@ -119,7 +119,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - `mock.json` contiene `blockSettings` (con `content` como string JSON), `guideline.fontFamily: "Poppins"` y datos de ejemplo (incluye una tabla con etiquetas de color y un acordeón morado).
 - `sandbox/main.tsx` mapea `guideline.fontFamily` a variables CSS de Frontify, muestra un header negro y bajo con un toggle **Modo edición** y renderiza el bloque con los stubs. El toggle pasa `editorState` a `withAppBridgeBlockStubs` y remonta `<Block key={editMode ? 'edit' : 'view'} />`: `useEditorState` lee el estado del stub al montar y observa mutaciones de `document.body`, que el stub no provoca, así que el remontaje es lo que aplica el cambio de modo en local. Los ajustes editados se acumulan en un `useRef` (`sessionSettings`) suscribiéndose a `stub.context('settings')` y se fusionan con `mock.blockSettings` al recrear el stub, para no perderlos al alternar el modo. En app-bridge 4 `useBlockSettings` usa `context('settings')` con `useSyncExternalStore`, así que los guardados se reflejan en vivo sin remontar. Mantén el remontaje y el `useRef` si tocas el sandbox.
 - El selector de activos (`useAssetChooser`) no abre un diálogo real en el sandbox con stubs; en Frontify sí. Para probar imágenes en local usa el campo **URL de la imagen**.
-- `preview/vite.config.ts` usa `root: 'sandbox'` y `build.outDir: '../dist'` sin plugins de React (Vite transforma TSX con esbuild usando `jsx: react-jsx` de `tsconfig.json`). No añadas `@vitejs/plugin-react` sin acordarlo.
+- `preview/vite.config.ts` usa `root: 'sandbox'` sin plugins de React (Vite transforma TSX con esbuild usando `jsx: react-jsx` de `tsconfig.json`). No añadas `@vitejs/plugin-react` sin acordarlo.
 - El sandbox no debe importarse desde el bloque.
 
 ## Flujo de trabajo
@@ -132,7 +132,6 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 ```bash
 source ~/.nvm/nvm.sh && nvm use 26 >/dev/null
 npm run typecheck
-npx vite build --config preview/vite.config.ts
 ```
 
 Y comprueba `npm run preview` en el navegador (que cargue el bloque y que el modo edición y los paneles respondan sin errores en consola).
@@ -150,7 +149,7 @@ Y comprueba `npm run preview` en el navegador (que cargue el bloque y que el mod
 ## Reglas y trampas conocidas
 
 - **Acordeón**: `background`, `padding` y `radius` se aplican solo a `<summary>`, no al wrapper `.ib-element-body`. Mantén el chevron a la derecha.
-- **Icono**: el icono es siempre cuadrado con `element.size`. `fill` activa `iconBackground` e `iconRadius` (la insignia); `background`/`padding`/`radius` comunes van al wrapper del elemento. La alineación se coloca después de **Radio del icono** en el panel.
+- **Icono**: el icono es siempre cuadrado con `element.size` y puede llevar texto enriquecido a su derecha; `textVerticalAlign` controla la alineación superior, central o inferior entre ambos. El HTML del texto se renderiza con `sanitizeHtml`. `fill` activa el contenedor cuadrado con `iconBackground`/`iconRadius` y deja padding interno con el SVG centrado; `background`/`padding`/`radius` comunes van al wrapper del elemento.
 - **Pestañas**: el botón de eliminar pestaña va en la línea de la etiqueta del título (prop `action` de `TextField`), no al lado del input. El contenido lleva su propia etiqueta "Contenido" y ocupa el 100%. Máximo 6 pestañas.
 - **Tabla**: las celdas se editan como HTML y se renderizan con `sanitizeHtml`; tanto `th` como `td` son HTML. `Quitar columna` elimina la última columna de todas las filas y se deshabilita con una sola columna.
 - **Copiar/pegar**: pegar inserta una copia encima del elemento pulsado; el botón de pegar aparece en todas las toolbars si `copiedElement` no es null.
@@ -159,7 +158,7 @@ Y comprueba `npm run preview` en el navegador (que cargue el bloque y que el mod
 - **Enlaces**: el sanitizador permite `http(s):`, `mailto:`, `tel:`, rutas relativas, `#anclas` y `www...`; bloquea `javascript:`, `vbscript:` y `data:`; añade `target="_blank"` y `rel="noopener noreferrer"`.
 - **Sin dependencias nuevas** sin acuerdo. No sustituyas `contentEditable` por Tiptap/Slate.
 - **Versiones actualizadas y fijadas**: no cambies `vite`, `frontify-cli`, `app-bridge`, `guideline-blocks-settings`, `fondue`, `sinon`, `typescript` ni React por tu cuenta; `npm audit` debe seguir limpio. Si un cambio exige tocar versiones, pregunta primero.
-- Mantén las etiquetas y textos de la interfaz en español y no rompas `npm run typecheck` ni la vista previa (`npm run preview`) ni el build manual con `preview/vite.config.ts`.
+- Mantén las etiquetas y textos de la interfaz en español y no rompas `npm run typecheck` ni la vista previa (`npm run preview`).
 - No reintroduzcas ESLint, Prettier, `@vitejs/plugin-react` ni los scripts `dev`/`lint`/`check` sin acuerdo: el `package.json` mantiene la estructura del v1 corregido con las dependencias vulnerables actualizadas.
 - Los cambios en `blocks/` no deben contener `console.log`, `debugger` ni código de pruebas.
 

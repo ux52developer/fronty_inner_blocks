@@ -3,11 +3,16 @@ import { createElement, useState, type CSSProperties } from 'react';
 import type { BlockElement, CardElement, IconName, TabItem } from './model';
 
 const iconPaths: Record<IconName, string> = {
-    check: 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
-    star: 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
-    heart: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
-    arrow: 'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z',
-    info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+    check: 'M5 12.5 9.5 17 19 7',
+    star: 'm12 3.5 2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.9L12 3.5z',
+    heart: 'M20.2 8.8c0 5-8.2 9.8-8.2 9.8S3.8 13.8 3.8 8.8c0-2.5 1.6-4.3 3.9-4.3 1.8 0 3.4 1.1 4.3 2.5 1-1.4 2.6-2.5 4.4-2.5 2.3 0 3.8 1.8 3.8 4.3z',
+    arrow: 'M4 12h15m-6-6 6 6-6 6',
+    info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M12 11v5 M12 8h.01',
+    alert: 'M18.5 9a6.5 6.5 0 0 0-13 0c0 7-2.5 7-2.5 9h18c0-2-2.5-2-2.5-9z M10 21a2 2 0 0 0 4 0',
+    question: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5 M12 16.5h.01',
+    lightbulb: 'M9 17.5c-.5-.8-1.2-1.6-1.8-2.4a7 7 0 1 1 9.6 0c-.6.8-1.3 1.6-1.8 2.4z M9.5 17.5h5 M10 20h4 M10.8 22h2.4 M10 14v-2l-1.5-2 M14 14v-2l1.5-2',
+    danger: 'M12 3 3.5 19.5h17L12 3z M12 9v4 M12 16.5h.01',
+    error: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M9 9l6 6 M15 9l-6 6',
 };
 
 function TabsView({ tabs, textColor, lineColor }: { tabs: TabItem[]; textColor?: string; lineColor?: string }) {
@@ -149,26 +154,49 @@ function buttonStyle(element: { variant: 'solid' | 'outline'; color: string; tex
 }
 
 function CardView({ card }: { card: CardElement }) {
-    return (
-        <div style={{ background: card.background || undefined, borderRadius: card.radius, overflow: 'hidden' }}>
-            {card.showImage && card.url && (
-                <img src={card.url} alt={card.alt} style={{ display: 'block', width: '100%', height: 'auto' }} />
+    const hasImage = card.showImage && Boolean(card.url);
+    const image = hasImage ? (
+        <div className="ib-card-image">
+            <img src={card.url} alt={card.alt} />
+        </div>
+    ) : null;
+    const content = (
+        <div className="ib-card-content" style={{ display: 'grid', gap: 8, padding: 16, textAlign: card.align }}>
+            {card.title && <h3 style={{ margin: 0 }}>{card.title}</h3>}
+            {card.text && (
+                <div
+                    style={{ margin: 0 }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(card.text) }}
+                />
             )}
-            <div style={{ display: 'grid', gap: 8, padding: 16, textAlign: card.align }}>
-                {card.title && <h3 style={{ margin: 0 }}>{card.title}</h3>}
-                {card.text && <p style={{ margin: 0 }}>{card.text}</p>}
-                {card.buttonLabel && (
-                    <a
-                        href={card.buttonUrl || undefined}
-                        style={{
-                            ...buttonStyle({ variant: 'solid', color: card.accentColor, textColor: card.buttonTextColor, radius: '4px' }),
-                            justifySelf: card.align === 'center' ? 'center' : card.align === 'right' ? 'end' : 'start',
-                        }}
-                    >
-                        {card.buttonLabel}
-                    </a>
-                )}
-            </div>
+            {card.buttonLabel && (
+                <a
+                    href={card.buttonUrl || undefined}
+                    style={{
+                        ...buttonStyle({ variant: 'solid', color: card.accentColor, textColor: card.buttonTextColor, radius: '4px' }),
+                        justifySelf: card.align === 'center' ? 'center' : card.align === 'right' ? 'end' : 'start',
+                    }}
+                >
+                    {card.buttonLabel}
+                </a>
+            )}
+        </div>
+    );
+    const isSideLayout = hasImage && (card.imagePosition === 'left' || card.imagePosition === 'right');
+
+    return (
+        <div
+            className={`ib-card${isSideLayout ? ' ib-card--side' : ''}`}
+            style={{
+                background: card.background || undefined,
+                borderRadius: card.radius,
+                overflow: 'hidden',
+                '--ib-card-image-size': card.imageSize,
+            } as CSSProperties}
+        >
+            {isSideLayout
+                ? card.imagePosition === 'left' ? <>{image}{content}</> : <>{content}{image}</>
+                : card.imagePosition === 'top' ? <>{image}{content}</> : <>{content}{image}</>}
         </div>
     );
 }
@@ -332,30 +360,57 @@ export function ElementView({ element }: { element: BlockElement }) {
                     <div
                         style={{
                             display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxSizing: 'border-box',
-                            background: element.fill ? (element.iconBackground || undefined) : undefined,
-                            borderRadius: element.fill ? (element.iconRadius || undefined) : undefined,
+                            alignItems: element.textVerticalAlign === 'top'
+                                ? 'flex-start'
+                                : element.textVerticalAlign === 'bottom' ? 'flex-end' : 'center',
+                            gap: element.text ? 8 : 0,
+                            minWidth: 0,
+                            maxWidth: '100%',
                         }}
                     >
-                        <svg
-                            viewBox="0 0 24 24"
-                            width={element.size}
-                            height={element.size}
-                            preserveAspectRatio="xMidYMid meet"
-                            fill={element.color || 'currentColor'}
-                            aria-hidden="true"
+                        <div
                             style={{
-                                display: 'block',
-                                width: element.size,
-                                height: element.size,
-                                aspectRatio: '1 / 1',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                boxSizing: 'border-box',
+                                width: element.fill ? element.size : undefined,
+                                height: element.fill ? element.size : undefined,
+                                padding: element.fill ? 4 : 0,
                                 flexShrink: 0,
+                                background: element.fill ? (element.iconBackground || undefined) : undefined,
+                                borderRadius: element.fill ? (element.iconRadius || undefined) : undefined,
                             }}
                         >
-                            <path d={iconPaths[element.name]} />
-                        </svg>
+                            <svg
+                                viewBox="0 0 24 24"
+                                width={element.fill ? '100%' : element.size}
+                                height={element.fill ? '100%' : element.size}
+                                preserveAspectRatio="xMidYMid meet"
+                                fill="none"
+                                stroke={element.color || 'currentColor'}
+                                strokeWidth={1.6}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                                style={{
+                                    display: 'block',
+                                    width: element.fill ? '100%' : element.size,
+                                    height: element.fill ? '100%' : element.size,
+                                    aspectRatio: '1 / 1',
+                                    flexShrink: 0,
+                                }}
+                            >
+                                <path d={iconPaths[element.name]} />
+                            </svg>
+                        </div>
+                        {element.text && (
+                            <div
+                                className="ib-icon-text"
+                                style={{ minWidth: 0 }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(element.text) }}
+                            />
+                        )}
                     </div>
                 </div>
             );

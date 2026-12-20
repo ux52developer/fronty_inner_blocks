@@ -101,7 +101,7 @@ export type SpacerElement = {
     padding: string;
 };
 
-export const iconNames = ['check', 'star', 'heart', 'arrow', 'info'] as const;
+export const iconNames = ['check', 'star', 'heart', 'arrow', 'info', 'alert', 'question', 'lightbulb', 'danger', 'error'] as const;
 export type IconName = typeof iconNames[number];
 
 export const iconLabels: Record<IconName, string> = {
@@ -110,6 +110,11 @@ export const iconLabels: Record<IconName, string> = {
     heart: 'Corazón',
     arrow: 'Flecha',
     info: 'Información',
+    alert: 'Alerta',
+    question: 'Interrogación',
+    lightbulb: 'Bombilla',
+    danger: 'Peligro',
+    error: 'Error',
 };
 
 export type TableElement = {
@@ -135,6 +140,8 @@ export type IconElement = {
     size: string;
     color: string;
     align: Align;
+    text: string;
+    textVerticalAlign: VerticalAlign;
     fill: boolean;
     iconBackground: string;
     iconRadius: string;
@@ -164,6 +171,8 @@ export type CardElement = {
     id: string;
     type: 'card';
     showImage: boolean;
+    imagePosition: 'top' | 'bottom' | 'left' | 'right';
+    imageSize: '50%' | '25%';
     assetId: number | null;
     url: string;
     alt: string;
@@ -200,6 +209,7 @@ export type VerticalAlign = 'top' | 'center' | 'bottom';
 export type ColumnStyle = {
     background: string;
     padding: string;
+    elementGap: string;
     margin: string;
     borderColor: string;
     borderWidth: string;
@@ -220,6 +230,7 @@ export type Column = {
 export const defaultColumnStyle: ColumnStyle = {
     background: '',
     padding: '',
+    elementGap: '12px',
     margin: '',
     borderColor: '',
     borderWidth: '',
@@ -301,6 +312,8 @@ export function createElement(type: ElementType): BlockElement {
                 size: '32px',
                 color: '#7059d7',
                 align: 'left',
+                text: '',
+                textVerticalAlign: 'center',
                 fill: true,
                 iconBackground: '',
                 iconRadius: '0px',
@@ -313,6 +326,8 @@ export function createElement(type: ElementType): BlockElement {
                 id,
                 type,
                 showImage: true,
+                imagePosition: 'top',
+                imageSize: '50%',
                 assetId: null,
                 url: '',
                 alt: '',
@@ -372,12 +387,13 @@ const verticalAligns: string[] = ['top', 'center', 'bottom'];
 
 function parseColumnStyle(value: unknown): ColumnStyle {
     const stored = (typeof value === 'object' && value !== null ? value : {}) as Partial<ColumnStyle>;
-    const text = (key: 'background' | 'padding' | 'margin' | 'borderColor' | 'borderWidth' | 'radius' | 'mobileOrder'): string => (
+    const text = (key: 'background' | 'padding' | 'elementGap' | 'margin' | 'borderColor' | 'borderWidth' | 'radius' | 'mobileOrder'): string => (
         typeof stored[key] === 'string' ? stored[key] : ''
     );
     return {
         background: text('background'),
         padding: text('padding'),
+        elementGap: text('elementGap') || defaultColumnStyle.elementGap,
         margin: text('margin'),
         borderColor: text('borderColor'),
         borderWidth: text('borderWidth'),
@@ -437,6 +453,10 @@ function normalizeElement(element: BlockElement): BlockElement {
         return {
             ...normalized,
             align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+            text: typeof normalized.text === 'string' ? normalized.text : '',
+            textVerticalAlign: verticalAligns.includes(normalized.textVerticalAlign)
+                ? normalized.textVerticalAlign as VerticalAlign
+                : 'center',
             fill: typeof normalized.fill === 'boolean' ? normalized.fill : true,
             iconBackground: typeof normalized.iconBackground === 'string' ? normalized.iconBackground : '',
             iconRadius: typeof normalized.iconRadius === 'string' ? normalized.iconRadius : '0px',
@@ -446,6 +466,10 @@ function normalizeElement(element: BlockElement): BlockElement {
         return {
             ...normalized,
             align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+            imagePosition: ['top', 'bottom', 'left', 'right'].includes(normalized.imagePosition)
+                ? normalized.imagePosition
+                : 'top',
+            imageSize: normalized.imageSize === '25%' ? '25%' : '50%',
             buttonTextColor: typeof normalized.buttonTextColor === 'string' && normalized.buttonTextColor
                 ? normalized.buttonTextColor
                 : '#ffffff',

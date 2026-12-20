@@ -14,7 +14,7 @@ npm install
 npm run preview    # sandbox en http://localhost:5173
 ```
 
-`npm run preview` arranca el servidor de desarrollo de Vite con `preview/vite.config.ts`, que sirve `sandbox/` en http://localhost:5173 con recarga automática.
+`npm run preview` arranca el servidor de desarrollo de Vite con `preview/vite.config.ts`, que sirve `sandbox/` en http://localhost:5173 con recarga automática. No hace falta generar un build antes: la preview sirve los archivos fuente directamente.
 
 ## Scripts
 
@@ -28,12 +28,6 @@ npm run preview    # sandbox en http://localhost:5173
 | `npm run publish`           | Publica la app en el marketplace (disponibilidad `PRIVATE`)     |
 | `npm run typecheck`         | Comprueba tipos con TypeScript sin generar build                |
 
-Para comprobar el build de producción manualmente:
-
-```bash
-npx vite build --config preview/vite.config.ts
-```
-
 ## Estructura
 
 ```
@@ -45,7 +39,7 @@ blocks/
       settings.ts        # opciones de configuración del bloque
     mock.json            # datos ficticios para el sandbox local (blockSettings, blockAssets...)
 preview/
-  vite.config.ts         # configuración de Vite para la vista previa y el build del sandbox
+  vite.config.ts         # configuración de Vite para la vista previa local
 sandbox/
   index.html
   main.tsx               # descubre los bloques y los renderiza con datos ficticios
@@ -97,7 +91,7 @@ Antes de dar el trabajo por terminado o de subir el bloque:
 - [ ] Los valores por defecto de `settings.ts` tienen sentido para cualquier usuario.
 - [ ] Ningún bloque importa `@frontify/app-bridge/testing`.
 - [ ] Los tokens y credenciales no están en el código ni en el README. Si se usan, van en `.env.local`, que ya está en `.gitignore`.
-- [ ] `dist/` y `node_modules/` no se suben al repositorio.
+- [ ] `node_modules/` no se sube al repositorio.
 - [ ] El `appId` de `manifest.json` es el de tu app real antes de hacer deploy.
 
 ## Notas

@@ -26,6 +26,7 @@ function columnStyle(style: ColumnStyle): CSSProperties {
     return {
         background: style.background || undefined,
         padding: style.padding || undefined,
+        gap: style.elementGap || '12px',
         margin: style.margin || undefined,
         border: style.borderWidth || style.borderColor
             ? `${style.borderWidth || '1px'} solid ${style.borderColor || '#cccccc'}`
