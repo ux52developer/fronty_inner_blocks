@@ -240,15 +240,61 @@ export function ElementView({ element }: { element: BlockElement }) {
                     dangerouslySetInnerHTML={{ __html: sanitizeHtml(element.html) }}
                 />
             );
-        case 'image':
+        case 'image': {
             if (!element.url) return null;
+            const justify = element.align === 'center' ? 'center' : element.align === 'right' ? 'flex-end' : 'flex-start';
+            const alignItems = element.verticalAlign === 'top' ? 'flex-start' : element.verticalAlign === 'bottom' ? 'flex-end' : 'center';
+            const objectX = element.align === 'center' ? '50%' : element.align === 'right' ? '100%' : '0%';
+            const objectY = element.verticalAlign === 'center' ? '50%' : element.verticalAlign === 'bottom' ? '100%' : '0%';
+            const hasContainerHeight = Boolean(element.height?.trim());
+            const widthValue = validWidth(element.imageWidth);
+            const heightValue = validWidth(element.imageHeight);
+            const imageStyle: CSSProperties = element.sizeMode === 'cover'
+                ? {
+                    display: 'block',
+                    width: '100%',
+                    height: hasContainerHeight ? '100%' : 'auto',
+                    maxWidth: '100%',
+                    objectFit: 'cover',
+                    objectPosition: `${objectX} ${objectY}`,
+                }
+                : element.sizeMode === 'fixed'
+                    ? {
+                        display: 'block',
+                        width: widthValue || 'auto',
+                        height: heightValue || 'auto',
+                        maxWidth: '100%',
+                    }
+                    : {
+                        display: 'block',
+                        width: '100%',
+                        height: 'auto',
+                        maxWidth: '100%',
+                    };
+            const border = element.borderWidth?.trim() || element.borderColor?.trim()
+                ? `${element.borderWidth?.trim() || '1px'} solid ${element.borderColor?.trim() || '#cccccc'}`
+                : undefined;
             return (
-                <img
-                    src={element.url}
-                    alt={element.alt}
-                    style={{ display: 'block', width: '100%', height: 'auto', borderRadius: element.radius }}
-                />
+                <div
+                    className="ib-image-container"
+                    style={{
+                        display: 'flex',
+                        justifyContent: justify,
+                        alignItems,
+                        width: '100%',
+                        height: element.height?.trim() || undefined,
+                        boxSizing: 'border-box',
+                        overflow: 'hidden',
+                        background: element.background || undefined,
+                        padding: element.padding || undefined,
+                        borderRadius: element.radius || undefined,
+                        border,
+                    }}
+                >
+                    <img src={element.url} alt={element.alt} style={imageStyle} />
+                </div>
             );
+        }
         case 'button':
             return (
                 <div style={{ textAlign: element.align }}>

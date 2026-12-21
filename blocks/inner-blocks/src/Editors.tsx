@@ -135,6 +135,11 @@ const cardImageSizes = [
     { value: '25%' as const, label: '25%' },
 ];
 const cardTitleLevels = [1, 2, 3, 4].map((level) => ({ value: level as 1 | 2 | 3 | 4, label: `H${level}` }));
+const imageSizeModes = [
+    { value: 'fixed' as const, label: 'Fija' },
+    { value: '100%' as const, label: '100%' },
+    { value: 'cover' as const, label: 'Cover' },
+];
 const alignIcons: Record<Align, RichTextIconName> = {
     left: 'alignLeft',
     center: 'alignCenter',
@@ -561,6 +566,51 @@ function ImageFields({ appBridge, element, onChange }: {
     return (
         <>
             <ImageSourceFields appBridge={appBridge} value={element} onChange={(source) => onChange({ ...element, ...source })} />
+            <SelectField
+                label="Tamaño imagen"
+                value={element.sizeMode}
+                options={imageSizeModes}
+                onChange={(sizeMode) => onChange({ ...element, sizeMode })}
+            />
+            {element.sizeMode === 'fixed' && (
+                <>
+                    <TextField
+                        label="Ancho imagen"
+                        value={element.imageWidth}
+                        placeholder="auto o 200px"
+                        onChange={(imageWidth) => onChange({ ...element, imageWidth })}
+                    />
+                    <TextField
+                        label="Alto imagen"
+                        value={element.imageHeight}
+                        placeholder="auto o 150px"
+                        onChange={(imageHeight) => onChange({ ...element, imageHeight })}
+                    />
+                </>
+            )}
+            <TextField
+                label="Altura contenedor"
+                value={element.height}
+                placeholder="auto o 300px"
+                onChange={(height) => onChange({ ...element, height })}
+            />
+            <TextField
+                label="Color borde"
+                value={element.borderColor}
+                onChange={(borderColor) => onChange({ ...element, borderColor })}
+            />
+            <TextField
+                label="Grosor borde"
+                value={element.borderWidth}
+                onChange={(borderWidth) => onChange({ ...element, borderWidth })}
+            />
+            <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+            <SelectField
+                label="Alineación vertical"
+                value={element.verticalAlign}
+                options={verticalAligns}
+                onChange={(verticalAlign) => onChange({ ...element, verticalAlign })}
+            />
         </>
     );
 }

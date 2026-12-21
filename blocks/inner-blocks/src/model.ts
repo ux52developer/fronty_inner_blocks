@@ -28,6 +28,14 @@ export type ImageElement = {
     assetId: number | null;
     url: string;
     alt: string;
+    height: string;
+    borderColor: string;
+    borderWidth: string;
+    align: Align;
+    verticalAlign: VerticalAlign;
+    sizeMode: 'fixed' | '100%' | 'cover';
+    imageWidth: string;
+    imageHeight: string;
     radius: string;
     background: string;
     padding: string;
@@ -283,7 +291,24 @@ export function createElement(type: ElementType): BlockElement {
         case 'text':
             return { id, type, html: '<p>Escribe aquí tu texto.</p>', color: '', background: '', radius: '0px', padding: '' };
         case 'image':
-            return { id, type, assetId: null, url: '', alt: '', radius: '0px', background: '', padding: '' };
+            return {
+                id,
+                type,
+                assetId: null,
+                url: '',
+                alt: '',
+                height: '',
+                borderColor: '',
+                borderWidth: '',
+                align: 'left',
+                verticalAlign: 'center',
+                sizeMode: '100%',
+                imageWidth: '',
+                imageHeight: '',
+                radius: '0px',
+                background: '',
+                padding: '',
+            };
         case 'button':
             return { id, type, label: 'Botón', url: '', variant: 'solid', align: 'left', color: '#4d4d4d', textColor: '#ffffff', radius: '4px', background: '', padding: '' };
         case 'divider':
@@ -430,6 +455,21 @@ function normalizeElement(element: BlockElement): BlockElement {
         radius: typeof element.radius === 'string' ? element.radius : '',
         padding: typeof element.padding === 'string' ? element.padding : '',
     };
+    if (normalized.type === 'image') {
+        return {
+            ...normalized,
+            height: typeof normalized.height === 'string' ? normalized.height : '',
+            borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '',
+            borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '',
+            align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
+            verticalAlign: verticalAligns.includes(normalized.verticalAlign)
+                ? normalized.verticalAlign as VerticalAlign
+                : 'center',
+            sizeMode: ['fixed', 'cover'].includes(normalized.sizeMode) ? normalized.sizeMode : '100%',
+            imageWidth: typeof normalized.imageWidth === 'string' ? normalized.imageWidth : '',
+            imageHeight: typeof normalized.imageHeight === 'string' ? normalized.imageHeight : '',
+        };
+    }
     if (normalized.type === 'tabs') {
         return {
             ...normalized,

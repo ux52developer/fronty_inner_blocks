@@ -136,7 +136,10 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Elegir imagen de Frontify**: abre el selector de activos de Frontify.
 - **URL de la imagen**: alternativa para pegar una URL externa (no tiene etiqueta visible; usa el placeholder).
 - **Texto alternativo** para accesibilidad.
-- **Radio de esquina** (se aplica a la propia imagen) y los campos comunes.
+- **Tamaño imagen**: **Fija** (muestra **Ancho imagen** y **Alto imagen**), **100%** (ancho completo, alto automático) o **Cover** (rellena el contenedor manteniendo proporción).
+- **Altura contenedor** (vacío = automática), **Color borde** y **Grosor borde**.
+- **Alineación horizontal** (izquierda/centro/derecha) y **Alineación vertical** (arriba/centro/abajo) de la imagen dentro del contenedor.
+- **Color de fondo**, **Padding** y **Radio de esquina** de los campos comunes se aplican al contenedor de la imagen.
 
 ### Botón
 

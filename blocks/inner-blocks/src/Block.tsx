@@ -147,7 +147,7 @@ export const InnerBlocks: FC<BlockProps> = ({ appBridge }) => {
                                 )}
                                 <div
                                     className="ib-element-body"
-                                    style={element.type === 'accordion' ? undefined : {
+                                    style={element.type === 'accordion' || element.type === 'image' ? undefined : {
                                         background: element.background || undefined,
                                         padding: element.padding || undefined,
                                         borderRadius: element.radius || undefined,
