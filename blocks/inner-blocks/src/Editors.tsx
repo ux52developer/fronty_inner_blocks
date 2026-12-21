@@ -446,7 +446,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         title="Tamaño texto"
                         onMouseDown={saveSelection}
                         onChange={(event) => applyFontSize(event.target.value)}
-                        style={{ ...fieldStyle, width: 60, flex: '0 0 60px', height: 28, padding: '0 4px', fontSize: 12 }}
+                        style={{ ...fieldStyle, width: 60, flex: '0 0 60px', height: 28, minHeight: 0, padding: '0 4px', fontSize: 12, borderRadius: 6, lineHeight: 'normal' }}
                     >
                         {textSizes.map((size) => (
                             <option key={size.value} value={size.value}>{size.label}px</option>
@@ -860,7 +860,7 @@ export function ElementToolbar({ element, index, total, open, canPaste, onToggle
 }) {
     return (
         <div className="ib-element-tools">
-            <strong>{elementLabel(element)}</strong>
+            <strong className="ib-element-tools-label">[{elementLabel(element)}]</strong>
             <span style={{ display: 'flex', gap: 4 }}>
                 <IconButton icon="settings" label="Configurar" expanded={open} onClick={onToggle} />
                 <IconButton icon="copy" label="Copiar elemento" onClick={onCopy} />

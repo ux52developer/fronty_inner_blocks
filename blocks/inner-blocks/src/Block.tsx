@@ -1,6 +1,6 @@
 import { useBlockSettings, useEditorState } from '@frontify/app-bridge';
 import { type BlockProps } from '@frontify/guideline-blocks-settings';
-import { useState, type CSSProperties, type FC } from 'react';
+import { useState, useMemo, type CSSProperties, type FC } from 'react';
 
 import { ElementView } from './Elements';
 import { ColumnEditor, ElementPanel, ElementToolbar, IconButton } from './Editors';
@@ -47,7 +47,7 @@ function visibilityClass(style: ColumnStyle, editMode: boolean): string {
 
 export const InnerBlocks: FC<BlockProps> = ({ appBridge }) => {
     const [settings, setSettings] = useBlockSettings<Partial<BlockSettings>>(appBridge);
-    const section = parseSection(settings.content);
+    const section = useMemo(() => parseSection(settings.content), [settings.content]);
     const editMode = useEditorState(appBridge);
     const [openColumnId, setOpenColumnId] = useState<string | null>(null);
     const [openElementId, setOpenElementId] = useState<string | null>(null);

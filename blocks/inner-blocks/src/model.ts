@@ -373,7 +373,7 @@ export function createColumn(): Column {
 }
 
 export function createSection(): Section {
-    return { columns: [createColumn(), createColumn()] };
+    return { columns: [createColumn()] };
 }
 
 const elementTypeValues: string[] = elementTypes.map((item) => item.value);
