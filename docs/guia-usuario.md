@@ -207,8 +207,10 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Mostrar imagen**: al activarla aparecen **Elegir imagen de Frontify**, **URL de la imagen** y **Texto alternativo**.
 - **Posición imagen**: **Arriba**, **Abajo**, **Izquierda** o **Derecha**.
 - Si la imagen está a la izquierda o derecha, **Ancho imagen** permite elegir el 25 % o el 50 % del ancho de la tarjeta; el contenido ocupa el resto. En pantallas estrechas, la imagen se apila encima del contenido.
-- **Título** y **Texto**. El texto usa el editor enriquecido.
+- **Título** y **Texto**. El texto usa el editor enriquecido. **Tamaño título** permite elegir `H1`, `H2`, `H3` o `H4`.
+- **Altura tarjeta**: altura fija de la tarjeta; vacío = `auto`.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
+- **Padding botón** (por ejemplo `12px 24px`), **Grosor borde botón** y **Color borde botón** (vacío = color del botón). El botón no tiene altura fija: depende del padding.
 - **Alineación horizontal** con botones de icono.
 - **Color botón** y **Color texto botón**.
 - Campos comunes (fondo, padding, radio).

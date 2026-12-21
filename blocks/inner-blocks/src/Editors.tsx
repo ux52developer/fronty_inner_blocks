@@ -134,6 +134,7 @@ const cardImageSizes = [
     { value: '50%' as const, label: '50%' },
     { value: '25%' as const, label: '25%' },
 ];
+const cardTitleLevels = [1, 2, 3, 4].map((level) => ({ value: level as 1 | 2 | 3 | 4, label: `H${level}` }));
 const alignIcons: Record<Align, RichTextIconName> = {
     left: 'alignLeft',
     center: 'alignCenter',
@@ -592,9 +593,39 @@ function CardFields({ appBridge, element, onChange }: {
                 </>
             )}
             <TextField label="Título" value={element.title} onChange={(title) => onChange({ ...element, title })} />
+            <SelectField
+                label="Tamaño título"
+                value={element.titleLevel}
+                options={cardTitleLevels}
+                onChange={(titleLevel) => onChange({ ...element, titleLevel })}
+            />
             <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
+            <TextField
+                label="Altura tarjeta"
+                value={element.height}
+                placeholder="auto o 300px"
+                onChange={(height) => onChange({ ...element, height })}
+            />
             <TextField label="Texto botón (vacío = sin botón)" value={element.buttonLabel} onChange={(buttonLabel) => onChange({ ...element, buttonLabel })} />
             <TextField label="Enlace botón" value={element.buttonUrl} onChange={(buttonUrl) => onChange({ ...element, buttonUrl })} />
+            <TextField
+                label="Padding botón"
+                value={element.buttonPadding}
+                placeholder="12px 24px"
+                onChange={(buttonPadding) => onChange({ ...element, buttonPadding })}
+            />
+            <TextField
+                label="Grosor borde botón"
+                value={element.buttonBorderWidth}
+                placeholder="2px"
+                onChange={(buttonBorderWidth) => onChange({ ...element, buttonBorderWidth })}
+            />
+            <TextField
+                label="Color borde botón"
+                value={element.buttonBorderColor}
+                placeholder="Vacío = color botón"
+                onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
+            />
             <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <TextField label="Color botón" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
             <TextField label="Color texto botón" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />

@@ -162,7 +162,7 @@ function CardView({ card }: { card: CardElement }) {
     ) : null;
     const content = (
         <div className="ib-card-content" style={{ display: 'grid', gap: 8, padding: 16, textAlign: card.align }}>
-            {card.title && <h3 style={{ margin: 0 }}>{card.title}</h3>}
+            {card.title && createElement(`h${card.titleLevel ?? 3}`, { style: { margin: 0 } }, card.title)}
             {card.text && (
                 <div
                     style={{ margin: 0 }}
@@ -174,6 +174,8 @@ function CardView({ card }: { card: CardElement }) {
                     href={card.buttonUrl || undefined}
                     style={{
                         ...buttonStyle({ variant: 'solid', color: card.accentColor, textColor: card.buttonTextColor, radius: '4px' }),
+                        padding: card.buttonPadding || 0,
+                        border: `${card.buttonBorderWidth?.trim() || '0px'} solid ${card.buttonBorderColor?.trim() || card.accentColor}`,
                         justifySelf: card.align === 'center' ? 'center' : card.align === 'right' ? 'end' : 'start',
                     }}
                 >
@@ -190,6 +192,7 @@ function CardView({ card }: { card: CardElement }) {
             style={{
                 background: card.background || undefined,
                 borderRadius: card.radius,
+                height: card.height?.trim() || undefined,
                 overflow: 'hidden',
                 '--ib-card-image-size': card.imageSize,
             } as CSSProperties}

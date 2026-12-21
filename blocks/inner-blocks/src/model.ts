@@ -186,6 +186,11 @@ export type CardElement = {
     background: string;
     accentColor: string;
     buttonTextColor: string;
+    titleLevel: 1 | 2 | 3 | 4;
+    height: string;
+    buttonPadding: string;
+    buttonBorderWidth: string;
+    buttonBorderColor: string;
     radius: string;
     padding: string;
 };
@@ -343,6 +348,11 @@ export function createElement(type: ElementType): BlockElement {
                 background: '#ffffff',
                 accentColor: '#7059d7',
                 buttonTextColor: '#ffffff',
+                titleLevel: 3,
+                height: '',
+                buttonPadding: '12px 24px',
+                buttonBorderWidth: '2px',
+                buttonBorderColor: '',
                 radius: '8px',
                 padding: '',
             };
@@ -473,6 +483,7 @@ function normalizeElement(element: BlockElement): BlockElement {
         };
     }
     if (normalized.type === 'card') {
+        const titleLevel = [1, 2, 3, 4].includes(normalized.titleLevel) ? normalized.titleLevel : 3;
         return {
             ...normalized,
             align: normalized.align === 'center' || normalized.align === 'right' ? normalized.align : 'left',
@@ -483,6 +494,11 @@ function normalizeElement(element: BlockElement): BlockElement {
             buttonTextColor: typeof normalized.buttonTextColor === 'string' && normalized.buttonTextColor
                 ? normalized.buttonTextColor
                 : '#ffffff',
+            titleLevel: titleLevel as 1 | 2 | 3 | 4,
+            height: typeof normalized.height === 'string' ? normalized.height : '',
+            buttonPadding: typeof normalized.buttonPadding === 'string' ? normalized.buttonPadding : '12px 24px',
+            buttonBorderWidth: typeof normalized.buttonBorderWidth === 'string' ? normalized.buttonBorderWidth : '2px',
+            buttonBorderColor: typeof normalized.buttonBorderColor === 'string' ? normalized.buttonBorderColor : '',
         };
     }
     if (normalized.type === 'button') {
