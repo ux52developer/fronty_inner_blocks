@@ -112,7 +112,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - Variables de tema de Frontify: `--f-theme-settings-body-font-family`, `heading1..4-font-family`, `quote-font-family`, color y tamaño de cuerpo.
 - Estilos de UI de edición: `.ib-rte-button` (28×28, radio 6), `.ib-rte-color` (circular), `.ib-icon-button` (redondo 28×28, variante `--inverse` negra con icono blanco), `.ib-add-element-button` (fondo negro, texto blanco semibold, radio 10).
 - Tooltips CSS con `data-tooltip` en `::after` (los botones de cerrar no llevan tooltip).
-- `.ib-section` flex-wrap; `.ib-column` flex column con `gap` configurable por columna; `.ib-column-tools` y `.ib-element-tools` posicionados; línea separadora `.ib-column-tools + .ib-element`; títulos de elemento `.ib-element-tools-label` en gris y entre `[]`; paneles con ancho mínimo/máximo y layout compacto de campos.
+- `.ib-section` flex-wrap; `.ib-column` flex column con `gap` configurable por columna; `.ib-column-tools` con línea inferior separadora y `.ib-element-tools`; títulos de elemento `.ib-element-tools-label` en gris y entre `[]`; paneles con ancho mínimo/máximo y layout compacto de campos.
 - `.ib-accordion > summary` flex con chevron a la derecha y rotación con `[open]`.
 
 ### `mock.json` y `sandbox/`

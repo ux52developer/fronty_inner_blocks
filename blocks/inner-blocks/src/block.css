@@ -183,6 +183,8 @@
     display: flex;
     justify-content: flex-end;
     gap: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .ib-column-panel {
@@ -318,11 +320,6 @@
     position: relative;
     display: grid;
     gap: 8px;
-}
-
-.ib-column-tools + .ib-element {
-    padding-top: 10px;
-    border-top: 1px solid #e5e5e5;
 }
 
 .ib-element-tools-label {
