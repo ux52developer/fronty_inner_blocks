@@ -244,11 +244,13 @@
 .ib-rte-group {
     width: 100%;
     box-sizing: border-box;
+    align-content: start;
 }
 
 .ib-icon-fields {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 8px 10px;
     width: 100%;
     min-width: 0;
@@ -257,6 +259,18 @@
 .ib-icon-fields > .ib-field {
     flex: 1 1 120px;
     width: auto;
+    align-self: flex-start;
+}
+
+.ib-field {
+    align-content: start;
+    margin: 0;
+}
+
+.ib-root input,
+.ib-root select,
+.ib-root textarea {
+    margin: 0;
 }
 
 .ib-icon-text > :first-child {
@@ -377,13 +391,17 @@
 }
 
 .ib-field > span {
+    margin: 0;
     font-size: 12px;
+    line-height: 1.25;
 }
 
 .ib-field-label {
     display: block;
     flex: 1 1 auto;
     min-width: 0;
+    margin: 0;
+    line-height: 1.25;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
