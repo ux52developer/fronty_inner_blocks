@@ -173,7 +173,12 @@ function CardView({ card }: { card: CardElement }) {
                 <a
                     href={card.buttonUrl || undefined}
                     style={{
-                        ...buttonStyle({ variant: 'solid', color: card.accentColor, textColor: card.buttonTextColor, radius: '4px' }),
+                        ...buttonStyle({
+                            variant: 'solid',
+                            color: card.accentColor,
+                            textColor: card.buttonTextColor,
+                            radius: card.buttonRadius?.trim() || '0px',
+                        }),
                         padding: card.buttonPadding || 0,
                         border: `${card.buttonBorderWidth?.trim() || '0px'} solid ${card.buttonBorderColor?.trim() || card.accentColor}`,
                         justifySelf: card.align === 'center' ? 'center' : card.align === 'right' ? 'end' : 'start',

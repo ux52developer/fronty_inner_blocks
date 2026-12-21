@@ -191,6 +191,7 @@ export type CardElement = {
     buttonPadding: string;
     buttonBorderWidth: string;
     buttonBorderColor: string;
+    buttonRadius: string;
     radius: string;
     padding: string;
 };
@@ -353,6 +354,7 @@ export function createElement(type: ElementType): BlockElement {
                 buttonPadding: '12px 24px',
                 buttonBorderWidth: '2px',
                 buttonBorderColor: '',
+                buttonRadius: '4px',
                 radius: '8px',
                 padding: '',
             };
@@ -499,6 +501,7 @@ function normalizeElement(element: BlockElement): BlockElement {
             buttonPadding: typeof normalized.buttonPadding === 'string' ? normalized.buttonPadding : '12px 24px',
             buttonBorderWidth: typeof normalized.buttonBorderWidth === 'string' ? normalized.buttonBorderWidth : '2px',
             buttonBorderColor: typeof normalized.buttonBorderColor === 'string' ? normalized.buttonBorderColor : '',
+            buttonRadius: typeof normalized.buttonRadius === 'string' ? normalized.buttonRadius : '4px',
         };
     }
     if (normalized.type === 'button') {

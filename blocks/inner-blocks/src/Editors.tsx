@@ -626,6 +626,12 @@ function CardFields({ appBridge, element, onChange }: {
                 placeholder="Vacío = color botón"
                 onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
             />
+            <TextField
+                label="Radio botón"
+                value={element.buttonRadius}
+                placeholder="4px"
+                onChange={(buttonRadius) => onChange({ ...element, buttonRadius })}
+            />
             <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <TextField label="Color botón" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
             <TextField label="Color texto botón" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
