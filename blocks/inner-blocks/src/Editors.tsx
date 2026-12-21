@@ -665,26 +665,28 @@ function CardFields({ appBridge, element, onChange }: {
                 onChange={(buttonPadding) => onChange({ ...element, buttonPadding })}
             />
             <TextField
-                label="Grosor borde botón"
-                value={element.buttonBorderWidth}
-                placeholder="2px"
-                onChange={(buttonBorderWidth) => onChange({ ...element, buttonBorderWidth })}
-            />
-            <TextField
-                label="Color borde botón"
-                value={element.buttonBorderColor}
-                placeholder="Vacío = color botón"
-                onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
-            />
-            <TextField
                 label="Radio botón"
                 value={element.buttonRadius}
                 placeholder="4px"
                 onChange={(buttonRadius) => onChange({ ...element, buttonRadius })}
             />
             <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
-            <TextField label="Color botón" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
-            <TextField label="Color texto botón" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
+            <div className="ib-card-button-fields">
+                <TextField label="Color texto botón" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
+                <TextField label="Fondo botón" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
+                <TextField
+                    label="Color borde botón"
+                    value={element.buttonBorderColor}
+                    placeholder="Vacío = fondo"
+                    onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
+                />
+                <TextField
+                    label="Grosor borde botón"
+                    value={element.buttonBorderWidth}
+                    placeholder="2px"
+                    onChange={(buttonBorderWidth) => onChange({ ...element, buttonBorderWidth })}
+                />
+            </div>
         </>
     );
 }

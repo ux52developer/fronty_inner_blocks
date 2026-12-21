@@ -213,9 +213,8 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Título** y **Texto**. El texto usa el editor enriquecido. **Tamaño título** permite elegir `H1`, `H2`, `H3` o `H4`.
 - **Altura tarjeta**: altura fija de la tarjeta; vacío = `auto`.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
-- **Padding botón** (por ejemplo `12px 24px`), **Grosor borde botón**, **Color borde botón** (vacío = color del botón) y **Radio botón**. El botón no tiene altura fija: depende del padding.
-- **Alineación horizontal** con botones de icono.
-- **Color botón** y **Color texto botón**.
+- **Padding botón** (por ejemplo `12px 24px`), **Radio botón** y **Alineación horizontal**.
+- En una misma fila (con wrap si no cabe): **Color texto botón**, **Fondo botón**, **Color borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
 - Campos comunes (fondo, padding, radio).
 
 ## 7. Contenido enriquecido y seguridad

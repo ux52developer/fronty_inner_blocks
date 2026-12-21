@@ -262,6 +262,23 @@
     align-self: flex-start;
 }
 
+.ib-card-button-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 10px;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.ib-card-button-fields > .ib-field {
+    flex: 1 1 110px;
+    width: auto;
+    min-width: 0;
+    align-self: flex-start;
+}
+
 .ib-field {
     align-content: start;
     margin: 0;
