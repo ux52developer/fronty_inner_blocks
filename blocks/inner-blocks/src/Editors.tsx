@@ -648,6 +648,14 @@ function TableFields({ element, onChange }: {
     onChange: (next: BlockElement) => void;
 }) {
     const columns = Math.max(1, ...element.rows.map((row) => row.length));
+    const columnWidths = Array.from({ length: columns }, (_, index) => element.columnWidths?.[index] ?? '');
+
+    const updateColumnWidth = (columnIndex: number, value: string) => {
+        onChange({
+            ...element,
+            columnWidths: columnWidths.map((width, index) => (index === columnIndex ? value : width)),
+        });
+    };
 
     const updateCell = (rowIndex: number, columnIndex: number, value: string) => {
         onChange({
@@ -671,6 +679,7 @@ function TableFields({ element, onChange }: {
     const addColumn = () => onChange({
         ...element,
         rows: element.rows.map((row) => [...row, '']),
+        columnWidths: [...columnWidths, ''],
     });
 
     const removeColumn = () => {
@@ -678,11 +687,18 @@ function TableFields({ element, onChange }: {
         onChange({
             ...element,
             rows: element.rows.map((row) => row.slice(0, -1)),
+            columnWidths: columnWidths.slice(0, -1),
         });
     };
 
     return (
         <>
+            <TextField
+                label="Ancho tabla"
+                value={element.width}
+                placeholder="auto, 400px o 80%"
+                onChange={(width) => onChange({ ...element, width })}
+            />
             <CheckboxField label="Fila cabecera" checked={element.header} onChange={(header) => onChange({ ...element, header })} />
             <TextField label="Color texto" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
             <TextField label="Color borde" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
@@ -701,6 +717,19 @@ function TableFields({ element, onChange }: {
                             alignItems: 'center',
                         }}
                     >
+                        {columnWidths.map((columnWidth, columnIndex) => (
+                            <input
+                                key={`column-width-${columnIndex}`}
+                                type="text"
+                                value={columnWidth}
+                                placeholder="auto"
+                                title={`Ancho columna ${columnIndex + 1} (px, % o auto)`}
+                                aria-label={`Ancho columna ${columnIndex + 1}`}
+                                onChange={(event) => updateColumnWidth(columnIndex, event.target.value)}
+                                style={{ ...fieldStyle, minHeight: 0, height: 26, padding: '0 4px', fontSize: 10, textAlign: 'center' }}
+                            />
+                        ))}
+                        <span />
                         {element.rows.map((row, rowIndex) => (
                             <Fragment key={rowIndex}>
                                 {Array.from({ length: columns }, (_, columnIndex) => (

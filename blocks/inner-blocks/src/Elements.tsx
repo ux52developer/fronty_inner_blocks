@@ -201,6 +201,13 @@ function CardView({ card }: { card: CardElement }) {
     );
 }
 
+function validWidth(value: string | undefined): string {
+    const trimmed = value?.trim() ?? '';
+    if (!trimmed) return '';
+    if (trimmed.toLowerCase() === 'auto') return 'auto';
+    return /^\d+(\.\d+)?(px|%)$/.test(trimmed) ? trimmed : '';
+}
+
 export function videoEmbedUrl(url: string): string | null {
     const value = url.trim();
     const youtube = /^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,20})/.exec(value);
@@ -317,16 +324,41 @@ export function ElementView({ element }: { element: BlockElement }) {
             return <div style={{ height: element.height }} />;
         case 'table': {
             const border = `${element.borderWidth || '1px'} solid ${element.borderColor || '#dddddd'}`;
+            const columns = Math.max(1, ...element.rows.map((row) => row.length));
+            const columnWidths = Array.from({ length: columns }, (_, index) => validWidth(element.columnWidths?.[index]));
+            const hasExplicitColumnWidth = columnWidths.some((width) => width && width !== 'auto');
+            const tableWidth = validWidth(element.width);
             const cellBase = {
                 border,
                 padding: element.cellPadding || '8px',
                 textAlign: 'left' as const,
                 verticalAlign: 'top' as const,
                 whiteSpace: 'pre-wrap' as const,
+                overflowWrap: 'anywhere' as const,
+                boxSizing: 'border-box' as const,
             };
             return (
-                <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', color: element.textColor || undefined }}>
+                <div style={{ width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
+                    <table
+                        style={{
+                            width: tableWidth || 'calc(100% - 16px)',
+                            maxWidth: '100%',
+                            tableLayout: 'fixed',
+                            borderCollapse: 'collapse',
+                            boxSizing: 'border-box',
+                            color: element.textColor || undefined,
+                        }}
+                    >
+                        <colgroup>
+                            {columnWidths.map((columnWidth, index) => (
+                                <col
+                                    key={index}
+                                    style={columnWidth && columnWidth !== 'auto'
+                                        ? { width: columnWidth }
+                                        : !hasExplicitColumnWidth ? { width: `${100 / columns}%` } : undefined}
+                                />
+                            ))}
+                        </colgroup>
                         <tbody>
                             {element.rows.map((row, rowIndex) => (
                                 <tr key={rowIndex}>

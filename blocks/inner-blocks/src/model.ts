@@ -121,6 +121,8 @@ export type TableElement = {
     id: string;
     type: 'table';
     rows: string[][];
+    width: string;
+    columnWidths: string[];
     header: boolean;
     borderColor: string;
     borderWidth: string;
@@ -293,6 +295,8 @@ export function createElement(type: ElementType): BlockElement {
                 id,
                 type,
                 rows: [['Columna 1', 'Columna 2'], ['', '']],
+                width: '',
+                columnWidths: ['', ''],
                 header: true,
                 borderColor: '#dddddd',
                 borderWidth: '1px',
@@ -437,9 +441,15 @@ function normalizeElement(element: BlockElement): BlockElement {
             while (next.length < columns) next.push('');
             return next.slice(0, columns);
         });
+        const storedColumnWidths = Array.isArray(normalized.columnWidths) ? normalized.columnWidths : [];
+        const columnWidths = Array.from({ length: columns }, (_, index) => (
+            typeof storedColumnWidths[index] === 'string' ? storedColumnWidths[index] : ''
+        ));
         return {
             ...normalized,
             rows: normalizedRows,
+            width: typeof normalized.width === 'string' ? normalized.width : '',
+            columnWidths,
             header: typeof normalized.header === 'boolean' ? normalized.header : true,
             borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
             borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',

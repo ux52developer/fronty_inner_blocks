@@ -46,7 +46,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - `duplicateElement(element)`: copia profunda con ids nuevos (también para pestañas).
 - `createColumn()`, `createSection()`.
 - `parseSection(raw)`: parsea el string JSON de `settings.content`, limita a 4 columnas y normaliza; si no hay datos válidos devuelve una columna vacía. En `Block.tsx` se memoiza con `useMemo` por `settings.content` para que los IDs de la columna por defecto sean estables.
-- `normalizeElement(element)`: rellena campos ausentes de datos antiguos (`background`, `radius`, `padding`, colores de tabla, `align` de icon/card/button, `fill` e `iconBackground`/`iconRadius` de icon, `buttonTextColor` de card, etc.). Los tipos desconocidos se descartan en `parseColumn` mediante `isBlockElement`.
+- `normalizeElement(element)`: rellena campos ausentes de datos antiguos (`background`, `radius`, `padding`, `width`/`columnWidths` de tabla, colores de tabla, `align` de icon/card/button, `fill` e `iconBackground`/`iconRadius` de icon, `buttonTextColor` de card, etc.). Los tipos desconocidos se descartan en `parseColumn` mediante `isBlockElement`.
 - Los tipos **Lista** (`list`) y **Contador** (`counter`) se eliminaron del modelo y del mock; no los reintroduzcas sin pedirlo.
 
 ### `Block.tsx`
@@ -99,7 +99,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - Editores por elemento:
   - `ImageFields`, `CardFields`, `TabsFields`, `TableFields` y el `switch` de `ElementFields`.
   - `TabsFields`: color de texto, color de línea, tarjetas blancas por pestaña; **Título de la pestaña N** con papelera como `action` del campo (solo si hay >1 pestaña), bloque **Contenido** con `RichTextField`; botón `+` para añadir pestaña hasta 6.
-  - `TableFields`: checkbox de cabecera, colores, borde, padding, editor en rejilla de celdas con `<textarea>` (HTML), papelera por fila, y botones **Añadir fila**, **Añadir columna**, **Quitar columna** (deshabilitados cuando no procede).
+  - `TableFields`: campo **Ancho tabla** (`px`, `%`, `auto` o vacío), checkbox de cabecera, colores, borde, padding, editor en rejilla de celdas con `<textarea>` (HTML), campo de ancho encima de cada columna (`px`, `%`, `auto` o vacío), papelera por fila, y botones **Añadir fila**, **Añadir columna**, **Quitar columna** (deshabilitados cuando no procede).
 - `ElementPanel`: panel flotante con cabecera `Configuración de <elemento>`, campos del `ElementFields`, campos comunes (`background`, `padding`, `radius`; en acordeón con etiqueta "(cabecera)") y botón de cerrar sin tooltip.
 - `ColumnEditor`: panel flotante con **Proporción**, **Fondo**, **Padding**, **Margen**, **Color del borde**, **Grosor del borde**, **Radio de esquina**, **Alineación vertical**, **Orden en móvil**, checkboxes de ocultar y la rejilla de botones **Añadir elemento**.
 - `usePanelDrag`: arrastre por la cabecera con Pointer Events y `setPointerCapture`; aplica `transform: translate(...)`.
@@ -151,7 +151,7 @@ Y comprueba `npm run preview` en el navegador (que cargue el bloque y que el mod
 - **Acordeón**: `background`, `padding` y `radius` se aplican solo a `<summary>`, no al wrapper `.ib-element-body`. Mantén el chevron a la derecha.
 - **Icono**: el icono es siempre cuadrado con `element.size` y puede llevar texto enriquecido a su derecha; `textVerticalAlign` controla la alineación superior, central o inferior entre ambos. El HTML del texto se renderiza con `sanitizeHtml`. `fill` activa el contenedor cuadrado con `iconBackground`/`iconRadius` y deja padding interno con el SVG centrado; `background`/`padding`/`radius` comunes van al wrapper del elemento.
 - **Pestañas**: el botón de eliminar pestaña va en la línea de la etiqueta del título (prop `action` de `TextField`), no al lado del input. El contenido lleva su propia etiqueta "Contenido" y ocupa el 100%. Máximo 6 pestañas.
-- **Tabla**: las celdas se editan como HTML y se renderizan con `sanitizeHtml`; tanto `th` como `td` son HTML. `Quitar columna` elimina la última columna de todas las filas y se deshabilita con una sola columna.
+- **Tabla**: las celdas se editan como HTML y se renderizan con `sanitizeHtml`; tanto `th` como `td` son HTML. `Quitar columna` elimina la última columna de todas las filas y su ancho, y se deshabilita con una sola columna. Si `width` está vacío la tabla mide `calc(100% - 16px)` (sin scroll horizontal); si `columnWidths` está vacío o es `auto`, las columnas se reparten a partes iguales con `<colgroup>` y `table-layout: fixed`.
 - **Copiar/pegar**: pegar inserta una copia encima del elemento pulsado; el botón de pegar aparece en todas las toolbars si `copiedElement` no es null.
 - **Visibilidad de columnas**: las clases de ocultar solo se aplican cuando `editMode` es false (viene de `useEditorState`); no cambies esto o no se podrían editar columnas ocultas.
 - **Sanitizador**: no lo debilites ni lo rodees. Cualquier etiqueta o estilo nuevo debe añadirse a las listas blancas y seguir validándose con `CSS.supports` y `unsafeCssValue`.

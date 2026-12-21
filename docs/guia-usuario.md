@@ -177,9 +177,10 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Tabla
 
 - **Fila de cabecera**: si está activa, la primera fila se muestra como cabecera en negrita.
+- **Ancho tabla**: acepta `px`, `%`, `auto` o vacío. Si está vacío, la tabla ocupa el ancho del padre menos 16 px de la derecha para evitar scroll horizontal.
 - **Color de texto**, **Color de borde**, **Grosor de borde**, **Padding de celda**.
 - **Color de fondo de cabecera** y **Color de texto de cabecera**.
-- **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.).
+- **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.). Encima de cada columna hay un campo de ancho que acepta `px`, `%`, `auto` o vacío; si está vacío, las columnas se reparten a partes iguales.
 - Botones **Añadir fila**, **Añadir columna**, **Quitar columna** y papelera por fila. Siempre debe quedar al menos una fila y una columna.
 
 ![Panel de configuración de tabla](img/05-panel-tabla.png)
