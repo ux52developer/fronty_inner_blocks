@@ -94,7 +94,7 @@ Notas:
 Los paneles de **columna** y de **elemento** son flotantes:
 
 - **Arrastrar**: mantén pulsado el encabezado del panel y muévelo a donde quieras.
-- **Redimensionar**: arrastra la esquina inferior derecha. El ancho se mueve entre 280 px y 560 px como máximo (o el ancho de la ventana menos 32 px en pantallas pequeñas); el ancho inicial es 480 px.
+- **Redimensionar**: arrastra la esquina inferior derecha. El ancho se mueve entre 360 px y 560 px como máximo (o el ancho de la ventana menos 32 px en pantallas pequeñas); el ancho inicial es 480 px.
 - **Cerrar**: pulsa el botón **×** del encabezado o abre otro panel.
 
 ## 6. Tipos de elemento y sus opciones

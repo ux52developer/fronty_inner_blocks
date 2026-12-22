@@ -844,7 +844,7 @@ function TableFields({ element, onChange }: {
                                 {Array.from({ length: columns }, (_, columnIndex) => {
                                     const cellColor = cellColors[rowIndex]?.[columnIndex] ?? '';
                                     return (
-                                        <div key={columnIndex} style={{ display: 'flex', alignItems: 'flex-start', gap: 4, minWidth: 0 }}>
+                                        <div key={columnIndex} style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
                                             <textarea
                                                 rows={2}
                                                 spellCheck={false}
