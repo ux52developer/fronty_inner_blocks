@@ -189,7 +189,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Tabla
 
 - **Ancho tabla**: acepta `px`, `%`, `auto` o vacío. Si está vacío, la tabla ocupa el ancho del padre menos 16 px de la derecha para evitar scroll horizontal.
-- **Celdas** (color de texto global), **Borde**, **Grosor de borde**, **Padding de celda**.
+- **Borde**, **Grosor de borde**, **Padding de celda**.
 - Todas las filas son celdas normales; para poner una fila en negrita se usa HTML (`<strong>`) en el contenido de cada celda.
 - **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.) y tiene a su lado:
   - un **círculo para el color de fondo** de la celda (opcional; con **×** para quitarlo);

@@ -410,7 +410,6 @@ export function ElementView({ element }: { element: BlockElement }) {
                             borderCollapse: 'separate',
                             borderSpacing: 0,
                             boxSizing: 'border-box',
-                            color: element.textColor || undefined,
                         }}
                     >
                         <colgroup>

@@ -987,7 +987,6 @@ function TableFields({ element, onChange }: {
                 placeholder="auto, 400px or 80%"
                 onChange={(width) => onChange({ ...element, width })}
             />
-            <ColorField label="Cells" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
             <ColorField label="Border" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
             <TextField label="Border width" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
             <TextField label="Cell padding" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />

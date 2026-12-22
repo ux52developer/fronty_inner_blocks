@@ -137,7 +137,6 @@ export type TableElement = {
     borderColor: string;
     borderWidth: string;
     cellPadding: string;
-    textColor: string;
     background: string;
     radius: string;
     padding: string;
@@ -334,7 +333,6 @@ export function createElement(type: ElementType): BlockElement {
                 borderColor: '#dddddd',
                 borderWidth: '1px',
                 cellPadding: '8px',
-                textColor: '',
                 background: '',
                 radius: '0px',
                 padding: '',
@@ -497,7 +495,7 @@ function normalizeElement(element: BlockElement): BlockElement {
         const columnWidths = Array.from({ length: columns }, (_, index) => (
             typeof storedColumnWidths[index] === 'string' ? storedColumnWidths[index] : ''
         ));
-        const legacy = normalized as TableElement & { header?: unknown; headerBackground?: unknown; headerTextColor?: unknown; cellFontSizes?: unknown };
+        const legacy = normalized as TableElement & { header?: unknown; headerBackground?: unknown; headerTextColor?: unknown; cellFontSizes?: unknown; textColor?: unknown };
         const hasLegacyHeaderBackground = Object.prototype.hasOwnProperty.call(normalized, 'headerBackground');
         const hasLegacyHeaderTextColor = Object.prototype.hasOwnProperty.call(normalized, 'headerTextColor');
         const legacyHeaderBackground = hasLegacyHeaderBackground
@@ -525,7 +523,7 @@ function normalizeElement(element: BlockElement): BlockElement {
                 .find((value) => value);
             return typeof legacyValue === 'string' ? legacyValue : '';
         });
-        const { header: _header, headerBackground: _headerBackground, headerTextColor: _headerTextColor, cellFontSizes: _cellFontSizes, ...rest } = legacy;
+        const { header: _header, headerBackground: _headerBackground, headerTextColor: _headerTextColor, cellFontSizes: _cellFontSizes, textColor: _textColor, ...rest } = legacy;
         return {
             ...rest,
             rows: normalizedRows,
@@ -537,7 +535,6 @@ function normalizeElement(element: BlockElement): BlockElement {
             borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
             borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',
             cellPadding: typeof normalized.cellPadding === 'string' ? normalized.cellPadding : '8px',
-            textColor: typeof normalized.textColor === 'string' ? normalized.textColor : '',
         };
     }
     if (normalized.type === 'icon') {
