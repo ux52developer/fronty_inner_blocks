@@ -488,6 +488,10 @@
     background: #ffffff;
 }
 
+.ib-table-cell-color--text > span {
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
 .ib-color-clear {
     position: absolute;
     top: -5px;
@@ -582,8 +586,14 @@
     cursor: pointer;
 }
 
-.ib-color-swatch--text {
+.ib-color-swatch--text,
+.ib-color-swatch--icon {
     background: #ffffff;
+    color: #444444;
+}
+
+.ib-color-swatch--background,
+.ib-color-swatch--border {
     color: #444444;
 }
 
@@ -594,6 +604,33 @@
     font-weight: 700;
     line-height: 1;
     pointer-events: none;
+}
+
+.ib-color-swatch--background > span {
+    font-size: 9px;
+    letter-spacing: -0.2px;
+}
+
+.ib-color-swatch--border > span {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.ib-color-swatch--icon > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ib-color-swatch--icon svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.35));
+}
+
+.ib-color-swatch--text > span {
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
 }
 
 .ib-table-cell-size:hover {
