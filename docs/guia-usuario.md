@@ -112,7 +112,7 @@ Todos los campos de color de los paneles se muestran como un **círculo** con un
 - **Texto**: letra **A** pintada con el color elegido.
 - **Fondo**: letra **B** sobre el color de fondo (con contraste automático claro/oscuro).
 - **Borde / línea / barra**: símbolo **-**.
-- **Icono**: estrella de icono pintada con el color elegido.
+- **Icono**: letra **i** pintada con el color elegido.
 
 Las celdas de tabla usan los mismos símbolos: **B** para el fondo y **A** para el texto.
 
