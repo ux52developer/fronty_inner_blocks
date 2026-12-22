@@ -384,7 +384,6 @@ export function ElementView({ element }: { element: BlockElement }) {
             const tableWidth = validWidth(element.width);
             const resolvedWidth = tableWidth || 'calc(100% - 16px)';
             const cellBase = {
-                border,
                 padding: element.cellPadding || '8px',
                 textAlign: 'left' as const,
                 verticalAlign: 'top' as const,
@@ -399,6 +398,7 @@ export function ElementView({ element }: { element: BlockElement }) {
                         maxWidth: '100%',
                         boxSizing: 'border-box',
                         overflow: 'hidden',
+                        border,
                         borderRadius: element.radius || undefined,
                     }}
                 >
@@ -407,7 +407,8 @@ export function ElementView({ element }: { element: BlockElement }) {
                             width: '100%',
                             maxWidth: '100%',
                             tableLayout: 'fixed',
-                            borderCollapse: 'collapse',
+                            borderCollapse: 'separate',
+                            borderSpacing: 0,
                             boxSizing: 'border-box',
                             color: element.textColor || undefined,
                         }}
@@ -436,6 +437,8 @@ export function ElementView({ element }: { element: BlockElement }) {
                                             color: cellTextColor || undefined,
                                             fontSize: cellFontSize || undefined,
                                             fontWeight: isHeader ? 600 : 400,
+                                            borderRight: columnIndex < columns - 1 ? border : undefined,
+                                            borderBottom: rowIndex < element.rows.length - 1 ? border : undefined,
                                         };
                                         return isHeader
                                             ? <th key={columnIndex} style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(cell) }} />
