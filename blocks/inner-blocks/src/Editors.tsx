@@ -275,7 +275,9 @@ function ColorField({ label, value, onChange, full, variant = 'background' }: {
                 ? '-'
                 : 'i';
     const swatchStyle = value
-        ? (filled ? { background: value, color: contrastColor(value) } : { color: value })
+        ? (filled
+            ? { background: value, color: contrastColor(value) }
+            : variant === 'text' ? { color: value } : undefined)
         : undefined;
     return (
         <Field label={label} full={full} compact className="ib-field--color">
