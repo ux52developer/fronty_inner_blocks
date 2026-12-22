@@ -596,6 +596,17 @@
     color: #000000;
 }
 
+.ib-color-swatch--text.ib-color-swatch--empty,
+.ib-color-swatch--icon.ib-color-swatch--empty {
+    background: transparent;
+    border-color: #000000;
+}
+
+.ib-color-swatch--text.ib-color-swatch--empty:hover,
+.ib-color-swatch--icon.ib-color-swatch--empty:hover {
+    border-color: #7059d7;
+}
+
 .ib-color-swatch--background,
 .ib-color-swatch--border {
     color: #444444;
