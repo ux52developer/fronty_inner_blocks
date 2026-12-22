@@ -225,7 +225,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Altura tarjeta**: altura fija de la tarjeta; vacío = `auto`.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
 - **Padding botón** (por ejemplo `12px 24px`), **Radio botón** y **Alineación horizontal**.
-- En una misma fila (con wrap si no cabe): **Botón** (texto), **Botón** (fondo), **Borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
+- En una misma fila (con wrap si no cabe): **Botón** (texto), **Botón** (fondo), **Botón** (borde) y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
 - Campos comunes (fondo, padding, radio).
 
 ## 7. Contenido enriquecido y seguridad

@@ -827,7 +827,7 @@ function CardFields({ appBridge, element, onChange }: {
                 <ColorField label="Button" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
                 <ColorField label="Button" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
                 <ColorField
-                    label="Button border"
+                    label="Button"
                     variant="border"
                     value={element.buttonBorderColor}
                     onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
