@@ -494,6 +494,7 @@
 .ib-table-cell-color--empty::after {
     content: '';
     position: absolute;
+    z-index: 2;
     width: 130%;
     height: 1px;
     background: #d0d0d0;
@@ -605,6 +606,7 @@
 .ib-color-swatch--empty::after {
     content: '';
     position: absolute;
+    z-index: 2;
     width: 130%;
     height: 1px;
     background: #d0d0d0;
