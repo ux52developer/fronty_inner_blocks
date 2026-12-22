@@ -981,15 +981,17 @@ function TableFields({ element, onChange }: {
 
     return (
         <>
-            <TextField
-                label="Table width"
-                value={element.width}
-                placeholder="auto, 400px or 80%"
-                onChange={(width) => onChange({ ...element, width })}
-            />
-            <ColorField label="Border" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
-            <TextField label="Border width" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
-            <TextField label="Cell padding" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
+            <div className="ib-table-fields">
+                <TextField
+                    label="Table width"
+                    value={element.width}
+                    placeholder="auto, 400px or 80%"
+                    onChange={(width) => onChange({ ...element, width })}
+                />
+                <ColorField label="Border" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
+                <TextField label="Border width" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
+                <TextField label="Cell padding" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
+            </div>
             <div style={{ display: 'grid', gap: 6, flex: '0 0 100%', minWidth: 0 }}>
                 <span className="ib-field-label" title="Table content (HTML)">Table content (HTML)</span>
                 <div style={{ overflowX: 'auto' }}>

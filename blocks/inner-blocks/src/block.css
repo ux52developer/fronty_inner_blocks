@@ -270,6 +270,23 @@
     align-self: flex-start;
 }
 
+.ib-table-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 10px;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.ib-table-fields > .ib-field,
+.ib-table-fields > .ib-field.ib-field--color {
+    flex: 1 1 100px;
+    width: auto;
+    min-width: 0;
+}
+
 .ib-field {
     align-content: start;
     margin: 0;
