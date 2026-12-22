@@ -382,6 +382,7 @@ export function ElementView({ element }: { element: BlockElement }) {
             const columnWidths = Array.from({ length: columns }, (_, index) => validWidth(element.columnWidths?.[index]));
             const hasExplicitColumnWidth = columnWidths.some((width) => width && width !== 'auto');
             const tableWidth = validWidth(element.width);
+            const resolvedWidth = tableWidth || 'calc(100% - 16px)';
             const cellBase = {
                 border,
                 padding: element.cellPadding || '8px',
@@ -392,10 +393,18 @@ export function ElementView({ element }: { element: BlockElement }) {
                 boxSizing: 'border-box' as const,
             };
             return (
-                <div style={{ width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
+                <div
+                    style={{
+                        width: resolvedWidth,
+                        maxWidth: '100%',
+                        boxSizing: 'border-box',
+                        overflow: 'hidden',
+                        borderRadius: element.radius || undefined,
+                    }}
+                >
                     <table
                         style={{
-                            width: tableWidth || 'calc(100% - 16px)',
+                            width: '100%',
                             maxWidth: '100%',
                             tableLayout: 'fixed',
                             borderCollapse: 'collapse',
