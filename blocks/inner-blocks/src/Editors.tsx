@@ -1381,13 +1381,8 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
                     if (next > 0) onWidthChange(next);
                 }}
             />
-            <ColorField label="Column" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
-            <TextField label="Padding" value={style.padding} onChange={(padding) => onStyleChange({ padding })} />
             <TextField label="Gap" value={style.elementGap} onChange={(elementGap) => onStyleChange({ elementGap })} />
             <TextField label="Margin" value={style.margin} onChange={(margin) => onStyleChange({ margin })} />
-            <ColorField label="Border" variant="border" value={style.borderColor} onChange={(borderColor) => onStyleChange({ borderColor })} />
-            <TextField label="Border width" value={style.borderWidth} onChange={(borderWidth) => onStyleChange({ borderWidth })} />
-            <TextField label="Corner radius" value={style.radius} onChange={(radius) => onStyleChange({ radius })} />
             <SelectField
                 label="Vertical alignment"
                 value={style.verticalAlign}
@@ -1411,6 +1406,13 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
                         </button>
                     ))}
                 </div>
+            </div>
+            <div className="ib-column-common-fields">
+                <ColorField label="Column" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
+                <TextField label="Padding" value={style.padding} onChange={(padding) => onStyleChange({ padding })} />
+                <ColorField label="Border" variant="border" value={style.borderColor} onChange={(borderColor) => onStyleChange({ borderColor })} />
+                <TextField label="Border width" value={style.borderWidth} onChange={(borderWidth) => onStyleChange({ borderWidth })} />
+                <TextField label="Corner radius" value={style.radius} onChange={(radius) => onStyleChange({ radius })} />
             </div>
         </div>
     );
