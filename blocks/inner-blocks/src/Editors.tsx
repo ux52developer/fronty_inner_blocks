@@ -347,6 +347,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
     const [showHtml, setShowHtml] = useState(false);
     const [htmlDraft, setHtmlDraft] = useState(initialHtml);
     const [color, setColor] = useState('#000000');
+    const [hasColor, setHasColor] = useState(false);
     const [fontSize, setFontSize] = useState('16px');
 
     const saveSelection = () => {
@@ -388,10 +389,55 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
 
     const applyColor = (nextColor: string) => {
         setColor(nextColor);
+        setHasColor(true);
         restoreSelection();
         withStyleCss();
         document.execCommand('foreColor', false, nextColor);
         saveSelection();
+    };
+
+    const clearColor = () => {
+        const editor = editorRef.current;
+        if (!editor) return;
+        restoreSelection();
+        const selection = window.getSelection();
+        if (!selection || selection.rangeCount === 0) return;
+        const range = selection.getRangeAt(0);
+        if (!editor.contains(range.commonAncestorContainer)) return;
+        const removeColor = (element: HTMLElement) => {
+            element.style.removeProperty('color');
+            if (element.tagName === 'FONT') element.removeAttribute('color');
+            if (element.getAttribute('style')?.trim() === '') element.removeAttribute('style');
+            if (element.tagName === 'SPAN' && element.attributes.length === 0) {
+                element.replaceWith(...Array.from(element.childNodes));
+            }
+        };
+        if (range.collapsed) {
+            let node = range.startContainer.nodeType === Node.ELEMENT_NODE
+                ? range.startContainer as HTMLElement
+                : range.startContainer.parentElement;
+            while (node && node !== editor) {
+                if (node.style.color || node.tagName === 'FONT') {
+                    removeColor(node);
+                    break;
+                }
+                node = node.parentElement;
+            }
+        } else {
+            const styledElements = Array.from(editor.querySelectorAll<HTMLElement>('*')).filter((element) => (
+                Boolean(element.style.color) || element.tagName === 'FONT'
+            ));
+            for (const element of styledElements) {
+                try {
+                    if (range.intersectsNode(element)) removeColor(element);
+                } catch {
+                    // La selección puede quedar invalidada tras modificar nodos.
+                }
+            }
+        }
+        saveSelection();
+        setHasColor(false);
+        setColor('#000000');
     };
 
     const applyFontSize = (nextSize: string) => {
@@ -473,15 +519,29 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                             <RichTextIcon name={item.icon} />
                         </button>
                     ))}
-                    <input
-                        type="color"
-                        className="ib-rte-color"
-                        value={color}
-                        aria-label="Color texto"
-                        title="Color texto"
-                        onMouseDown={saveSelection}
-                        onChange={(event) => applyColor(event.target.value)}
-                    />
+                    <span className="ib-rte-color-group">
+                        <input
+                            type="color"
+                            className="ib-rte-color"
+                            value={color}
+                            aria-label="Color texto"
+                            title="Color texto"
+                            onMouseDown={saveSelection}
+                            onChange={(event) => applyColor(event.target.value)}
+                        />
+                        {hasColor && (
+                            <button
+                                type="button"
+                                className="ib-color-clear"
+                                aria-label="Quitar color de texto"
+                                title="Quitar color de texto"
+                                onMouseDown={(event) => event.preventDefault()}
+                                onClick={clearColor}
+                            >
+                                ×
+                            </button>
+                        )}
+                    </span>
                     <select
                         value={fontSize}
                         aria-label="Tamaño texto"
@@ -945,7 +1005,7 @@ function TableFields({ element, onChange }: {
                                                     {cellColor && (
                                                         <button
                                                             type="button"
-                                                            className="ib-table-cell-color-clear"
+                                                            className="ib-color-clear"
                                                             aria-label={`Quitar color de fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
                                                             title="Quitar color de fondo"
                                                             onClick={() => updateCellColor(rowIndex, columnIndex, '')}
@@ -973,7 +1033,7 @@ function TableFields({ element, onChange }: {
                                                     {cellTextColor && (
                                                         <button
                                                             type="button"
-                                                            className="ib-table-cell-color-clear"
+                                                            className="ib-color-clear"
                                                             aria-label={`Quitar color de texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
                                                             title="Quitar color de texto"
                                                             onClick={() => updateCellTextColor(rowIndex, columnIndex, '')}

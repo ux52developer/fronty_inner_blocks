@@ -58,6 +58,12 @@
     color: #7059d7;
 }
 
+.ib-rte-color-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
 .ib-rte-color {
     width: 26px;
     height: 26px;
@@ -500,7 +506,7 @@
     background: #ffffff;
 }
 
-.ib-table-cell-color-clear {
+.ib-color-clear {
     position: absolute;
     top: -5px;
     right: -5px;
@@ -520,7 +526,7 @@
     cursor: pointer;
 }
 
-.ib-table-cell-color-clear:hover {
+.ib-color-clear:hover {
     border-color: #7059d7;
     color: #000000;
 }
