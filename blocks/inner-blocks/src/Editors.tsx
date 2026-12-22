@@ -237,26 +237,41 @@ function TextField({ label, value, onChange, type = 'text', full, action, hideLa
     );
 }
 
-function ColorField({ label, value, onChange, placeholder, full }: {
+function toColorInputValue(value: string): string {
+    const trimmed = value.trim();
+    if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed;
+    if (/^#[0-9a-f]{3}$/i.test(trimmed)) {
+        return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`;
+    }
+    return '#000000';
+}
+
+function ColorField({ label, value, onChange, full }: {
     label: string;
     value: string;
     onChange: (value: string) => void;
-    placeholder?: string;
     full?: boolean;
 }) {
     return (
         <Field label={label} full={full}>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', minWidth: 0 }}>
-                <input
-                    value={value}
-                    placeholder={placeholder}
-                    onChange={(event) => onChange(event.target.value)}
-                    style={{ ...fieldStyle, height: 32, paddingRight: value ? 26 : undefined }}
-                />
+            <div className="ib-color-field">
+                <span
+                    className={value ? 'ib-color-swatch' : 'ib-color-swatch ib-color-swatch--empty'}
+                    style={value ? { background: value } : undefined}
+                    title={label}
+                >
+                    <input
+                        type="color"
+                        value={toColorInputValue(value)}
+                        aria-label={label}
+                        title={label}
+                        onChange={(event) => onChange(event.target.value)}
+                    />
+                </span>
                 {value && (
                     <button
                         type="button"
-                        className="ib-field-clear"
+                        className="ib-color-clear"
                         aria-label={`Quitar ${label}`}
                         title={`Quitar ${label}`}
                         onMouseDown={(event) => event.preventDefault()}
@@ -773,7 +788,6 @@ function CardFields({ appBridge, element, onChange }: {
                 <ColorField
                     label="Color borde botón"
                     value={element.buttonBorderColor}
-                    placeholder="Vacío = fondo"
                     onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
                 />
                 <TextField
