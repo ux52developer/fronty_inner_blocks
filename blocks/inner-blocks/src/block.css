@@ -193,7 +193,7 @@
     left: 50%;
     right: auto;
     width: max(480px, 75vw);
-    min-width: 75vw;
+    min-width: min(360px, calc(100vw - 32px));
     min-height: 160px;
     max-width: calc(100vw - 32px);
     max-height: 85vh;
@@ -352,7 +352,7 @@
     left: 50%;
     right: auto;
     width: max(480px, 75vw);
-    min-width: 75vw;
+    min-width: min(360px, calc(100vw - 32px));
     min-height: 160px;
     max-width: calc(100vw - 32px);
     max-height: 85vh;
