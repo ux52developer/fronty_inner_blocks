@@ -782,10 +782,7 @@ function TableFields({ element, onChange }: {
         { length: columns },
         (_, columnIndex) => element.cellTextColors?.[rowIndex]?.[columnIndex] ?? '',
     ));
-    const cellFontSizes = element.rows.map((row, rowIndex) => Array.from(
-        { length: columns },
-        (_, columnIndex) => element.cellFontSizes?.[rowIndex]?.[columnIndex] ?? '',
-    ));
+    const columnFontSizes = Array.from({ length: columns }, (_, index) => element.columnFontSizes?.[index] ?? '');
 
     const updateColumnWidth = (columnIndex: number, value: string) => {
         onChange({
@@ -812,12 +809,10 @@ function TableFields({ element, onChange }: {
         });
     };
 
-    const updateCellFontSize = (rowIndex: number, columnIndex: number, size: string) => {
+    const updateColumnFontSize = (columnIndex: number, size: string) => {
         onChange({
             ...element,
-            cellFontSizes: cellFontSizes.map((row, r) => row.map((current, c) => (
-                r === rowIndex && c === columnIndex ? size : current
-            ))),
+            columnFontSizes: columnFontSizes.map((current, index) => (index === columnIndex ? size : current)),
         });
     };
 
@@ -835,7 +830,6 @@ function TableFields({ element, onChange }: {
         rows: [...element.rows, new Array(columns).fill('')],
         cellColors: [...cellColors, new Array(columns).fill('')],
         cellTextColors: [...cellTextColors, new Array(columns).fill('')],
-        cellFontSizes: [...cellFontSizes, new Array(columns).fill('')],
     });
 
     const removeRow = (rowIndex: number) => {
@@ -845,7 +839,6 @@ function TableFields({ element, onChange }: {
             rows: element.rows.filter((_, index) => index !== rowIndex),
             cellColors: cellColors.filter((_, index) => index !== rowIndex),
             cellTextColors: cellTextColors.filter((_, index) => index !== rowIndex),
-            cellFontSizes: cellFontSizes.filter((_, index) => index !== rowIndex),
         });
     };
 
@@ -853,9 +846,9 @@ function TableFields({ element, onChange }: {
         ...element,
         rows: element.rows.map((row) => [...row, '']),
         columnWidths: [...columnWidths, ''],
+        columnFontSizes: [...columnFontSizes, ''],
         cellColors: cellColors.map((row) => [...row, '']),
         cellTextColors: cellTextColors.map((row) => [...row, '']),
-        cellFontSizes: cellFontSizes.map((row) => [...row, '']),
     });
 
     const removeColumn = () => {
@@ -864,9 +857,9 @@ function TableFields({ element, onChange }: {
             ...element,
             rows: element.rows.map((row) => row.slice(0, -1)),
             columnWidths: columnWidths.slice(0, -1),
+            columnFontSizes: columnFontSizes.slice(0, -1),
             cellColors: cellColors.map((row) => row.slice(0, -1)),
             cellTextColors: cellTextColors.map((row) => row.slice(0, -1)),
-            cellFontSizes: cellFontSizes.map((row) => row.slice(0, -1)),
         });
     };
 
@@ -889,22 +882,35 @@ function TableFields({ element, onChange }: {
                     <div
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: `repeat(${columns}, minmax(150px, 1fr)) auto`,
+                            gridTemplateColumns: `repeat(${columns}, minmax(120px, 1fr)) auto`,
                             gap: 4,
                             alignItems: 'center',
                         }}
                     >
                         {columnWidths.map((columnWidth, columnIndex) => (
-                            <input
-                                key={`column-width-${columnIndex}`}
-                                type="text"
-                                value={columnWidth}
-                                placeholder="auto"
-                                title={`Ancho columna ${columnIndex + 1} (px, % o auto)`}
-                                aria-label={`Ancho columna ${columnIndex + 1}`}
-                                onChange={(event) => updateColumnWidth(columnIndex, event.target.value)}
-                                style={{ ...fieldStyle, minHeight: 0, height: 26, padding: '0 4px', fontSize: 10, textAlign: 'center' }}
-                            />
+                            <div key={`column-width-${columnIndex}`} style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
+                                <input
+                                    type="text"
+                                    value={columnWidth}
+                                    placeholder="auto"
+                                    title={`Ancho columna ${columnIndex + 1} (px, % o auto)`}
+                                    aria-label={`Ancho columna ${columnIndex + 1}`}
+                                    onChange={(event) => updateColumnWidth(columnIndex, event.target.value)}
+                                    style={{ ...fieldStyle, flex: '1 1 auto', width: 'auto', minWidth: 0, minHeight: 0, height: 26, padding: '0 4px', fontSize: 10, textAlign: 'center' }}
+                                />
+                                <select
+                                    className="ib-table-cell-size"
+                                    value={columnFontSizes[columnIndex] ?? ''}
+                                    aria-label={`Tamaño texto columna ${columnIndex + 1}`}
+                                    title="Tamaño de texto de la columna"
+                                    onChange={(event) => updateColumnFontSize(columnIndex, event.target.value)}
+                                >
+                                    <option value="">Auto</option>
+                                    {textSizes.map((size) => (
+                                        <option key={size.value} value={size.value}>{size.label}px</option>
+                                    ))}
+                                </select>
+                            </div>
                         ))}
                         <span />
                         {element.rows.map((row, rowIndex) => (
@@ -912,7 +918,6 @@ function TableFields({ element, onChange }: {
                                 {Array.from({ length: columns }, (_, columnIndex) => {
                                     const cellColor = cellColors[rowIndex]?.[columnIndex] ?? '';
                                     const cellTextColor = cellTextColors[rowIndex]?.[columnIndex] ?? '';
-                                    const cellFontSize = cellFontSizes[rowIndex]?.[columnIndex] ?? '';
                                     return (
                                         <div key={columnIndex} style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
                                             <textarea
@@ -977,18 +982,6 @@ function TableFields({ element, onChange }: {
                                                         </button>
                                                     )}
                                                 </div>
-                                                <select
-                                                    className="ib-table-cell-size"
-                                                    value={cellFontSize}
-                                                    aria-label={`Tamaño texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                                    title="Tamaño de texto de celda"
-                                                    onChange={(event) => updateCellFontSize(rowIndex, columnIndex, event.target.value)}
-                                                >
-                                                    <option value="">Auto</option>
-                                                    {textSizes.map((size) => (
-                                                        <option key={size.value} value={size.value}>{size.label}px</option>
-                                                    ))}
-                                                </select>
                                             </div>
                                         </div>
                                     );

@@ -133,7 +133,7 @@ export type TableElement = {
     columnWidths: string[];
     cellColors: string[][];
     cellTextColors: string[][];
-    cellFontSizes: string[][];
+    columnFontSizes: string[];
     header: boolean;
     borderColor: string;
     borderWidth: string;
@@ -331,7 +331,7 @@ export function createElement(type: ElementType): BlockElement {
                 columnWidths: ['', ''],
                 cellColors: [['#f5f5f5', '#f5f5f5'], ['', '']],
                 cellTextColors: [['', ''], ['', '']],
-                cellFontSizes: [['', ''], ['', '']],
+                columnFontSizes: ['', ''],
                 header: true,
                 borderColor: '#dddddd',
                 borderWidth: '1px',
@@ -499,7 +499,7 @@ function normalizeElement(element: BlockElement): BlockElement {
         const columnWidths = Array.from({ length: columns }, (_, index) => (
             typeof storedColumnWidths[index] === 'string' ? storedColumnWidths[index] : ''
         ));
-        const legacy = normalized as TableElement & { headerBackground?: unknown; headerTextColor?: unknown };
+        const legacy = normalized as TableElement & { headerBackground?: unknown; headerTextColor?: unknown; cellFontSizes?: unknown };
         const hasLegacyHeaderBackground = Object.prototype.hasOwnProperty.call(normalized, 'headerBackground');
         const hasLegacyHeaderTextColor = Object.prototype.hasOwnProperty.call(normalized, 'headerTextColor');
         const legacyHeaderBackground = hasLegacyHeaderBackground
@@ -518,8 +518,16 @@ function normalizeElement(element: BlockElement): BlockElement {
         });
         const cellColors = buildCellMatrix(normalized.cellColors, legacyHeaderBackground);
         const cellTextColors = buildCellMatrix(normalized.cellTextColors, legacyHeaderTextColor);
-        const cellFontSizes = buildCellMatrix(normalized.cellFontSizes);
-        const { headerBackground: _headerBackground, headerTextColor: _headerTextColor, ...rest } = legacy;
+        const storedColumnFontSizes = Array.isArray(normalized.columnFontSizes) ? normalized.columnFontSizes : [];
+        const storedLegacyCellFontSizes = Array.isArray(legacy.cellFontSizes) ? legacy.cellFontSizes : [];
+        const columnFontSizes = Array.from({ length: columns }, (_, columnIndex) => {
+            if (typeof storedColumnFontSizes[columnIndex] === 'string') return storedColumnFontSizes[columnIndex];
+            const legacyValue = storedLegacyCellFontSizes
+                .map((row) => (Array.isArray(row) && typeof row[columnIndex] === 'string' ? row[columnIndex] : ''))
+                .find((value) => value);
+            return typeof legacyValue === 'string' ? legacyValue : '';
+        });
+        const { headerBackground: _headerBackground, headerTextColor: _headerTextColor, cellFontSizes: _cellFontSizes, ...rest } = legacy;
         return {
             ...rest,
             rows: normalizedRows,
@@ -527,7 +535,7 @@ function normalizeElement(element: BlockElement): BlockElement {
             columnWidths,
             cellColors,
             cellTextColors,
-            cellFontSizes,
+            columnFontSizes,
             header: typeof normalized.header === 'boolean' ? normalized.header : true,
             borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
             borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',

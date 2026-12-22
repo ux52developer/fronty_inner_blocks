@@ -420,7 +420,7 @@ export function ElementView({ element }: { element: BlockElement }) {
                                         const isHeader = element.header && rowIndex === 0;
                                         const cellColor = element.cellColors?.[rowIndex]?.[columnIndex]?.trim();
                                         const cellTextColor = element.cellTextColors?.[rowIndex]?.[columnIndex]?.trim();
-                                        const cellFontSize = element.cellFontSizes?.[rowIndex]?.[columnIndex]?.trim();
+                                        const cellFontSize = element.columnFontSizes?.[columnIndex]?.trim();
                                         const style = {
                                             ...cellBase,
                                             background: cellColor || undefined,

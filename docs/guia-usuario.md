@@ -186,9 +186,8 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Color de texto** (global), **Color de borde**, **Grosor de borde**, **Padding de celda**.
 - **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.) y tiene a su lado:
   - un **círculo para el color de fondo** de la celda (opcional; con **×** para quitarlo);
-  - un **círculo con «A» para el color de texto** de la celda (opcional; con **×** para quitarlo);
-  - un **selector de tamaño de texto** (`Auto` o `12px`–`48px`).
-  Encima de cada columna hay un campo de ancho que acepta `px`, `%`, `auto` o vacío; si está vacío, las columnas se reparten a partes iguales.
+  - un **círculo con «A» para el color de texto** de la celda (opcional; con **×** para quitarlo).
+  Encima de cada columna hay un campo de ancho que acepta `px`, `%`, `auto` o vacío (si está vacío, las columnas se reparten a partes iguales) y, a su lado, un **selector de tamaño de texto** (`Auto` o `12px`–`48px`) que se aplica a toda la columna.
 - Botones **Añadir fila**, **Añadir columna**, **Quitar columna** y papelera por fila. Siempre debe quedar al menos una fila y una columna.
 
 ![Panel de configuración de tabla](img/05-panel-tabla.png)
