@@ -104,7 +104,7 @@ Ajustes de Frontify (`defineSettings`): `sectionWidth` (`full` | `max`), `gap`, 
 - `ElementPanel`: panel flotante con cabecera `Configuración de <elemento>`, campos del `ElementFields`, campos comunes (`background`, `padding`, `radius`; en acordeón con etiqueta "(cabecera)") y botón de cerrar sin tooltip.
 - `ColumnEditor`: panel flotante con **Proporción**, **Fondo**, **Padding**, **Margen**, **Color del borde**, **Grosor del borde**, **Radio de esquina**, **Alineación vertical**, **Orden en móvil**, checkboxes de ocultar y la rejilla de botones **Añadir elemento**.
 - `usePanelDrag`: arrastre por la cabecera con Pointer Events y `setPointerCapture`; aplica `transform: translate(...)`.
-- Los paneles usan `position: absolute` y `resize: both` desde CSS; ancho inicial `min(480px, calc(100vw - 32px))`, `min-width: min(360px, calc(100vw - 32px))` y `max-width: min(560px, calc(100vw - 32px))`; no los conviertas en modales ni los saques del flujo del bloque.
+- Los paneles usan `position: absolute` y `resize: both` desde CSS; `width: max(480px, 50vw)`, `min-width: 50vw` y `max-width: calc(100vw - 32px)`; no los conviertas en modales ni los saques del flujo del bloque.
 
 ### `block.css`
 

@@ -192,10 +192,10 @@
     top: 36px;
     left: 0;
     right: auto;
-    width: min(480px, calc(100vw - 32px));
-    min-width: min(360px, calc(100vw - 32px));
+    width: max(480px, 50vw);
+    min-width: 50vw;
     min-height: 160px;
-    max-width: min(560px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     max-height: 85vh;
     box-sizing: border-box;
     z-index: 20;
@@ -351,10 +351,10 @@
     top: 36px;
     left: 0;
     right: auto;
-    width: min(480px, calc(100vw - 32px));
-    min-width: min(360px, calc(100vw - 32px));
+    width: max(480px, 50vw);
+    min-width: 50vw;
     min-height: 160px;
-    max-width: min(560px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     max-height: 85vh;
     box-sizing: border-box;
     z-index: 30;
