@@ -110,11 +110,11 @@ En el **Acordeón** estos tres campos se aplican solo a la cabecera y aparecen e
 Todos los campos de color de los paneles se muestran como un **círculo** con un símbolo según su uso, una línea diagonal si están vacíos y una **×** circular superpuesta para vaciarlos cuando tienen color:
 
 - **Texto**: letra **A** pintada con el color elegido.
-- **Fondo**: **Bg** sobre el color de fondo (con contraste automático claro/oscuro).
-- **Borde / línea / barra**: símbolo **|**.
+- **Fondo**: letra **B** sobre el color de fondo (con contraste automático claro/oscuro).
+- **Borde / línea / barra**: símbolo **-**.
 - **Icono**: estrella de icono pintada con el color elegido.
 
-Las celdas de tabla usan los mismos símbolos: **Bg** para el fondo y **A** para el texto.
+Las celdas de tabla usan los mismos símbolos: **B** para el fondo y **A** para el texto.
 
 ### Título
 

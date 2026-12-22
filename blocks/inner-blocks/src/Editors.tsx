@@ -270,9 +270,9 @@ function ColorField({ label, value, onChange, full, variant = 'background' }: {
     const badge = variant === 'text'
         ? 'A'
         : variant === 'background'
-            ? 'Bg'
+            ? 'B'
             : variant === 'border'
-                ? '|'
+                ? '-'
                 : (
                     <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
                         <path d="M12 2l2.9 6.9L22 12l-7.1 3.1L12 22l-2.9-6.9L2 12l7.1-3.1z" />
@@ -1058,7 +1058,7 @@ function TableFields({ element, onChange }: {
                                                             aria-label={`Color fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
                                                             onChange={(event) => updateCellColor(rowIndex, columnIndex, event.target.value)}
                                                         />
-                                                        <span aria-hidden="true" style={{ fontSize: 9 }}>Bg</span>
+                                                        <span aria-hidden="true">B</span>
                                                     </label>
                                                     {cellColor && (
                                                         <button

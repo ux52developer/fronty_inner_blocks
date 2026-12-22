@@ -606,11 +606,6 @@
     pointer-events: none;
 }
 
-.ib-color-swatch--background > span {
-    font-size: 9px;
-    letter-spacing: -0.2px;
-}
-
 .ib-color-swatch--border > span {
     font-size: 13px;
     font-weight: 400;
