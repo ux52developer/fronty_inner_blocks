@@ -1137,9 +1137,11 @@ function ElementFields({ appBridge, element, onChange }: {
             return (
                 <>
                     <TextField label="Text" value={element.text} onChange={(text) => onChange({ ...element, text })} />
-                    <SelectField label="Level" value={element.level} options={headingLevels} onChange={(level) => onChange({ ...element, level })} />
-                    <AlignField label="Alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
-                    <ColorField label="Title" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <div className="ib-heading-fields">
+                        <SelectField label="Level" value={element.level} options={headingLevels} onChange={(level) => onChange({ ...element, level })} />
+                        <AlignField label="Alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+                        <ColorField label="Title" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    </div>
                 </>
             );
         case 'text':

@@ -238,6 +238,22 @@
     align-content: start;
 }
 
+.ib-heading-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 10px;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.ib-heading-fields > .ib-field {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+}
+
 .ib-icon-fields {
     display: flex;
     flex-wrap: wrap;
