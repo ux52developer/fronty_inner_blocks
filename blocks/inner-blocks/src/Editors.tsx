@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { AssetChooserObjectType, useAssetChooser } from '@frontify/app-bridge';
 import type { BlockProps } from '@frontify/guideline-blocks-settings';
 
@@ -738,11 +738,24 @@ function TableFields({ element, onChange }: {
 }) {
     const columns = Math.max(1, ...element.rows.map((row) => row.length));
     const columnWidths = Array.from({ length: columns }, (_, index) => element.columnWidths?.[index] ?? '');
+    const cellColors = element.rows.map((row, rowIndex) => Array.from(
+        { length: columns },
+        (_, columnIndex) => element.cellColors?.[rowIndex]?.[columnIndex] ?? '',
+    ));
 
     const updateColumnWidth = (columnIndex: number, value: string) => {
         onChange({
             ...element,
             columnWidths: columnWidths.map((width, index) => (index === columnIndex ? value : width)),
+        });
+    };
+
+    const updateCellColor = (rowIndex: number, columnIndex: number, color: string) => {
+        onChange({
+            ...element,
+            cellColors: cellColors.map((row, r) => row.map((current, c) => (
+                r === rowIndex && c === columnIndex ? color : current
+            ))),
         });
     };
 
@@ -758,17 +771,23 @@ function TableFields({ element, onChange }: {
     const addRow = () => onChange({
         ...element,
         rows: [...element.rows, new Array(columns).fill('')],
+        cellColors: [...cellColors, new Array(columns).fill('')],
     });
 
     const removeRow = (rowIndex: number) => {
         if (element.rows.length <= 1) return;
-        onChange({ ...element, rows: element.rows.filter((_, index) => index !== rowIndex) });
+        onChange({
+            ...element,
+            rows: element.rows.filter((_, index) => index !== rowIndex),
+            cellColors: cellColors.filter((_, index) => index !== rowIndex),
+        });
     };
 
     const addColumn = () => onChange({
         ...element,
         rows: element.rows.map((row) => [...row, '']),
         columnWidths: [...columnWidths, ''],
+        cellColors: cellColors.map((row) => [...row, '']),
     });
 
     const removeColumn = () => {
@@ -777,6 +796,7 @@ function TableFields({ element, onChange }: {
             ...element,
             rows: element.rows.map((row) => row.slice(0, -1)),
             columnWidths: columnWidths.slice(0, -1),
+            cellColors: cellColors.map((row) => row.slice(0, -1)),
         });
     };
 
@@ -801,7 +821,7 @@ function TableFields({ element, onChange }: {
                     <div
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: `repeat(${columns}, minmax(70px, 1fr)) auto`,
+                            gridTemplateColumns: `repeat(${columns}, minmax(110px, 1fr)) auto`,
                             gap: 4,
                             alignItems: 'center',
                         }}
@@ -821,17 +841,46 @@ function TableFields({ element, onChange }: {
                         <span />
                         {element.rows.map((row, rowIndex) => (
                             <Fragment key={rowIndex}>
-                                {Array.from({ length: columns }, (_, columnIndex) => (
-                                    <textarea
-                                        key={columnIndex}
-                                        rows={2}
-                                        spellCheck={false}
-                                        value={row[columnIndex] ?? ''}
-                                        aria-label={`Fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                        onChange={(event) => updateCell(rowIndex, columnIndex, event.target.value)}
-                                        style={{ ...fieldStyle, minHeight: 0, lineHeight: 1.3, resize: 'vertical' }}
-                                    />
-                                ))}
+                                {Array.from({ length: columns }, (_, columnIndex) => {
+                                    const cellColor = cellColors[rowIndex]?.[columnIndex] ?? '';
+                                    return (
+                                        <div key={columnIndex} style={{ display: 'flex', alignItems: 'flex-start', gap: 4, minWidth: 0 }}>
+                                            <textarea
+                                                rows={2}
+                                                spellCheck={false}
+                                                value={row[columnIndex] ?? ''}
+                                                aria-label={`Fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                onChange={(event) => updateCell(rowIndex, columnIndex, event.target.value)}
+                                                style={{ ...fieldStyle, flex: '1 1 auto', minWidth: 0, minHeight: 0, lineHeight: 1.3, resize: 'vertical' }}
+                                            />
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: 2, flex: '0 0 auto' }}>
+                                                <label
+                                                    className={cellColor ? 'ib-table-cell-color' : 'ib-table-cell-color ib-table-cell-color--empty'}
+                                                    style={cellColor ? { background: cellColor } : undefined}
+                                                    title="Color de celda (vacío = sin color)"
+                                                >
+                                                    <input
+                                                        type="color"
+                                                        value={cellColor || '#000000'}
+                                                        aria-label={`Color celda fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                        onChange={(event) => updateCellColor(rowIndex, columnIndex, event.target.value)}
+                                                    />
+                                                </label>
+                                                {cellColor && (
+                                                    <button
+                                                        type="button"
+                                                        className="ib-table-cell-color-clear"
+                                                        aria-label={`Quitar color fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                        title="Quitar color"
+                                                        onClick={() => updateCellColor(rowIndex, columnIndex, '')}
+                                                    >
+                                                        ×
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
                                 <IconButton
                                     icon="trash"
                                     label="Eliminar fila"
@@ -991,27 +1040,6 @@ export function ElementToolbar({ element, index, total, open, canPaste, onToggle
     );
 }
 
-function usePanelMinWidth() {
-    const ref = useRef<HTMLDivElement>(null);
-    const [minWidth, setMinWidth] = useState<number>();
-
-    useEffect(() => {
-        const container = ref.current?.closest('.ib-root');
-        if (!(container instanceof HTMLElement)) return;
-        const update = () => setMinWidth(container.clientWidth * 0.5);
-        update();
-        const observer = new ResizeObserver(update);
-        observer.observe(container);
-        window.addEventListener('resize', update);
-        return () => {
-            observer.disconnect();
-            window.removeEventListener('resize', update);
-        };
-    }, []);
-
-    return { ref, minWidth };
-}
-
 function usePanelDrag() {
     const [offset, setOffset] = useState({ x: 0, y: 0 });
     const [dragging, setDragging] = useState(false);
@@ -1070,13 +1098,11 @@ export function ElementPanel({ appBridge, element, onChange, onClose }: {
     onClose: () => void;
 }) {
     const { dragging, style, handleProps } = usePanelDrag();
-    const { ref, minWidth } = usePanelMinWidth();
 
     return (
         <div
-            ref={ref}
             className={dragging ? 'ib-element-panel ib-panel-dragging' : 'ib-element-panel'}
-            style={{ ...style, minWidth }}
+            style={style}
         >
             <div className="ib-panel-header" {...handleProps}>
                 <strong>Configuración de {elementLabel(element).toLowerCase()}</strong>
@@ -1113,13 +1139,11 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
     onClose: () => void;
 }) {
     const { dragging, style: dragStyle, handleProps } = usePanelDrag();
-    const { ref, minWidth } = usePanelMinWidth();
 
     return (
         <div
-            ref={ref}
             className={dragging ? 'ib-column-panel ib-panel-dragging' : 'ib-column-panel'}
-            style={{ ...dragStyle, minWidth }}
+            style={dragStyle}
         >
             <div className="ib-panel-header" {...handleProps}>
                 <strong>Configuración de columna</strong>

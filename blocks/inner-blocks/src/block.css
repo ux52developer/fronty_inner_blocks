@@ -191,10 +191,11 @@
     position: absolute;
     top: 36px;
     left: 0;
-    right: 0;
+    right: auto;
+    width: min(480px, calc(100vw - 32px));
     min-width: 280px;
     min-height: 160px;
-    max-width: 90vw;
+    max-width: min(560px, calc(100vw - 32px));
     max-height: 85vh;
     box-sizing: border-box;
     z-index: 20;
@@ -349,10 +350,11 @@
     position: absolute;
     top: 36px;
     left: 0;
-    right: 0;
+    right: auto;
+    width: min(480px, calc(100vw - 32px));
     min-width: 280px;
     min-height: 160px;
-    max-width: 90vw;
+    max-width: min(560px, calc(100vw - 32px));
     max-height: 85vh;
     box-sizing: border-box;
     z-index: 30;
@@ -436,6 +438,63 @@
     background: #7059d7;
     border-color: #7059d7;
     color: #ffffff;
+}
+
+.ib-table-cell-color {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #cfcfcf;
+    border-radius: 50%;
+    background: #ffffff;
+    box-sizing: border-box;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.ib-table-cell-color:hover {
+    border-color: #7059d7;
+}
+
+.ib-table-cell-color--empty::after {
+    content: '';
+    position: absolute;
+    width: 130%;
+    height: 1px;
+    background: #d0d0d0;
+    transform: rotate(-45deg);
+    pointer-events: none;
+}
+
+.ib-table-cell-color input[type='color'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.ib-table-cell-color-clear {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #888888;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ib-table-cell-color-clear:hover {
+    color: #000000;
 }
 
 .ib-add-element-button:disabled {

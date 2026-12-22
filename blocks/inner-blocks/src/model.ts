@@ -131,6 +131,7 @@ export type TableElement = {
     rows: string[][];
     width: string;
     columnWidths: string[];
+    cellColors: string[][];
     header: boolean;
     borderColor: string;
     borderWidth: string;
@@ -328,6 +329,7 @@ export function createElement(type: ElementType): BlockElement {
                 rows: [['Columna 1', 'Columna 2'], ['', '']],
                 width: '',
                 columnWidths: ['', ''],
+                cellColors: [['', ''], ['', '']],
                 header: true,
                 borderColor: '#dddddd',
                 borderWidth: '1px',
@@ -497,11 +499,19 @@ function normalizeElement(element: BlockElement): BlockElement {
         const columnWidths = Array.from({ length: columns }, (_, index) => (
             typeof storedColumnWidths[index] === 'string' ? storedColumnWidths[index] : ''
         ));
+        const storedCellColors = Array.isArray(normalized.cellColors) ? normalized.cellColors : [];
+        const cellColors = normalizedRows.map((row, rowIndex) => {
+            const storedRow = Array.isArray(storedCellColors[rowIndex]) ? storedCellColors[rowIndex] : [];
+            return row.map((_, columnIndex) => (
+                typeof storedRow[columnIndex] === 'string' ? storedRow[columnIndex] : ''
+            ));
+        });
         return {
             ...normalized,
             rows: normalizedRows,
             width: typeof normalized.width === 'string' ? normalized.width : '',
             columnWidths,
+            cellColors,
             header: typeof normalized.header === 'boolean' ? normalized.header : true,
             borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
             borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',

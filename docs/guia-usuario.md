@@ -94,7 +94,7 @@ Notas:
 Los paneles de **columna** y de **elemento** son flotantes:
 
 - **Arrastrar**: mantén pulsado el encabezado del panel y muévelo a donde quieras.
-- **Redimensionar**: arrastra la esquina inferior derecha. El ancho mínimo es la mitad del ancho del bloque.
+- **Redimensionar**: arrastra la esquina inferior derecha. El ancho se mueve entre 280 px y 560 px como máximo (o el ancho de la ventana menos 32 px en pantallas pequeñas); el ancho inicial es 480 px.
 - **Cerrar**: pulsa el botón **×** del encabezado o abre otro panel.
 
 ## 6. Tipos de elemento y sus opciones
@@ -183,7 +183,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Ancho tabla**: acepta `px`, `%`, `auto` o vacío. Si está vacío, la tabla ocupa el ancho del padre menos 16 px de la derecha para evitar scroll horizontal.
 - **Color de texto**, **Color de borde**, **Grosor de borde**, **Padding de celda**.
 - **Color de fondo de cabecera** y **Color de texto de cabecera**.
-- **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.). Encima de cada columna hay un campo de ancho que acepta `px`, `%`, `auto` o vacío; si está vacío, las columnas se reparten a partes iguales.
+- **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.) y tiene al lado un círculo para asignarle un **color de celda opcional**; si tiene color aparece una **×** para quitarlo. Encima de cada columna hay un campo de ancho que acepta `px`, `%`, `auto` o vacío; si está vacío, las columnas se reparten a partes iguales.
 - Botones **Añadir fila**, **Añadir columna**, **Quitar columna** y papelera por fila. Siempre debe quedar al menos una fila y una columna.
 
 ![Panel de configuración de tabla](img/05-panel-tabla.png)
