@@ -538,6 +538,32 @@
     box-sizing: border-box;
 }
 
+.ib-field-clear {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #666666;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.ib-field-clear:hover {
+    border-color: #7059d7;
+    color: #000000;
+}
+
 .ib-table-cell-size:hover {
     border-color: #7059d7;
     color: #7059d7;

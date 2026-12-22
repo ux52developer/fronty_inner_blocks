@@ -107,6 +107,8 @@ Todos los elementos tienen, al final de su panel, tres campos comunes:
 
 En el **Acordeón** estos tres campos se aplican solo a la cabecera y aparecen etiquetados como **(cabecera)**.
 
+Todos los campos de color de los paneles (color de texto, fondo, bordes, etc.) tienen una **×** circular para vaciar el valor y volver al color por defecto o sin color.
+
 ### Título
 
 - **Texto**, **Nivel** (`H1`–`H6`), **Alineación** (izquierda/centro/derecha) y **Color**.
