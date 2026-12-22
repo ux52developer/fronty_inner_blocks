@@ -91,7 +91,7 @@ Notas:
 
 ## 5. Paneles de configuración
 
-Los paneles de **columna** y de **elemento** son flotantes:
+Los paneles de **columna** y de **elemento** son flotantes y se abren centrados en la pantalla:
 
 - **Arrastrar**: mantén pulsado el encabezado del panel y muévelo a donde quieras.
 - **Redimensionar**: arrastra la esquina inferior derecha. El ancho mínimo es la mitad de la pantalla (`50vw`) y el máximo el ancho de la ventana menos 32 px; el ancho inicial es `max(480px, 50vw)`.

@@ -1081,7 +1081,7 @@ function usePanelDrag() {
 
     return {
         dragging,
-        style: { transform: `translate(${offset.x}px, ${offset.y}px)` },
+        style: { transform: `translate(calc(-50% + ${offset.x}px), calc(-50% + ${offset.y}px))` },
         handleProps: {
             onPointerDown,
             onPointerMove,
