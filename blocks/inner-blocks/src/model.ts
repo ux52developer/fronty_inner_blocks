@@ -132,13 +132,13 @@ export type TableElement = {
     width: string;
     columnWidths: string[];
     cellColors: string[][];
+    cellTextColors: string[][];
+    cellFontSizes: string[][];
     header: boolean;
     borderColor: string;
     borderWidth: string;
     cellPadding: string;
     textColor: string;
-    headerBackground: string;
-    headerTextColor: string;
     background: string;
     radius: string;
     padding: string;
@@ -329,14 +329,14 @@ export function createElement(type: ElementType): BlockElement {
                 rows: [['Columna 1', 'Columna 2'], ['', '']],
                 width: '',
                 columnWidths: ['', ''],
-                cellColors: [['', ''], ['', '']],
+                cellColors: [['#f5f5f5', '#f5f5f5'], ['', '']],
+                cellTextColors: [['', ''], ['', '']],
+                cellFontSizes: [['', ''], ['', '']],
                 header: true,
                 borderColor: '#dddddd',
                 borderWidth: '1px',
                 cellPadding: '8px',
                 textColor: '',
-                headerBackground: '#f5f5f5',
-                headerTextColor: '',
                 background: '',
                 radius: '0px',
                 padding: '',
@@ -499,26 +499,40 @@ function normalizeElement(element: BlockElement): BlockElement {
         const columnWidths = Array.from({ length: columns }, (_, index) => (
             typeof storedColumnWidths[index] === 'string' ? storedColumnWidths[index] : ''
         ));
-        const storedCellColors = Array.isArray(normalized.cellColors) ? normalized.cellColors : [];
-        const cellColors = normalizedRows.map((row, rowIndex) => {
-            const storedRow = Array.isArray(storedCellColors[rowIndex]) ? storedCellColors[rowIndex] : [];
-            return row.map((_, columnIndex) => (
-                typeof storedRow[columnIndex] === 'string' ? storedRow[columnIndex] : ''
-            ));
+        const legacy = normalized as TableElement & { headerBackground?: unknown; headerTextColor?: unknown };
+        const hasLegacyHeaderBackground = Object.prototype.hasOwnProperty.call(normalized, 'headerBackground');
+        const hasLegacyHeaderTextColor = Object.prototype.hasOwnProperty.call(normalized, 'headerTextColor');
+        const legacyHeaderBackground = hasLegacyHeaderBackground
+            ? (typeof legacy.headerBackground === 'string' ? legacy.headerBackground : '#f5f5f5')
+            : (Array.isArray(normalized.cellColors) ? '' : '#f5f5f5');
+        const legacyHeaderTextColor = hasLegacyHeaderTextColor && typeof legacy.headerTextColor === 'string'
+            ? legacy.headerTextColor
+            : '';
+        const buildCellMatrix = (source: unknown, legacyHeader = '') => normalizedRows.map((row, rowIndex) => {
+            const storedRow = Array.isArray(source) && Array.isArray(source[rowIndex]) ? source[rowIndex] : [];
+            return row.map((_, columnIndex) => {
+                const storedValue = typeof storedRow[columnIndex] === 'string' ? storedRow[columnIndex] : '';
+                if (storedValue) return storedValue;
+                return rowIndex === 0 && legacyHeader ? legacyHeader : '';
+            });
         });
+        const cellColors = buildCellMatrix(normalized.cellColors, legacyHeaderBackground);
+        const cellTextColors = buildCellMatrix(normalized.cellTextColors, legacyHeaderTextColor);
+        const cellFontSizes = buildCellMatrix(normalized.cellFontSizes);
+        const { headerBackground: _headerBackground, headerTextColor: _headerTextColor, ...rest } = legacy;
         return {
-            ...normalized,
+            ...rest,
             rows: normalizedRows,
             width: typeof normalized.width === 'string' ? normalized.width : '',
             columnWidths,
             cellColors,
+            cellTextColors,
+            cellFontSizes,
             header: typeof normalized.header === 'boolean' ? normalized.header : true,
             borderColor: typeof normalized.borderColor === 'string' ? normalized.borderColor : '#dddddd',
             borderWidth: typeof normalized.borderWidth === 'string' ? normalized.borderWidth : '1px',
             cellPadding: typeof normalized.cellPadding === 'string' ? normalized.cellPadding : '8px',
             textColor: typeof normalized.textColor === 'string' ? normalized.textColor : '',
-            headerBackground: typeof normalized.headerBackground === 'string' ? normalized.headerBackground : '#f5f5f5',
-            headerTextColor: typeof normalized.headerTextColor === 'string' ? normalized.headerTextColor : '',
         };
     }
     if (normalized.type === 'icon') {

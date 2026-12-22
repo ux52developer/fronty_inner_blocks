@@ -419,10 +419,13 @@ export function ElementView({ element }: { element: BlockElement }) {
                                     {row.map((cell, columnIndex) => {
                                         const isHeader = element.header && rowIndex === 0;
                                         const cellColor = element.cellColors?.[rowIndex]?.[columnIndex]?.trim();
+                                        const cellTextColor = element.cellTextColors?.[rowIndex]?.[columnIndex]?.trim();
+                                        const cellFontSize = element.cellFontSizes?.[rowIndex]?.[columnIndex]?.trim();
                                         const style = {
                                             ...cellBase,
-                                            background: cellColor || (isHeader ? (element.headerBackground || undefined) : undefined),
-                                            color: isHeader ? (element.headerTextColor || undefined) : undefined,
+                                            background: cellColor || undefined,
+                                            color: cellTextColor || undefined,
+                                            fontSize: cellFontSize || undefined,
                                             fontWeight: isHeader ? 600 : 400,
                                         };
                                         return isHeader

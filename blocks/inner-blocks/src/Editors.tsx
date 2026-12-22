@@ -742,6 +742,14 @@ function TableFields({ element, onChange }: {
         { length: columns },
         (_, columnIndex) => element.cellColors?.[rowIndex]?.[columnIndex] ?? '',
     ));
+    const cellTextColors = element.rows.map((row, rowIndex) => Array.from(
+        { length: columns },
+        (_, columnIndex) => element.cellTextColors?.[rowIndex]?.[columnIndex] ?? '',
+    ));
+    const cellFontSizes = element.rows.map((row, rowIndex) => Array.from(
+        { length: columns },
+        (_, columnIndex) => element.cellFontSizes?.[rowIndex]?.[columnIndex] ?? '',
+    ));
 
     const updateColumnWidth = (columnIndex: number, value: string) => {
         onChange({
@@ -759,6 +767,24 @@ function TableFields({ element, onChange }: {
         });
     };
 
+    const updateCellTextColor = (rowIndex: number, columnIndex: number, color: string) => {
+        onChange({
+            ...element,
+            cellTextColors: cellTextColors.map((row, r) => row.map((current, c) => (
+                r === rowIndex && c === columnIndex ? color : current
+            ))),
+        });
+    };
+
+    const updateCellFontSize = (rowIndex: number, columnIndex: number, size: string) => {
+        onChange({
+            ...element,
+            cellFontSizes: cellFontSizes.map((row, r) => row.map((current, c) => (
+                r === rowIndex && c === columnIndex ? size : current
+            ))),
+        });
+    };
+
     const updateCell = (rowIndex: number, columnIndex: number, value: string) => {
         onChange({
             ...element,
@@ -772,6 +798,8 @@ function TableFields({ element, onChange }: {
         ...element,
         rows: [...element.rows, new Array(columns).fill('')],
         cellColors: [...cellColors, new Array(columns).fill('')],
+        cellTextColors: [...cellTextColors, new Array(columns).fill('')],
+        cellFontSizes: [...cellFontSizes, new Array(columns).fill('')],
     });
 
     const removeRow = (rowIndex: number) => {
@@ -780,6 +808,8 @@ function TableFields({ element, onChange }: {
             ...element,
             rows: element.rows.filter((_, index) => index !== rowIndex),
             cellColors: cellColors.filter((_, index) => index !== rowIndex),
+            cellTextColors: cellTextColors.filter((_, index) => index !== rowIndex),
+            cellFontSizes: cellFontSizes.filter((_, index) => index !== rowIndex),
         });
     };
 
@@ -788,6 +818,8 @@ function TableFields({ element, onChange }: {
         rows: element.rows.map((row) => [...row, '']),
         columnWidths: [...columnWidths, ''],
         cellColors: cellColors.map((row) => [...row, '']),
+        cellTextColors: cellTextColors.map((row) => [...row, '']),
+        cellFontSizes: cellFontSizes.map((row) => [...row, '']),
     });
 
     const removeColumn = () => {
@@ -797,6 +829,8 @@ function TableFields({ element, onChange }: {
             rows: element.rows.map((row) => row.slice(0, -1)),
             columnWidths: columnWidths.slice(0, -1),
             cellColors: cellColors.map((row) => row.slice(0, -1)),
+            cellTextColors: cellTextColors.map((row) => row.slice(0, -1)),
+            cellFontSizes: cellFontSizes.map((row) => row.slice(0, -1)),
         });
     };
 
@@ -813,15 +847,13 @@ function TableFields({ element, onChange }: {
             <TextField label="Color borde" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
             <TextField label="Grosor borde" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
             <TextField label="Padding celda" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
-            <TextField label="Color fondo cabecera" value={element.headerBackground} onChange={(headerBackground) => onChange({ ...element, headerBackground })} />
-            <TextField label="Color texto cabecera" value={element.headerTextColor} onChange={(headerTextColor) => onChange({ ...element, headerTextColor })} />
             <div style={{ display: 'grid', gap: 6, flex: '0 0 100%', minWidth: 0 }}>
                 <span className="ib-field-label" title="Contenido tabla (HTML)">Contenido tabla (HTML)</span>
                 <div style={{ overflowX: 'auto' }}>
                     <div
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: `repeat(${columns}, minmax(110px, 1fr)) auto`,
+                            gridTemplateColumns: `repeat(${columns}, minmax(150px, 1fr)) auto`,
                             gap: 4,
                             alignItems: 'center',
                         }}
@@ -843,6 +875,8 @@ function TableFields({ element, onChange }: {
                             <Fragment key={rowIndex}>
                                 {Array.from({ length: columns }, (_, columnIndex) => {
                                     const cellColor = cellColors[rowIndex]?.[columnIndex] ?? '';
+                                    const cellTextColor = cellTextColors[rowIndex]?.[columnIndex] ?? '';
+                                    const cellFontSize = cellFontSizes[rowIndex]?.[columnIndex] ?? '';
                                     return (
                                         <div key={columnIndex} style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
                                             <textarea
@@ -854,29 +888,71 @@ function TableFields({ element, onChange }: {
                                                 style={{ ...fieldStyle, flex: '1 1 auto', minWidth: 0, minHeight: 0, lineHeight: 1.3, resize: 'vertical' }}
                                             />
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 2, flex: '0 0 auto' }}>
-                                                <label
-                                                    className={cellColor ? 'ib-table-cell-color' : 'ib-table-cell-color ib-table-cell-color--empty'}
-                                                    style={cellColor ? { background: cellColor } : undefined}
-                                                    title="Color de celda (vacío = sin color)"
-                                                >
-                                                    <input
-                                                        type="color"
-                                                        value={cellColor || '#000000'}
-                                                        aria-label={`Color celda fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                                        onChange={(event) => updateCellColor(rowIndex, columnIndex, event.target.value)}
-                                                    />
-                                                </label>
-                                                {cellColor && (
-                                                    <button
-                                                        type="button"
-                                                        className="ib-table-cell-color-clear"
-                                                        aria-label={`Quitar color fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                                        title="Quitar color"
-                                                        onClick={() => updateCellColor(rowIndex, columnIndex, '')}
+                                                <div className="ib-table-cell-color-group">
+                                                    <label
+                                                        className={cellColor ? 'ib-table-cell-color' : 'ib-table-cell-color ib-table-cell-color--empty'}
+                                                        style={cellColor ? { background: cellColor } : undefined}
+                                                        title="Color de fondo de celda (vacío = sin color)"
                                                     >
-                                                        ×
-                                                    </button>
-                                                )}
+                                                        <input
+                                                            type="color"
+                                                            value={cellColor || '#000000'}
+                                                            aria-label={`Color fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            onChange={(event) => updateCellColor(rowIndex, columnIndex, event.target.value)}
+                                                        />
+                                                    </label>
+                                                    {cellColor && (
+                                                        <button
+                                                            type="button"
+                                                            className="ib-table-cell-color-clear"
+                                                            aria-label={`Quitar color de fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            title="Quitar color de fondo"
+                                                            onClick={() => updateCellColor(rowIndex, columnIndex, '')}
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    )}
+                                                </div>
+                                                <div className="ib-table-cell-color-group">
+                                                    <label
+                                                        className={cellTextColor
+                                                            ? 'ib-table-cell-color ib-table-cell-color--text'
+                                                            : 'ib-table-cell-color ib-table-cell-color--text ib-table-cell-color--empty'}
+                                                        style={{ color: cellTextColor || '#444444' }}
+                                                        title="Color de texto de celda (vacío = sin color)"
+                                                    >
+                                                        <input
+                                                            type="color"
+                                                            value={cellTextColor || '#000000'}
+                                                            aria-label={`Color texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            onChange={(event) => updateCellTextColor(rowIndex, columnIndex, event.target.value)}
+                                                        />
+                                                        <span aria-hidden="true">A</span>
+                                                    </label>
+                                                    {cellTextColor && (
+                                                        <button
+                                                            type="button"
+                                                            className="ib-table-cell-color-clear"
+                                                            aria-label={`Quitar color de texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            title="Quitar color de texto"
+                                                            onClick={() => updateCellTextColor(rowIndex, columnIndex, '')}
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    )}
+                                                </div>
+                                                <select
+                                                    className="ib-table-cell-size"
+                                                    value={cellFontSize}
+                                                    aria-label={`Tamaño texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                    title="Tamaño de texto de celda"
+                                                    onChange={(event) => updateCellFontSize(rowIndex, columnIndex, event.target.value)}
+                                                >
+                                                    <option value="">Auto</option>
+                                                    {textSizes.map((size) => (
+                                                        <option key={size.value} value={size.value}>{size.label}px</option>
+                                                    ))}
+                                                </select>
                                             </div>
                                         </div>
                                     );
