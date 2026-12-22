@@ -963,7 +963,6 @@ function TableFields({ element, onChange }: {
                 placeholder="auto, 400px o 80%"
                 onChange={(width) => onChange({ ...element, width })}
             />
-            <CheckboxField label="Fila cabecera" checked={element.header} onChange={(header) => onChange({ ...element, header })} />
             <ColorField label="Texto" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
             <ColorField label="Borde" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
             <TextField label="Grosor borde" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />

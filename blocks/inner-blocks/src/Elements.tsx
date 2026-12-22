@@ -427,7 +427,6 @@ export function ElementView({ element }: { element: BlockElement }) {
                             {element.rows.map((row, rowIndex) => (
                                 <tr key={rowIndex}>
                                     {row.map((cell, columnIndex) => {
-                                        const isHeader = element.header && rowIndex === 0;
                                         const cellColor = element.cellColors?.[rowIndex]?.[columnIndex]?.trim();
                                         const cellTextColor = element.cellTextColors?.[rowIndex]?.[columnIndex]?.trim();
                                         const cellFontSize = element.columnFontSizes?.[columnIndex]?.trim();
@@ -436,13 +435,10 @@ export function ElementView({ element }: { element: BlockElement }) {
                                             background: cellColor || undefined,
                                             color: cellTextColor || undefined,
                                             fontSize: cellFontSize || undefined,
-                                            fontWeight: isHeader ? 600 : 400,
                                             borderRight: columnIndex < columns - 1 ? border : undefined,
                                             borderBottom: rowIndex < element.rows.length - 1 ? border : undefined,
                                         };
-                                        return isHeader
-                                            ? <th key={columnIndex} style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(cell) }} />
-                                            : <td key={columnIndex} style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(cell) }} />;
+                                        return <td key={columnIndex} style={style} dangerouslySetInnerHTML={{ __html: sanitizeHtml(cell) }} />;
                                     })}
                                 </tr>
                             ))}
