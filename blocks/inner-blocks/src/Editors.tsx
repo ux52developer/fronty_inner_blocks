@@ -115,9 +115,9 @@ function RichTextIcon({ name }: { name: RichTextIconName }) {
 
 const headingLevels = [1, 2, 3, 4, 5, 6].map((level) => ({ value: level as 1 | 2 | 3 | 4 | 5 | 6, label: `H${level}` }));
 const alignments = [
-    { value: 'left' as const, label: 'Izquierda' },
-    { value: 'center' as const, label: 'Centro' },
-    { value: 'right' as const, label: 'Derecha' },
+    { value: 'left' as const, label: 'Left' },
+    { value: 'center' as const, label: 'Center' },
+    { value: 'right' as const, label: 'Right' },
 ];
 const videoRatios = [
     { value: '16:9' as const, label: '16:9' },
@@ -125,10 +125,10 @@ const videoRatios = [
     { value: '1:1' as const, label: '1:1' },
 ];
 const cardImagePositions = [
-    { value: 'top' as const, label: 'Arriba' },
-    { value: 'bottom' as const, label: 'Abajo' },
-    { value: 'left' as const, label: 'Izquierda' },
-    { value: 'right' as const, label: 'Derecha' },
+    { value: 'top' as const, label: 'Top' },
+    { value: 'bottom' as const, label: 'Bottom' },
+    { value: 'left' as const, label: 'Left' },
+    { value: 'right' as const, label: 'Right' },
 ];
 const cardImageSizes = [
     { value: '50%' as const, label: '50%' },
@@ -136,7 +136,7 @@ const cardImageSizes = [
 ];
 const cardTitleLevels = [1, 2, 3, 4].map((level) => ({ value: level as 1 | 2 | 3 | 4, label: `H${level}` }));
 const imageSizeModes = [
-    { value: 'fixed' as const, label: 'Fija' },
+    { value: 'fixed' as const, label: 'Fixed' },
     { value: '100%' as const, label: '100%' },
     { value: 'cover' as const, label: 'Cover' },
 ];
@@ -160,7 +160,7 @@ function AlignField({ label, value, onChange }: {
                         key={option.value}
                         type="button"
                         className={option.value === value ? 'ib-rte-button ib-rte-button--active' : 'ib-rte-button'}
-                        aria-label={`Alinear ${option.label.toLowerCase()}`}
+                        aria-label={`Align ${option.label.toLowerCase()}`}
                         data-tooltip={option.label}
                         onClick={() => onChange(option.value)}
                     >
@@ -173,21 +173,21 @@ function AlignField({ label, value, onChange }: {
 }
 
 const verticalAligns = [
-    { value: 'top' as const, label: 'Arriba' },
-    { value: 'center' as const, label: 'Centro' },
-    { value: 'bottom' as const, label: 'Abajo' },
+    { value: 'top' as const, label: 'Top' },
+    { value: 'center' as const, label: 'Center' },
+    { value: 'bottom' as const, label: 'Bottom' },
 ];
 const variants = [
-    { value: 'solid' as const, label: 'Sólido' },
-    { value: 'outline' as const, label: 'Borde' },
+    { value: 'solid' as const, label: 'Solid' },
+    { value: 'outline' as const, label: 'Outline' },
 ];
 const richTextCommands: { command: string; icon: RichTextIconName; label: string }[] = [
-    { command: 'bold', icon: 'bold', label: 'Negrita' },
-    { command: 'italic', icon: 'italic', label: 'Cursiva' },
-    { command: 'underline', icon: 'underline', label: 'Subrayado' },
-    { command: 'insertUnorderedList', icon: 'bulletList', label: 'Lista con viñetas' },
-    { command: 'insertOrderedList', icon: 'orderedList', label: 'Lista numerada' },
-    { command: 'createLink', icon: 'link', label: 'Enlace' },
+    { command: 'bold', icon: 'bold', label: 'Bold' },
+    { command: 'italic', icon: 'italic', label: 'Italic' },
+    { command: 'underline', icon: 'underline', label: 'Underline' },
+    { command: 'insertUnorderedList', icon: 'bulletList', label: 'Bullet list' },
+    { command: 'insertOrderedList', icon: 'orderedList', label: 'Numbered list' },
+    { command: 'createLink', icon: 'link', label: 'Link' },
 ];
 
 function Field({ label, children, full, action, hideLabel = false, compact: compactField = false, className: extraClassName }: {
@@ -199,8 +199,8 @@ function Field({ label, children, full, action, hideLabel = false, compact: comp
     compact?: boolean;
     className?: string;
 }) {
-    const compact = compactField || /^(alineaci[oó]n|color|padding|radio)/i.test(label);
-    const fullWidth = !compact && (full === true || (full === undefined && /^(t[ií]tulo|enlace)(\s|$)/i.test(label)));
+    const compact = compactField || /^(alignment|color|padding|radius)/i.test(label);
+    const fullWidth = !compact && (full === true || (full === undefined && /^(title|link|button link)(\s|$)/i.test(label)));
     const baseClassName = fullWidth ? 'ib-field ib-field--full' : compact ? 'ib-field ib-field--quarter' : 'ib-field';
     const className = extraClassName ? `${baseClassName} ${extraClassName}` : baseClassName;
     return (
@@ -304,8 +304,8 @@ function ColorField({ label, value, onChange, full, variant = 'background' }: {
                     <button
                         type="button"
                         className="ib-color-clear"
-                        aria-label={`Quitar ${label}`}
-                        title={`Quitar ${label}`}
+                        aria-label={`Clear ${label}`}
+                        title={`Clear ${label}`}
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={(event) => {
                             event.preventDefault();
@@ -382,9 +382,9 @@ const textSizes = [
     { value: '48px', label: '48' },
 ];
 const alignCommands: { command: string; icon: RichTextIconName; label: string }[] = [
-    { command: 'justifyLeft', icon: 'alignLeft', label: 'Alinear a la izquierda' },
-    { command: 'justifyCenter', icon: 'alignCenter', label: 'Centrar' },
-    { command: 'justifyRight', icon: 'alignRight', label: 'Alinear a la derecha' },
+    { command: 'justifyLeft', icon: 'alignLeft', label: 'Align left' },
+    { command: 'justifyCenter', icon: 'alignCenter', label: 'Center' },
+    { command: 'justifyRight', icon: 'alignRight', label: 'Align right' },
 ];
 
 function RichTextField({ html, onChange }: { html: string; onChange: (html: string) => void }) {
@@ -405,7 +405,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
             const range = selection.getRangeAt(0);
             if (editor.contains(range.commonAncestorContainer)) savedRangeRef.current = range.cloneRange();
         } catch {
-            // La selección puede quedar invalidada tras reemplazar nodos del editor.
+            // Selection can become invalid after replacing editor nodes.
         }
     };
 
@@ -429,7 +429,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
             saveSelection();
             return;
         }
-        const url = window.prompt('URL del enlace (https://...)');
+        const url = window.prompt('Link URL (https://...)');
         if (url) document.execCommand('createLink', false, url);
         saveSelection();
     };
@@ -478,7 +478,7 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                 try {
                     if (range.intersectsNode(element)) removeColor(element);
                 } catch {
-                    // La selección puede quedar invalidada tras modificar nodos.
+                    // Selection can become invalid after modifying nodes.
                 }
             }
         }
@@ -572,13 +572,13 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                                 ? 'ib-color-swatch ib-color-swatch--text'
                                 : 'ib-color-swatch ib-color-swatch--text ib-color-swatch--empty'}
                             style={hasColor ? { color } : undefined}
-                            title="Color texto"
+                            title="Text color"
                         >
                             <input
                                 type="color"
                                 value={color}
-                                aria-label="Color texto"
-                                title="Color texto"
+                                aria-label="Text color"
+                                title="Text color"
                                 onMouseDown={saveSelection}
                                 onChange={(event) => applyColor(event.target.value)}
                             />
@@ -588,8 +588,8 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                             <button
                                 type="button"
                                 className="ib-color-clear"
-                                aria-label="Quitar color de texto"
-                                title="Quitar color de texto"
+                                aria-label="Clear text color"
+                                title="Clear text color"
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={clearColor}
                             >
@@ -599,8 +599,8 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                     </span>
                     <select
                         value={fontSize}
-                        aria-label="Tamaño texto"
-                        title="Tamaño texto"
+                        aria-label="Font size"
+                        title="Font size"
                         onMouseDown={saveSelection}
                         onChange={(event) => applyFontSize(event.target.value)}
                         style={{ ...fieldStyle, width: 60, flex: '0 0 60px', height: 28, minHeight: 0, padding: '0 4px', fontSize: 12, borderRadius: 6, lineHeight: 'normal' }}
@@ -612,8 +612,8 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                     <button
                         type="button"
                         className="ib-rte-button"
-                        aria-label="Editar HTML"
-                        data-tooltip="Editar HTML"
+                        aria-label="Edit HTML"
+                        data-tooltip="Edit HTML"
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={toggleHtml}
                     >
@@ -651,8 +651,8 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         <button
                             type="button"
                             className="ib-rte-button"
-                            aria-label="Aplicar HTML"
-                            data-tooltip="Aplicar HTML"
+                            aria-label="Apply HTML"
+                            data-tooltip="Apply HTML"
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={toggleHtml}
                         >
@@ -661,8 +661,8 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         <button
                             type="button"
                             className="ib-rte-button"
-                            aria-label="Cancelar"
-                            data-tooltip="Cancelar"
+                            aria-label="Cancel"
+                            data-tooltip="Cancel"
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => {
                                 setHtmlDraft(sanitizeHtml(editorRef.current?.innerHTML ?? html));
@@ -702,9 +702,9 @@ function ImageSourceFields({ appBridge, value, onChange }: {
 
     return (
         <>
-            <button type="button" className="ib-add-element-button" onClick={chooseAsset}>Elegir imagen de Frontify</button>
-            <TextField label="URL imagen" hideLabel placeholder="URL imagen" value={value.url} onChange={(url) => onChange({ ...value, url, assetId: null })} />
-            <TextField label="Texto alternativo" value={value.alt} onChange={(alt) => onChange({ ...value, alt })} />
+            <button type="button" className="ib-add-element-button" onClick={chooseAsset}>Choose image from Frontify</button>
+            <TextField label="Image URL" hideLabel placeholder="Image URL" value={value.url} onChange={(url) => onChange({ ...value, url, assetId: null })} />
+            <TextField label="Alt text" value={value.alt} onChange={(alt) => onChange({ ...value, alt })} />
         </>
     );
 }
@@ -718,7 +718,7 @@ function ImageFields({ appBridge, element, onChange }: {
         <>
             <ImageSourceFields appBridge={appBridge} value={element} onChange={(source) => onChange({ ...element, ...source })} />
             <SelectField
-                label="Tamaño imagen"
+                label="Image size"
                 value={element.sizeMode}
                 options={imageSizeModes}
                 onChange={(sizeMode) => onChange({ ...element, sizeMode })}
@@ -726,39 +726,39 @@ function ImageFields({ appBridge, element, onChange }: {
             {element.sizeMode === 'fixed' && (
                 <>
                     <TextField
-                        label="Ancho imagen"
+                        label="Image width"
                         value={element.imageWidth}
-                        placeholder="auto o 200px"
+                        placeholder="auto or 200px"
                         onChange={(imageWidth) => onChange({ ...element, imageWidth })}
                     />
                     <TextField
-                        label="Alto imagen"
+                        label="Image height"
                         value={element.imageHeight}
-                        placeholder="auto o 150px"
+                        placeholder="auto or 150px"
                         onChange={(imageHeight) => onChange({ ...element, imageHeight })}
                     />
                 </>
             )}
             <TextField
-                label="Altura contenedor"
+                label="Container height"
                 value={element.height}
-                placeholder="auto o 300px"
+                placeholder="auto or 300px"
                 onChange={(height) => onChange({ ...element, height })}
             />
             <ColorField
-                label="Borde"
+                label="Border"
                 variant="border"
                 value={element.borderColor}
                 onChange={(borderColor) => onChange({ ...element, borderColor })}
             />
             <TextField
-                label="Grosor borde"
+                label="Border width"
                 value={element.borderWidth}
                 onChange={(borderWidth) => onChange({ ...element, borderWidth })}
             />
-            <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+            <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <SelectField
-                label="Alineación vertical"
+                label="Vertical alignment"
                 value={element.verticalAlign}
                 options={verticalAligns}
                 onChange={(verticalAlign) => onChange({ ...element, verticalAlign })}
@@ -774,19 +774,19 @@ function CardFields({ appBridge, element, onChange }: {
 }) {
     return (
         <>
-            <CheckboxField label="Mostrar imagen" checked={element.showImage} onChange={(showImage) => onChange({ ...element, showImage })} />
+            <CheckboxField label="Show image" checked={element.showImage} onChange={(showImage) => onChange({ ...element, showImage })} />
             {element.showImage && (
                 <>
                     <ImageSourceFields appBridge={appBridge} value={element} onChange={(source) => onChange({ ...element, ...source })} />
                     <SelectField
-                        label="Posición imagen"
+                        label="Image position"
                         value={element.imagePosition}
                         options={cardImagePositions}
                         onChange={(imagePosition) => onChange({ ...element, imagePosition })}
                     />
                     {(element.imagePosition === 'left' || element.imagePosition === 'right') && (
                         <SelectField
-                            label="Ancho imagen"
+                            label="Image width"
                             value={element.imageSize}
                             options={cardImageSizes}
                             onChange={(imageSize) => onChange({ ...element, imageSize })}
@@ -794,46 +794,46 @@ function CardFields({ appBridge, element, onChange }: {
                     )}
                 </>
             )}
-            <TextField label="Título" value={element.title} onChange={(title) => onChange({ ...element, title })} />
+            <TextField label="Title" value={element.title} onChange={(title) => onChange({ ...element, title })} />
             <SelectField
-                label="Tamaño título"
+                label="Title size"
                 value={element.titleLevel}
                 options={cardTitleLevels}
                 onChange={(titleLevel) => onChange({ ...element, titleLevel })}
             />
             <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
             <TextField
-                label="Altura tarjeta"
+                label="Card height"
                 value={element.height}
-                placeholder="auto o 300px"
+                placeholder="auto or 300px"
                 onChange={(height) => onChange({ ...element, height })}
             />
-            <TextField label="Texto botón (vacío = sin botón)" value={element.buttonLabel} onChange={(buttonLabel) => onChange({ ...element, buttonLabel })} />
-            <TextField label="Enlace botón" value={element.buttonUrl} onChange={(buttonUrl) => onChange({ ...element, buttonUrl })} />
+            <TextField label="Button text (empty = no button)" value={element.buttonLabel} onChange={(buttonLabel) => onChange({ ...element, buttonLabel })} />
+            <TextField label="Button link" value={element.buttonUrl} onChange={(buttonUrl) => onChange({ ...element, buttonUrl })} />
             <TextField
-                label="Padding botón"
+                label="Button padding"
                 value={element.buttonPadding}
                 placeholder="12px 24px"
                 onChange={(buttonPadding) => onChange({ ...element, buttonPadding })}
             />
             <TextField
-                label="Radio botón"
+                label="Button radius"
                 value={element.buttonRadius}
                 placeholder="4px"
                 onChange={(buttonRadius) => onChange({ ...element, buttonRadius })}
             />
-            <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+            <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <div className="ib-card-button-fields">
-                <ColorField label="Botón" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
-                <ColorField label="Botón" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
+                <ColorField label="Button" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
+                <ColorField label="Button" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
                 <ColorField
-                    label="Borde botón"
+                    label="Button border"
                     variant="border"
                     value={element.buttonBorderColor}
                     onChange={(buttonBorderColor) => onChange({ ...element, buttonBorderColor })}
                 />
                 <TextField
-                    label="Grosor borde botón"
+                    label="Button border width"
                     value={element.buttonBorderWidth}
                     placeholder="2px"
                     onChange={(buttonBorderWidth) => onChange({ ...element, buttonBorderWidth })}
@@ -851,21 +851,21 @@ function TabsFields({ element, onChange }: {
 
     return (
         <>
-            <ColorField label="Pestañas" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
-            <ColorField label="Línea" variant="border" value={element.lineColor} onChange={(lineColor) => onChange({ ...element, lineColor })} />
+            <ColorField label="Tabs" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+            <ColorField label="Line" variant="border" value={element.lineColor} onChange={(lineColor) => onChange({ ...element, lineColor })} />
             {element.tabs.map((tab, index) => (
                 <div key={tab.id} style={{ ...panelStyle, background: '#ffffff', flex: '0 0 100%', minWidth: 0, boxSizing: 'border-box' }}>
                     <TextField
-                        label={`Título pestaña ${index + 1}`}
+                        label={`Tab ${index + 1} title`}
                         value={tab.title}
                         full
                         action={element.tabs.length > 1 ? (
-                            <IconButton icon="trash" label="Eliminar pestaña" onClick={() => update(element.tabs.filter((item) => item.id !== tab.id))} />
+                            <IconButton icon="trash" label="Delete tab" onClick={() => update(element.tabs.filter((item) => item.id !== tab.id))} />
                         ) : undefined}
                         onChange={(title) => update(element.tabs.map((item) => (item.id === tab.id ? { ...item, title } : item)))}
                     />
                     <div className="ib-rte-group" style={{ display: 'grid', gap: 3, minWidth: 0 }}>
-                        <span className="ib-field-label" title="Contenido">Contenido</span>
+                        <span className="ib-field-label" title="Content">Content</span>
                         <RichTextField
                             html={tab.text}
                             onChange={(text) => update(element.tabs.map((item) => (item.id === tab.id ? { ...item, text } : item)))}
@@ -876,8 +876,8 @@ function TabsFields({ element, onChange }: {
             {element.tabs.length < 6 && (
                 <IconButton
                     icon="plus"
-                    label="Añadir pestaña"
-                    onClick={() => update([...element.tabs, { id: createId(), title: `Pestaña ${element.tabs.length + 1}`, text: '<p>Contenido.</p>' }])}
+                    label="Add tab"
+                    onClick={() => update([...element.tabs, { id: createId(), title: `Tab ${element.tabs.length + 1}`, text: '<p>Content.</p>' }])}
                 />
             )}
         </>
@@ -982,17 +982,17 @@ function TableFields({ element, onChange }: {
     return (
         <>
             <TextField
-                label="Ancho tabla"
+                label="Table width"
                 value={element.width}
-                placeholder="auto, 400px o 80%"
+                placeholder="auto, 400px or 80%"
                 onChange={(width) => onChange({ ...element, width })}
             />
-            <ColorField label="Celdas" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
-            <ColorField label="Borde" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
-            <TextField label="Grosor borde" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
-            <TextField label="Padding celda" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
+            <ColorField label="Cells" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+            <ColorField label="Border" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
+            <TextField label="Border width" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
+            <TextField label="Cell padding" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
             <div style={{ display: 'grid', gap: 6, flex: '0 0 100%', minWidth: 0 }}>
-                <span className="ib-field-label" title="Contenido tabla (HTML)">Contenido tabla (HTML)</span>
+                <span className="ib-field-label" title="Table content (HTML)">Table content (HTML)</span>
                 <div style={{ overflowX: 'auto' }}>
                     <div
                         style={{
@@ -1008,16 +1008,16 @@ function TableFields({ element, onChange }: {
                                     type="text"
                                     value={columnWidth}
                                     placeholder="auto"
-                                    title={`Ancho columna ${columnIndex + 1} (px, % o auto)`}
-                                    aria-label={`Ancho columna ${columnIndex + 1}`}
+                                    title={`Column ${columnIndex + 1} width (px, % or auto)`}
+                                    aria-label={`Column ${columnIndex + 1} width`}
                                     onChange={(event) => updateColumnWidth(columnIndex, event.target.value)}
                                     style={{ ...fieldStyle, flex: '1 1 auto', width: 'auto', minWidth: 0, minHeight: 0, height: 26, padding: '0 4px', fontSize: 10, textAlign: 'center' }}
                                 />
                                 <select
                                     className="ib-table-cell-size"
                                     value={columnFontSizes[columnIndex] ?? ''}
-                                    aria-label={`Tamaño texto columna ${columnIndex + 1}`}
-                                    title="Tamaño de texto de la columna"
+                                    aria-label={`Column ${columnIndex + 1} font size`}
+                                    title="Column font size"
                                     onChange={(event) => updateColumnFontSize(columnIndex, event.target.value)}
                                 >
                                     <option value="">Auto</option>
@@ -1039,7 +1039,7 @@ function TableFields({ element, onChange }: {
                                                 rows={2}
                                                 spellCheck={false}
                                                 value={row[columnIndex] ?? ''}
-                                                aria-label={`Fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}`}
                                                 onChange={(event) => updateCell(rowIndex, columnIndex, event.target.value)}
                                                 style={{ ...fieldStyle, flex: '1 1 auto', minWidth: 0, minHeight: 0, lineHeight: 1.3, resize: 'vertical' }}
                                             />
@@ -1048,12 +1048,12 @@ function TableFields({ element, onChange }: {
                                                     <label
                                                         className={cellColor ? 'ib-table-cell-color' : 'ib-table-cell-color ib-table-cell-color--empty'}
                                                         style={cellColor ? { background: cellColor, color: contrastColor(cellColor) } : undefined}
-                                                        title="Color de fondo de celda (vacío = sin color)"
+                                                        title="Cell background color (empty = no color)"
                                                     >
                                                         <input
                                                             type="color"
                                                             value={cellColor || '#000000'}
-                                                            aria-label={`Color fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1} background color`}
                                                             onChange={(event) => updateCellColor(rowIndex, columnIndex, event.target.value)}
                                                         />
                                                         <span aria-hidden="true">B</span>
@@ -1062,8 +1062,8 @@ function TableFields({ element, onChange }: {
                                                         <button
                                                             type="button"
                                                             className="ib-color-clear"
-                                                            aria-label={`Quitar color de fondo fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                                            title="Quitar color de fondo"
+                                                            aria-label={`Clear row ${rowIndex + 1}, column ${columnIndex + 1} background color`}
+                                                            title="Clear background color"
                                                             onClick={() => updateCellColor(rowIndex, columnIndex, '')}
                                                         >
                                                             ×
@@ -1076,12 +1076,12 @@ function TableFields({ element, onChange }: {
                                                             ? 'ib-table-cell-color ib-table-cell-color--text'
                                                             : 'ib-table-cell-color ib-table-cell-color--text ib-table-cell-color--empty'}
                                                         style={{ color: cellTextColor || '#444444' }}
-                                                        title="Color de texto de celda (vacío = sin color)"
+                                                        title="Cell text color (empty = no color)"
                                                     >
                                                         <input
                                                             type="color"
                                                             value={cellTextColor || '#000000'}
-                                                            aria-label={`Color texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
+                                                            aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1} text color`}
                                                             onChange={(event) => updateCellTextColor(rowIndex, columnIndex, event.target.value)}
                                                         />
                                                         <span aria-hidden="true">A</span>
@@ -1090,8 +1090,8 @@ function TableFields({ element, onChange }: {
                                                         <button
                                                             type="button"
                                                             className="ib-color-clear"
-                                                            aria-label={`Quitar color de texto fila ${rowIndex + 1}, columna ${columnIndex + 1}`}
-                                                            title="Quitar color de texto"
+                                                            aria-label={`Clear row ${rowIndex + 1}, column ${columnIndex + 1} text color`}
+                                                            title="Clear text color"
                                                             onClick={() => updateCellTextColor(rowIndex, columnIndex, '')}
                                                         >
                                                             ×
@@ -1104,7 +1104,7 @@ function TableFields({ element, onChange }: {
                                 })}
                                 <IconButton
                                     icon="trash"
-                                    label="Eliminar fila"
+                                    label="Delete row"
                                     disabled={element.rows.length <= 1}
                                     onClick={() => removeRow(rowIndex)}
                                 />
@@ -1113,9 +1113,9 @@ function TableFields({ element, onChange }: {
                     </div>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    <button type="button" className="ib-add-element-button" onClick={addRow}>Añadir fila</button>
-                    <button type="button" className="ib-add-element-button" onClick={addColumn}>Añadir columna</button>
-                    <button type="button" className="ib-add-element-button" disabled={columns <= 1} onClick={removeColumn}>Quitar columna</button>
+                    <button type="button" className="ib-add-element-button" onClick={addRow}>Add row</button>
+                    <button type="button" className="ib-add-element-button" onClick={addColumn}>Add column</button>
+                    <button type="button" className="ib-add-element-button" disabled={columns <= 1} onClick={removeColumn}>Remove column</button>
                 </div>
             </div>
         </>
@@ -1131,17 +1131,17 @@ function ElementFields({ appBridge, element, onChange }: {
         case 'heading':
             return (
                 <>
-                    <TextField label="Texto" value={element.text} onChange={(text) => onChange({ ...element, text })} />
-                    <SelectField label="Nivel" value={element.level} options={headingLevels} onChange={(level) => onChange({ ...element, level })} />
-                    <AlignField label="Alineación" value={element.align} onChange={(align) => onChange({ ...element, align })} />
-                    <ColorField label="Título" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <TextField label="Text" value={element.text} onChange={(text) => onChange({ ...element, text })} />
+                    <SelectField label="Level" value={element.level} options={headingLevels} onChange={(level) => onChange({ ...element, level })} />
+                    <AlignField label="Alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+                    <ColorField label="Title" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
                 </>
             );
         case 'text':
             return (
                 <>
                     <RichTextField html={element.html} onChange={(html) => onChange({ ...element, html })} />
-                    <ColorField label="Contenido" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <ColorField label="Content" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
                 </>
             );
         case 'image':
@@ -1149,49 +1149,49 @@ function ElementFields({ appBridge, element, onChange }: {
         case 'button':
             return (
                 <>
-                    <TextField label="Texto" value={element.label} onChange={(label) => onChange({ ...element, label })} />
-                    <TextField label="Enlace" value={element.url} onChange={(url) => onChange({ ...element, url })} />
-                    <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
-                    <SelectField label="Estilo" value={element.variant} options={variants} onChange={(variant) => onChange({ ...element, variant })} />
-                    <ColorField label="Botón" variant="background" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                    <ColorField label="Botón" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+                    <TextField label="Text" value={element.label} onChange={(label) => onChange({ ...element, label })} />
+                    <TextField label="Link" value={element.url} onChange={(url) => onChange({ ...element, url })} />
+                    <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+                    <SelectField label="Style" value={element.variant} options={variants} onChange={(variant) => onChange({ ...element, variant })} />
+                    <ColorField label="Button" variant="background" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <ColorField label="Button" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
                 </>
             );
         case 'divider':
             return (
                 <>
-                    <ColorField label="Línea" variant="border" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                    <TextField label="Grosor" value={element.thickness} onChange={(thickness) => onChange({ ...element, thickness })} />
-                    <TextField label="Espacio vertical" value={element.spacing} onChange={(spacing) => onChange({ ...element, spacing })} />
+                    <ColorField label="Line" variant="border" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <TextField label="Thickness" value={element.thickness} onChange={(thickness) => onChange({ ...element, thickness })} />
+                    <TextField label="Vertical spacing" value={element.spacing} onChange={(spacing) => onChange({ ...element, spacing })} />
                 </>
             );
         case 'quote':
             return (
                 <>
-                    <TextField label="Cita" value={element.text} onChange={(text) => onChange({ ...element, text })} />
-                    <TextField label="Autor" value={element.author} onChange={(author) => onChange({ ...element, author })} />
-                    <ColorField label="Cita" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                    <ColorField label="Barra" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
+                    <TextField label="Quote" value={element.text} onChange={(text) => onChange({ ...element, text })} />
+                    <TextField label="Author" value={element.author} onChange={(author) => onChange({ ...element, author })} />
+                    <ColorField label="Quote" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <ColorField label="Bar" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
                 </>
             );
         case 'video':
             return (
                 <>
-                    <TextField label="URL YouTube o Vimeo" value={element.url} onChange={(url) => onChange({ ...element, url })} />
-                    <SelectField label="Proporción" value={element.ratio} options={videoRatios} onChange={(ratio) => onChange({ ...element, ratio })} />
+                    <TextField label="YouTube or Vimeo URL" value={element.url} onChange={(url) => onChange({ ...element, url })} />
+                    <SelectField label="Aspect ratio" value={element.ratio} options={videoRatios} onChange={(ratio) => onChange({ ...element, ratio })} />
                 </>
             );
         case 'accordion':
             return (
                 <>
-                    <TextField label="Título" value={element.title} onChange={(title) => onChange({ ...element, title })} />
+                    <TextField label="Title" value={element.title} onChange={(title) => onChange({ ...element, title })} />
                     <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
-                    <ColorField label="Cabecera" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
-                    <CheckboxField label="Abierto por defecto" checked={element.open} onChange={(open) => onChange({ ...element, open })} />
+                    <ColorField label="Header" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+                    <CheckboxField label="Open by default" checked={element.open} onChange={(open) => onChange({ ...element, open })} />
                 </>
             );
         case 'spacer':
-            return <TextField label="Altura" value={element.height} onChange={(height) => onChange({ ...element, height })} />;
+            return <TextField label="Height" value={element.height} onChange={(height) => onChange({ ...element, height })} />;
         case 'table':
             return <TableFields element={element} onChange={onChange} />;
         case 'icon':
@@ -1199,24 +1199,24 @@ function ElementFields({ appBridge, element, onChange }: {
                 <>
                     <div className="ib-icon-fields">
                         <SelectField
-                            label="Icono"
+                            label="Icon"
                             value={element.name}
                             options={iconNames.map((name) => ({ value: name, label: iconLabels[name] }))}
                             onChange={(name) => onChange({ ...element, name })}
                         />
-                        <TextField label="Tamaño" value={element.size} onChange={(size) => onChange({ ...element, size })} />
-                        <ColorField label="Icono" variant="icon" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                        <ColorField label="Icono" variant="background" value={element.iconBackground} onChange={(iconBackground) => onChange({ ...element, iconBackground })} />
-                        <TextField label="Radio icono" value={element.iconRadius} onChange={(iconRadius) => onChange({ ...element, iconRadius })} />
+                        <TextField label="Size" value={element.size} onChange={(size) => onChange({ ...element, size })} />
+                        <ColorField label="Icon" variant="icon" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                        <ColorField label="Icon" variant="background" value={element.iconBackground} onChange={(iconBackground) => onChange({ ...element, iconBackground })} />
+                        <TextField label="Icon radius" value={element.iconRadius} onChange={(iconRadius) => onChange({ ...element, iconRadius })} />
                     </div>
-                    <CheckboxField label="Relleno (fill)" checked={element.fill} onChange={(fill) => onChange({ ...element, fill })} />
-                    <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
+                    <CheckboxField label="Fill" checked={element.fill} onChange={(fill) => onChange({ ...element, fill })} />
+                    <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
                     <div className="ib-rte-group" style={{ display: 'grid', gap: 3, minWidth: 0 }}>
-                        <span className="ib-field-label" title="Texto enriquecido">Texto enriquecido</span>
+                        <span className="ib-field-label" title="Rich text">Rich text</span>
                         <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
                     </div>
                     <SelectField
-                        label="Alineación vertical entre icono y texto"
+                        label="Vertical alignment between icon and text"
                         value={element.textVerticalAlign}
                         options={verticalAligns}
                         onChange={(textVerticalAlign) => onChange({ ...element, textVerticalAlign })}
@@ -1250,12 +1250,12 @@ export function ElementToolbar({ element, index, total, open, canPaste, onToggle
         <div className="ib-element-tools">
             <strong className="ib-element-tools-label">[{elementLabel(element)}]</strong>
             <span style={{ display: 'flex', gap: 4 }}>
-                <IconButton icon="settings" label="Configurar" expanded={open} onClick={onToggle} />
-                <IconButton icon="copy" label="Copiar elemento" onClick={onCopy} />
-                {canPaste && <IconButton icon="paste" label="Pegar encima" onClick={onPaste} />}
-                <IconButton icon="up" label="Subir" disabled={index === 0} onClick={() => onMove(-1)} />
-                <IconButton icon="down" label="Bajar" disabled={index === total - 1} onClick={() => onMove(1)} />
-                <IconButton icon="trash" label="Eliminar" onClick={onRemove} />
+                <IconButton icon="settings" label="Configure" expanded={open} onClick={onToggle} />
+                <IconButton icon="copy" label="Copy element" onClick={onCopy} />
+                {canPaste && <IconButton icon="paste" label="Paste above" onClick={onPaste} />}
+                <IconButton icon="up" label="Move up" disabled={index === 0} onClick={() => onMove(-1)} />
+                <IconButton icon="down" label="Move down" disabled={index === total - 1} onClick={() => onMove(1)} />
+                <IconButton icon="trash" label="Delete" onClick={onRemove} />
             </span>
         </div>
     );
@@ -1326,24 +1326,24 @@ export function ElementPanel({ appBridge, element, onChange, onClose }: {
             style={style}
         >
             <div className="ib-panel-header" {...handleProps}>
-                <strong>Configuración de {elementLabel(element).toLowerCase()}</strong>
-                <IconButton icon="close" label="Cerrar configuración" tooltip={false} onClick={onClose} />
+                <strong>Configure {elementLabel(element).toLowerCase()}</strong>
+                <IconButton icon="close" label="Close settings" tooltip={false} onClick={onClose} />
             </div>
             <ElementFields appBridge={appBridge} element={element} onChange={onChange} />
             <div className="ib-element-common-fields">
                 <ColorField
-                    label={element.type === 'accordion' ? 'Cabecera' : 'Contenedor'}
+                    label={element.type === 'accordion' ? 'Header' : 'Container'}
                     variant="background"
                     value={element.background}
                     onChange={(background) => onChange({ ...element, background })}
                 />
                 <TextField
-                    label={element.type === 'accordion' ? 'Padding (cabecera)' : 'Padding'}
+                    label={element.type === 'accordion' ? 'Padding (header)' : 'Padding'}
                     value={element.padding}
                     onChange={(padding) => onChange({ ...element, padding })}
                 />
                 <TextField
-                    label={element.type === 'accordion' ? 'Radio esquina (cabecera)' : 'Radio esquina'}
+                    label={element.type === 'accordion' ? 'Corner radius (header)' : 'Corner radius'}
                     value={element.radius}
                     onChange={(radius) => onChange({ ...element, radius })}
                 />
@@ -1368,11 +1368,11 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
             style={dragStyle}
         >
             <div className="ib-panel-header" {...handleProps}>
-                <strong>Configuración de columna</strong>
-                <IconButton icon="close" label="Cerrar configuración" tooltip={false} onClick={onClose} />
+                <strong>Column settings</strong>
+                <IconButton icon="close" label="Close settings" tooltip={false} onClick={onClose} />
             </div>
             <TextField
-                label="Proporción"
+                label="Aspect ratio"
                 type="number"
                 value={String(width)}
                 onChange={(value) => {
@@ -1380,24 +1380,24 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
                     if (next > 0) onWidthChange(next);
                 }}
             />
-            <ColorField label="Columna" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
+            <ColorField label="Column" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
             <TextField label="Padding" value={style.padding} onChange={(padding) => onStyleChange({ padding })} />
             <TextField label="Gap" value={style.elementGap} onChange={(elementGap) => onStyleChange({ elementGap })} />
-            <TextField label="Margen" value={style.margin} onChange={(margin) => onStyleChange({ margin })} />
-            <ColorField label="Borde" variant="border" value={style.borderColor} onChange={(borderColor) => onStyleChange({ borderColor })} />
-            <TextField label="Grosor borde" value={style.borderWidth} onChange={(borderWidth) => onStyleChange({ borderWidth })} />
-            <TextField label="Radio esquina" value={style.radius} onChange={(radius) => onStyleChange({ radius })} />
+            <TextField label="Margin" value={style.margin} onChange={(margin) => onStyleChange({ margin })} />
+            <ColorField label="Border" variant="border" value={style.borderColor} onChange={(borderColor) => onStyleChange({ borderColor })} />
+            <TextField label="Border width" value={style.borderWidth} onChange={(borderWidth) => onStyleChange({ borderWidth })} />
+            <TextField label="Corner radius" value={style.radius} onChange={(radius) => onStyleChange({ radius })} />
             <SelectField
-                label="Alineación vertical"
+                label="Vertical alignment"
                 value={style.verticalAlign}
                 options={verticalAligns}
                 onChange={(verticalAlign) => onStyleChange({ verticalAlign })}
             />
-            <TextField label="Orden en móvil" type="number" value={style.mobileOrder} onChange={(mobileOrder) => onStyleChange({ mobileOrder })} />
-            <CheckboxField label="Ocultar en escritorio" checked={style.hideOnDesktop} onChange={(hideOnDesktop) => onStyleChange({ hideOnDesktop })} />
-            <CheckboxField label="Ocultar en móvil" checked={style.hideOnMobile} onChange={(hideOnMobile) => onStyleChange({ hideOnMobile })} />
+            <TextField label="Mobile order" type="number" value={style.mobileOrder} onChange={(mobileOrder) => onStyleChange({ mobileOrder })} />
+            <CheckboxField label="Hide on desktop" checked={style.hideOnDesktop} onChange={(hideOnDesktop) => onStyleChange({ hideOnDesktop })} />
+            <CheckboxField label="Hide on mobile" checked={style.hideOnMobile} onChange={(hideOnMobile) => onStyleChange({ hideOnMobile })} />
             <div className="ib-add-element-section" style={{ display: 'grid', gap: 4 }}>
-                <span>Añadir elemento</span>
+                <span>Add element</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {elementTypes.map((item) => (
                         <button

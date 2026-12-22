@@ -22,7 +22,7 @@ function EditModeToggle({ checked, onChange }: { checked: boolean; onChange: (ch
       type="button"
       role="switch"
       aria-checked={checked}
-      aria-label="Modo edición"
+      aria-label="Edit mode"
       onClick={() => onChange(!checked)}
       style={{
         position: 'relative',
@@ -54,7 +54,7 @@ function EditModeToggle({ checked, onChange }: { checked: boolean; onChange: (ch
 
 function Preview({ name, block, mock }: { name: string; block: ComponentType<BlockProps>; mock: Record<string, unknown> }) {
   const [editMode, setEditMode] = useState(true);
-  // Ajustes editados en esta sesión: se conservan al recrear el stub (cambio de modo).
+  // Settings edited in this session are kept when the stub is recreated (mode change).
   const sessionSettings = useRef<Record<string, unknown>>({});
 
   const [Block] = useMemo(() => {
@@ -97,11 +97,11 @@ function Preview({ name, block, mock }: { name: string; block: ComponentType<Blo
           color: '#ffffff',
         }}
       >
-        <span style={{ fontSize: 13, fontWeight: 600 }}>Modo edición</span>
+        <span style={{ fontSize: 13, fontWeight: 600 }}>Edit mode</span>
         <EditModeToggle checked={editMode} onChange={setEditMode} />
       </header>
       <div style={{ padding: 32 }}>
-        <h1 style={{ fontSize: 14, color: '#666' }}>Bloque: {name}</h1>
+        <h1 style={{ fontSize: 14, color: '#666' }}>Block: {name}</h1>
         <div style={themeStyle}>
           <Block key={editMode ? 'edit' : 'view'} />
         </div>

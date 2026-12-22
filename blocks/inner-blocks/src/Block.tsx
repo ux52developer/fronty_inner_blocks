@@ -73,7 +73,7 @@ export const InnerBlocks: FC<BlockProps> = ({ appBridge }) => {
                 <div className="ib-section-actions">
                     <IconButton
                         icon="columnAdd"
-                        label="Añadir columna"
+                        label="Add column"
                         inverse
                         onClick={() => save([...section.columns, createColumn()])}
                     />
@@ -94,13 +94,13 @@ export const InnerBlocks: FC<BlockProps> = ({ appBridge }) => {
                                 {section.columns.length > 1 && (
                                     <IconButton
                                         icon="trash"
-                                        label="Eliminar columna"
+                                        label="Delete column"
                                         onClick={() => save(section.columns.filter((item) => item.id !== column.id))}
                                     />
                                 )}
                                 <IconButton
                                     icon="column"
-                                    label="Configurar columna"
+                                    label="Configure column"
                                     expanded={openColumnId === column.id}
                                     onClick={() => {
                                         setOpenElementId(null);

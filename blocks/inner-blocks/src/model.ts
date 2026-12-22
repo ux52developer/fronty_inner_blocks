@@ -114,14 +114,14 @@ export type IconName = typeof iconNames[number];
 
 export const iconLabels: Record<IconName, string> = {
     check: 'Check',
-    star: 'Estrella',
-    heart: 'Corazón',
-    arrow: 'Flecha',
-    info: 'Información',
-    alert: 'Alerta',
-    question: 'Interrogación',
-    lightbulb: 'Bombilla',
-    danger: 'Peligro',
+    star: 'Star',
+    heart: 'Heart',
+    arrow: 'Arrow',
+    info: 'Info',
+    alert: 'Alert',
+    question: 'Question',
+    lightbulb: 'Lightbulb',
+    danger: 'Danger',
     error: 'Error',
 };
 
@@ -264,19 +264,19 @@ export type Section = {
 export const MAX_COLUMNS = 4;
 
 export const elementTypes: { value: ElementType; label: string }[] = [
-    { value: 'heading', label: 'Título' },
-    { value: 'text', label: 'Texto' },
-    { value: 'image', label: 'Imagen' },
-    { value: 'button', label: 'Botón' },
-    { value: 'divider', label: 'Separador' },
-    { value: 'quote', label: 'Cita' },
-    { value: 'video', label: 'Vídeo' },
-    { value: 'accordion', label: 'Acordeón' },
-    { value: 'spacer', label: 'Espaciador' },
-    { value: 'table', label: 'Tabla' },
-    { value: 'icon', label: 'Icono' },
-    { value: 'tabs', label: 'Pestañas' },
-    { value: 'card', label: 'Tarjeta' },
+    { value: 'heading', label: 'Heading' },
+    { value: 'text', label: 'Text' },
+    { value: 'image', label: 'Image' },
+    { value: 'button', label: 'Button' },
+    { value: 'divider', label: 'Divider' },
+    { value: 'quote', label: 'Quote' },
+    { value: 'video', label: 'Video' },
+    { value: 'accordion', label: 'Accordion' },
+    { value: 'spacer', label: 'Spacer' },
+    { value: 'table', label: 'Table' },
+    { value: 'icon', label: 'Icon' },
+    { value: 'tabs', label: 'Tabs' },
+    { value: 'card', label: 'Card' },
 ];
 
 export function createId(): string {
@@ -287,9 +287,9 @@ export function createElement(type: ElementType): BlockElement {
     const id = createId();
     switch (type) {
         case 'heading':
-            return { id, type, text: 'Título', level: 2, color: '', align: 'left', background: '', radius: '0px', padding: '' };
+            return { id, type, text: 'Title', level: 2, color: '', align: 'left', background: '', radius: '0px', padding: '' };
         case 'text':
-            return { id, type, html: '<p>Escribe aquí tu texto.</p>', color: '', background: '', radius: '0px', padding: '' };
+            return { id, type, html: '<p>Type your text here.</p>', color: '', background: '', radius: '0px', padding: '' };
         case 'image':
             return {
                 id,
@@ -310,22 +310,22 @@ export function createElement(type: ElementType): BlockElement {
                 padding: '',
             };
         case 'button':
-            return { id, type, label: 'Botón', url: '', variant: 'solid', align: 'left', color: '#4d4d4d', textColor: '#ffffff', radius: '4px', background: '', padding: '' };
+            return { id, type, label: 'Button', url: '', variant: 'solid', align: 'left', color: '#4d4d4d', textColor: '#ffffff', radius: '4px', background: '', padding: '' };
         case 'divider':
             return { id, type, color: '#dddddd', thickness: '1px', spacing: '16px', background: '', radius: '0px', padding: '' };
         case 'quote':
-            return { id, type, text: 'Escribe una cita aquí.', author: '', color: '', borderColor: '#7059d7', background: '', radius: '0px', padding: '' };
+            return { id, type, text: 'Write a quote here.', author: '', color: '', borderColor: '#7059d7', background: '', radius: '0px', padding: '' };
         case 'video':
             return { id, type, url: '', ratio: '16:9', radius: '0px', background: '', padding: '' };
         case 'accordion':
-            return { id, type, title: 'Título del acordeón', text: '<p>Contenido del acordeón.</p>', open: false, textColor: '', background: '', radius: '8px', padding: '' };
+            return { id, type, title: 'Accordion title', text: '<p>Accordion content.</p>', open: false, textColor: '', background: '', radius: '8px', padding: '' };
         case 'spacer':
             return { id, type, height: '32px', background: '', radius: '0px', padding: '' };
         case 'table':
             return {
                 id,
                 type,
-                rows: [['Columna 1', 'Columna 2'], ['', '']],
+                rows: [['Column 1', 'Column 2'], ['', '']],
                 width: '',
                 columnWidths: ['', ''],
                 cellColors: [['#f5f5f5', '#f5f5f5'], ['', '']],
@@ -366,8 +366,8 @@ export function createElement(type: ElementType): BlockElement {
                 assetId: null,
                 url: '',
                 alt: '',
-                title: 'Título de la tarjeta',
-                text: 'Descripción breve de la tarjeta.',
+                title: 'Card title',
+                text: 'Short card description.',
                 buttonLabel: '',
                 buttonUrl: '',
                 align: 'left',
@@ -393,8 +393,8 @@ export function createElement(type: ElementType): BlockElement {
                 radius: '0px',
                 padding: '',
                 tabs: [
-                    { id: createId(), title: 'Pestaña 1', text: 'Contenido de la primera pestaña.' },
-                    { id: createId(), title: 'Pestaña 2', text: 'Contenido de la segunda pestaña.' },
+                    { id: createId(), title: 'Tab 1', text: 'Content of the first tab.' },
+                    { id: createId(), title: 'Tab 2', text: 'Content of the second tab.' },
                 ],
             };
     }

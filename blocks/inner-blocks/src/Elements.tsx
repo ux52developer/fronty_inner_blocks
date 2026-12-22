@@ -334,7 +334,7 @@ export function ElementView({ element }: { element: BlockElement }) {
                 <div style={{ aspectRatio: element.ratio.replace(':', ' / '), borderRadius: element.radius, overflow: 'hidden' }}>
                     <iframe
                         src={src}
-                        title="Vídeo"
+                        title="Video"
                         allow="accelerometer; encrypted-media; picture-in-picture"
                         allowFullScreen
                         style={{ width: '100%', height: '100%', border: 0 }}
