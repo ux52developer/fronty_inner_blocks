@@ -824,8 +824,8 @@ function CardFields({ appBridge, element, onChange }: {
             />
             <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <div className="ib-card-button-fields">
-                <ColorField label="Texto botón" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
-                <ColorField label="Fondo botón" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
+                <ColorField label="Botón" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
+                <ColorField label="Botón" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />
                 <ColorField
                     label="Borde botón"
                     variant="border"
@@ -851,7 +851,7 @@ function TabsFields({ element, onChange }: {
 
     return (
         <>
-            <ColorField label="Texto" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+            <ColorField label="Pestañas" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
             <ColorField label="Línea" variant="border" value={element.lineColor} onChange={(lineColor) => onChange({ ...element, lineColor })} />
             {element.tabs.map((tab, index) => (
                 <div key={tab.id} style={{ ...panelStyle, background: '#ffffff', flex: '0 0 100%', minWidth: 0, boxSizing: 'border-box' }}>
@@ -987,7 +987,7 @@ function TableFields({ element, onChange }: {
                 placeholder="auto, 400px o 80%"
                 onChange={(width) => onChange({ ...element, width })}
             />
-            <ColorField label="Texto" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+            <ColorField label="Celdas" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
             <ColorField label="Borde" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
             <TextField label="Grosor borde" value={element.borderWidth} onChange={(borderWidth) => onChange({ ...element, borderWidth })} />
             <TextField label="Padding celda" value={element.cellPadding} onChange={(cellPadding) => onChange({ ...element, cellPadding })} />
@@ -1141,7 +1141,7 @@ function ElementFields({ appBridge, element, onChange }: {
             return (
                 <>
                     <RichTextField html={element.html} onChange={(html) => onChange({ ...element, html })} />
-                    <ColorField label="Texto" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <ColorField label="Contenido" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
                 </>
             );
         case 'image':
@@ -1154,7 +1154,7 @@ function ElementFields({ appBridge, element, onChange }: {
                     <AlignField label="Alineación horizontal" value={element.align} onChange={(align) => onChange({ ...element, align })} />
                     <SelectField label="Estilo" value={element.variant} options={variants} onChange={(variant) => onChange({ ...element, variant })} />
                     <ColorField label="Botón" variant="background" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                    <ColorField label="Texto botón" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+                    <ColorField label="Botón" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
                 </>
             );
         case 'divider':
@@ -1170,7 +1170,7 @@ function ElementFields({ appBridge, element, onChange }: {
                 <>
                     <TextField label="Cita" value={element.text} onChange={(text) => onChange({ ...element, text })} />
                     <TextField label="Autor" value={element.author} onChange={(author) => onChange({ ...element, author })} />
-                    <ColorField label="Texto" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
+                    <ColorField label="Cita" variant="text" value={element.color} onChange={(color) => onChange({ ...element, color })} />
                     <ColorField label="Barra" variant="border" value={element.borderColor} onChange={(borderColor) => onChange({ ...element, borderColor })} />
                 </>
             );
@@ -1186,7 +1186,7 @@ function ElementFields({ appBridge, element, onChange }: {
                 <>
                     <TextField label="Título" value={element.title} onChange={(title) => onChange({ ...element, title })} />
                     <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
-                    <ColorField label="Texto cabecera" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
+                    <ColorField label="Cabecera" variant="text" value={element.textColor} onChange={(textColor) => onChange({ ...element, textColor })} />
                     <CheckboxField label="Abierto por defecto" checked={element.open} onChange={(open) => onChange({ ...element, open })} />
                 </>
             );
@@ -1206,7 +1206,7 @@ function ElementFields({ appBridge, element, onChange }: {
                         />
                         <TextField label="Tamaño" value={element.size} onChange={(size) => onChange({ ...element, size })} />
                         <ColorField label="Icono" variant="icon" value={element.color} onChange={(color) => onChange({ ...element, color })} />
-                        <ColorField label="Fondo icono" variant="background" value={element.iconBackground} onChange={(iconBackground) => onChange({ ...element, iconBackground })} />
+                        <ColorField label="Icono" variant="background" value={element.iconBackground} onChange={(iconBackground) => onChange({ ...element, iconBackground })} />
                         <TextField label="Radio icono" value={element.iconRadius} onChange={(iconRadius) => onChange({ ...element, iconRadius })} />
                     </div>
                     <CheckboxField label="Relleno (fill)" checked={element.fill} onChange={(fill) => onChange({ ...element, fill })} />
@@ -1332,7 +1332,7 @@ export function ElementPanel({ appBridge, element, onChange, onClose }: {
             <ElementFields appBridge={appBridge} element={element} onChange={onChange} />
             <div className="ib-element-common-fields">
                 <ColorField
-                    label={element.type === 'accordion' ? 'Fondo cabecera' : 'Fondo'}
+                    label={element.type === 'accordion' ? 'Cabecera' : 'Contenedor'}
                     variant="background"
                     value={element.background}
                     onChange={(background) => onChange({ ...element, background })}
@@ -1380,7 +1380,7 @@ export function ColumnEditor({ width, style, onWidthChange, onStyleChange, onAdd
                     if (next > 0) onWidthChange(next);
                 }}
             />
-            <ColorField label="Fondo" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
+            <ColorField label="Columna" variant="background" value={style.background} onChange={(background) => onStyleChange({ background })} />
             <TextField label="Padding" value={style.padding} onChange={(padding) => onStyleChange({ padding })} />
             <TextField label="Gap" value={style.elementGap} onChange={(elementGap) => onStyleChange({ elementGap })} />
             <TextField label="Margen" value={style.margin} onChange={(margin) => onStyleChange({ margin })} />

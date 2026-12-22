@@ -51,7 +51,7 @@ Campos disponibles:
 | Campo | Para qué sirve |
 | --- | --- |
 | **Proporción** | Peso relativo del ancho de la columna. Con `1`, `2` y `1` la columna central ocupa el doble que las laterales. |
-| **Fondo** | Color de fondo de la columna. |
+| **Columna** | Color de fondo de la columna. |
 | **Padding** | Espacio interior de la columna. |
 | **Gap** | Separación entre los elementos de la columna; acepta valores CSS como `12px` o `1rem`. Por defecto, `12px`. |
 | **Margen** | Espacio exterior de la columna. |
@@ -101,7 +101,7 @@ Los paneles de **columna** y de **elemento** son flotantes y se abren centrados 
 
 Todos los elementos tienen, al final de su panel, tres campos comunes:
 
-- **Fondo**
+- **Contenedor** (fondo)
 - **Padding**
 - **Radio de esquina**
 
@@ -124,7 +124,7 @@ Las celdas de tabla usan los mismos símbolos: **B** para el fondo y **A** para 
 ### Texto
 
 - Editor de texto enriquecido con barra de herramientas.
-- **Texto** y los campos comunes.
+- **Contenido** (color de texto) y los campos comunes.
 
 Barra del editor enriquecido:
 
@@ -148,14 +148,14 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Tamaño imagen**: **Fija** (muestra **Ancho imagen** y **Alto imagen**), **100%** (ancho completo, alto automático) o **Cover** (rellena el contenedor manteniendo proporción).
 - **Altura contenedor** (vacío = automática), **Borde** y **Grosor borde**.
 - **Alineación horizontal** (izquierda/centro/derecha) y **Alineación vertical** (arriba/centro/abajo) de la imagen dentro del contenedor.
-- **Fondo**, **Padding** y **Radio de esquina** de los campos comunes se aplican al contenedor de la imagen.
+- **Contenedor** (fondo), **Padding** y **Radio de esquina** de los campos comunes se aplican al contenedor de la imagen.
 
 ### Botón
 
 - **Texto** y **Enlace**.
 - **Alineación horizontal** con botones de icono (izquierda/centro/derecha).
 - **Estilo**: **Sólido** o **Borde**.
-- **Botón** (fondo en sólido o borde en contorno) y **Texto botón**.
+- **Botón** (color de fondo en sólido o borde en contorno) y **Botón** (color de texto; los símbolos B y A del círculo indican cuál es cuál).
 - **Radio de esquina** y campos comunes.
 
 ### Separador
@@ -166,7 +166,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Cita
 
 - **Cita** y **Autor** (opcional).
-- **Texto** y **Barra** lateral.
+- **Cita** (color de texto) y **Barra** lateral.
 - Campos comunes.
 
 ### Vídeo
@@ -178,8 +178,8 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Acordeón
 
 - **Título** (cabecera), contenido enriquecido con la misma barra del editor de texto.
-- **Texto cabecera**, **Abierto por defecto**.
-- **Fondo cabecera**, **Padding (cabecera)** y **Radio de esquina (cabecera)**.
+- **Cabecera** (color de texto), **Abierto por defecto**.
+- **Cabecera** (color de fondo), **Padding (cabecera)** y **Radio de esquina (cabecera)**.
 - El chevron se muestra a la derecha y gira al abrir o cerrar.
 
 ### Espaciador
@@ -189,7 +189,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Tabla
 
 - **Ancho tabla**: acepta `px`, `%`, `auto` o vacío. Si está vacío, la tabla ocupa el ancho del padre menos 16 px de la derecha para evitar scroll horizontal.
-- **Texto** (global), **Borde**, **Grosor de borde**, **Padding de celda**.
+- **Celdas** (color de texto global), **Borde**, **Grosor de borde**, **Padding de celda**.
 - Todas las filas son celdas normales; para poner una fila en negrita se usa HTML (`<strong>`) en el contenido de cada celda.
 - **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.) y tiene a su lado:
   - un **círculo para el color de fondo** de la celda (opcional; con **×** para quitarlo);
@@ -202,15 +202,15 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Icono
 
 - **Icono**: Check, Estrella, Corazón, Flecha, Información, Alerta, Interrogación, Bombilla, Peligro o Error. Se muestran con diseño de línea y extremos redondeados.
-- **Tamaño** (cuadrado) y **Icono**.
-- **Relleno (fill)**: activa un contenedor para el icono. Al activarlo, el icono queda reducido y centrado con espacio interior; puedes configurar **Fondo icono** y **Radio icono**.
+- **Tamaño** (cuadrado) y **Icono** (color del icono).
+- **Relleno (fill)**: activa un contenedor para el icono. Al activarlo, el icono queda reducido y centrado con espacio interior; puedes configurar **Icono** (color de fondo) y **Radio icono**.
 - **Texto enriquecido**: contenido opcional que aparece junto al icono y admite la misma barra de formato que el elemento Texto.
 - **Alineación vertical entre icono y texto**: **Arriba**, **Centro** o **Abajo**. Si eliges **Arriba**, el icono se alinea con la primera línea del texto.
 - **Alineación horizontal** (izquierda/centro/derecha) y campos comunes.
 
 ### Pestañas
 
-- **Texto** y **Línea** activa.
+- **Pestañas** (color de texto) y **Línea** activa.
 - Cada pestaña tiene **Título de la pestaña N** y un bloque **Contenido** con editor enriquecido.
 - **+** (botón redondo) añade una pestaña, hasta un máximo de 6.
 - La **papelera** junto al título de la pestaña la elimina; solo aparece si hay más de una pestaña.
@@ -225,7 +225,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Altura tarjeta**: altura fija de la tarjeta; vacío = `auto`.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
 - **Padding botón** (por ejemplo `12px 24px`), **Radio botón** y **Alineación horizontal**.
-- En una misma fila (con wrap si no cabe): **Texto botón**, **Fondo botón**, **Borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
+- En una misma fila (con wrap si no cabe): **Botón** (texto), **Botón** (fondo), **Borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
 - Campos comunes (fondo, padding, radio).
 
 ## 7. Contenido enriquecido y seguridad
