@@ -101,7 +101,7 @@ Los paneles de **columna** y de **elemento** son flotantes y se abren centrados 
 
 Todos los elementos tienen, al final de su panel, tres campos comunes:
 
-- **Color de fondo**
+- **Fondo**
 - **Padding**
 - **Radio de esquina**
 
@@ -111,13 +111,13 @@ Todos los campos de color de los paneles (color de texto, fondo, bordes, botón,
 
 ### Título
 
-- **Texto**, **Nivel** (`H1`–`H6`), **Alineación** (izquierda/centro/derecha) y **Color**.
+- **Texto**, **Nivel** (`H1`–`H6`), **Alineación** (izquierda/centro/derecha) y **Título**.
 - Se recomienda un solo `H1` por página; para el resto usa `H2`–`H6`.
 
 ### Texto
 
 - Editor de texto enriquecido con barra de herramientas.
-- **Color** del texto y los campos comunes.
+- **Texto** y los campos comunes.
 
 Barra del editor enriquecido:
 
@@ -139,27 +139,27 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **URL de la imagen**: alternativa para pegar una URL externa (no tiene etiqueta visible; usa el placeholder).
 - **Texto alternativo** para accesibilidad.
 - **Tamaño imagen**: **Fija** (muestra **Ancho imagen** y **Alto imagen**), **100%** (ancho completo, alto automático) o **Cover** (rellena el contenedor manteniendo proporción).
-- **Altura contenedor** (vacío = automática), **Color borde** y **Grosor borde**.
+- **Altura contenedor** (vacío = automática), **Borde** y **Grosor borde**.
 - **Alineación horizontal** (izquierda/centro/derecha) y **Alineación vertical** (arriba/centro/abajo) de la imagen dentro del contenedor.
-- **Color de fondo**, **Padding** y **Radio de esquina** de los campos comunes se aplican al contenedor de la imagen.
+- **Fondo**, **Padding** y **Radio de esquina** de los campos comunes se aplican al contenedor de la imagen.
 
 ### Botón
 
 - **Texto** y **Enlace**.
 - **Alineación horizontal** con botones de icono (izquierda/centro/derecha).
 - **Estilo**: **Sólido** o **Borde**.
-- **Color** (fondo en sólido o borde en contorno) y **Color del texto**.
+- **Botón** (fondo en sólido o borde en contorno) y **Texto botón**.
 - **Radio de esquina** y campos comunes.
 
 ### Separador
 
-- **Color**, **Grosor** y **Espacio vertical**.
+- **Línea**, **Grosor** y **Espacio vertical**.
 - Campos comunes.
 
 ### Cita
 
 - **Cita** y **Autor** (opcional).
-- **Color del texto** y **Color de la barra** lateral.
+- **Texto** y **Barra** lateral.
 - Campos comunes.
 
 ### Vídeo
@@ -171,8 +171,8 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Acordeón
 
 - **Título** (cabecera), contenido enriquecido con la misma barra del editor de texto.
-- **Color de texto (cabecera)**, **Abierto por defecto**.
-- **Color de fondo (cabecera)**, **Padding (cabecera)** y **Radio de esquina (cabecera)**.
+- **Texto cabecera**, **Abierto por defecto**.
+- **Fondo cabecera**, **Padding (cabecera)** y **Radio de esquina (cabecera)**.
 - El chevron se muestra a la derecha y gira al abrir o cerrar.
 
 ### Espaciador
@@ -183,7 +183,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 
 - **Fila de cabecera**: si está activa, la primera fila se muestra como cabecera en negrita.
 - **Ancho tabla**: acepta `px`, `%`, `auto` o vacío. Si está vacío, la tabla ocupa el ancho del padre menos 16 px de la derecha para evitar scroll horizontal.
-- **Color de texto** (global), **Color de borde**, **Grosor de borde**, **Padding de celda**.
+- **Texto** (global), **Borde**, **Grosor de borde**, **Padding de celda**.
 - **Contenido de la tabla (HTML)**: editor por celdas. Cada celda admite HTML seguro (enlaces, negritas, etiquetas de color, etc.) y tiene a su lado:
   - un **círculo para el color de fondo** de la celda (opcional; con **×** para quitarlo);
   - un **círculo con «A» para el color de texto** de la celda (opcional; con **×** para quitarlo).
@@ -195,15 +195,15 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 ### Icono
 
 - **Icono**: Check, Estrella, Corazón, Flecha, Información, Alerta, Interrogación, Bombilla, Peligro o Error. Se muestran con diseño de línea y extremos redondeados.
-- **Tamaño** (cuadrado) y **Color icono**.
-- **Relleno (fill)**: activa un contenedor para el icono. Al activarlo, el icono queda reducido y centrado con espacio interior; puedes configurar **Color fondo icono** y **Radio icono**.
+- **Tamaño** (cuadrado) y **Icono**.
+- **Relleno (fill)**: activa un contenedor para el icono. Al activarlo, el icono queda reducido y centrado con espacio interior; puedes configurar **Fondo icono** y **Radio icono**.
 - **Texto enriquecido**: contenido opcional que aparece junto al icono y admite la misma barra de formato que el elemento Texto.
 - **Alineación vertical entre icono y texto**: **Arriba**, **Centro** o **Abajo**. Si eliges **Arriba**, el icono se alinea con la primera línea del texto.
 - **Alineación horizontal** (izquierda/centro/derecha) y campos comunes.
 
 ### Pestañas
 
-- **Color de texto** y **Color de la línea** activa.
+- **Texto** y **Línea** activa.
 - Cada pestaña tiene **Título de la pestaña N** y un bloque **Contenido** con editor enriquecido.
 - **+** (botón redondo) añade una pestaña, hasta un máximo de 6.
 - La **papelera** junto al título de la pestaña la elimina; solo aparece si hay más de una pestaña.
@@ -218,7 +218,7 @@ El contenido se guarda al salir del editor y se limpia automáticamente con el s
 - **Altura tarjeta**: altura fija de la tarjeta; vacío = `auto`.
 - **Texto del botón** (vacío = sin botón) y **Enlace del botón**.
 - **Padding botón** (por ejemplo `12px 24px`), **Radio botón** y **Alineación horizontal**.
-- En una misma fila (con wrap si no cabe): **Color texto botón**, **Fondo botón**, **Color borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
+- En una misma fila (con wrap si no cabe): **Texto botón**, **Fondo botón**, **Borde botón** y **Grosor borde botón** (vacío = sin borde). El botón no tiene altura fija: depende del padding.
 - Campos comunes (fondo, padding, radio).
 
 ## 7. Contenido enriquecido y seguridad
