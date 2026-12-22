@@ -64,31 +64,13 @@
     align-items: center;
 }
 
-.ib-rte-color {
+.ib-rte-color-group .ib-color-swatch {
     width: 26px;
     height: 26px;
-    padding: 0;
-    border: 1px solid #cfcfcf;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    overflow: hidden;
-    appearance: none;
-    -webkit-appearance: none;
 }
 
-.ib-rte-color::-webkit-color-swatch-wrapper {
-    padding: 0;
-}
-
-.ib-rte-color::-webkit-color-swatch {
-    border: 0;
-    border-radius: 50%;
-}
-
-.ib-rte-color::-moz-color-swatch {
-    border: 0;
-    border-radius: 50%;
+.ib-rte-color-group .ib-color-swatch > span {
+    font-size: 12px;
 }
 
 .ib-icon-button {

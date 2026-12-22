@@ -125,7 +125,7 @@ Barra del editor enriquecido:
 - **Lista con viñetas** y **Lista numerada**.
 - **Enlace**: abre un cuadro para escribir la URL (`https://...`).
 - **Alinear a la izquierda**, **Centrar** y **Alinear a la derecha**.
-- **Color de texto**: selector circular de color; al aplicar un color aparece una **×** para quitarlo del texto seleccionado.
+- **Color de texto**: selector circular con una **A** dentro (línea diagonal si no hay color); al aplicar un color la **A** se pinta con ese color y aparece una **×** para quitarlo del texto seleccionado.
 - **Tamaño de texto**: desplegable de `12px` a `48px`.
 - **HTML**: muestra el código HTML del texto en un área de texto. Pulsa **Aplicar HTML** para guardarlo o **Cancelar** para descartar.
 

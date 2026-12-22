@@ -545,15 +545,23 @@ function RichTextField({ html, onChange }: { html: string; onChange: (html: stri
                         </button>
                     ))}
                     <span className="ib-rte-color-group">
-                        <input
-                            type="color"
-                            className="ib-rte-color"
-                            value={color}
-                            aria-label="Texto"
+                        <span
+                            className={hasColor
+                                ? 'ib-color-swatch ib-color-swatch--text'
+                                : 'ib-color-swatch ib-color-swatch--text ib-color-swatch--empty'}
+                            style={hasColor ? { color } : undefined}
                             title="Color texto"
-                            onMouseDown={saveSelection}
-                            onChange={(event) => applyColor(event.target.value)}
-                        />
+                        >
+                            <input
+                                type="color"
+                                value={color}
+                                aria-label="Color texto"
+                                title="Color texto"
+                                onMouseDown={saveSelection}
+                                onChange={(event) => applyColor(event.target.value)}
+                            />
+                            <span aria-hidden="true">A</span>
+                        </span>
                         {hasColor && (
                             <button
                                 type="button"
