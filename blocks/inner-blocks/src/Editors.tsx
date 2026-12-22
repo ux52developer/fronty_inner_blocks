@@ -810,6 +810,7 @@ function CardFields({ appBridge, element, onChange }: {
                     placeholder="auto or 300px"
                     onChange={(height) => onChange({ ...element, height })}
                 />
+                <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             </div>
             <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
             <TextField label="Button text (empty = no button)" value={element.buttonLabel} onChange={(buttonLabel) => onChange({ ...element, buttonLabel })} />
@@ -826,7 +827,6 @@ function CardFields({ appBridge, element, onChange }: {
                 placeholder="4px"
                 onChange={(buttonRadius) => onChange({ ...element, buttonRadius })}
             />
-            <AlignField label="Horizontal alignment" value={element.align} onChange={(align) => onChange({ ...element, align })} />
             <div className="ib-card-button-fields">
                 <ColorField label="Button" variant="text" value={element.buttonTextColor} onChange={(buttonTextColor) => onChange({ ...element, buttonTextColor })} />
                 <ColorField label="Button" variant="background" value={element.accentColor} onChange={(accentColor) => onChange({ ...element, accentColor })} />

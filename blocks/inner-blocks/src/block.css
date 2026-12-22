@@ -291,10 +291,15 @@
     width: 110px;
 }
 
-.ib-card-title-row > .ib-field:last-child {
+.ib-card-title-row > .ib-field:nth-child(3) {
     flex: 0 1 150px;
     width: 150px;
     max-width: 150px;
+}
+
+.ib-card-title-row > .ib-field--quarter {
+    flex: 0 0 auto;
+    width: auto;
 }
 
 .ib-table-fields {
