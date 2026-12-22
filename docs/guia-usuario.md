@@ -107,7 +107,7 @@ Todos los elementos tienen, al final de su panel, tres campos comunes:
 
 En el **Acordeón** estos tres campos se aplican solo a la cabecera y aparecen etiquetados como **(cabecera)**.
 
-Todos los campos de color de los paneles (color de texto, fondo, bordes, botón, icono, etc.) se muestran como un **círculo de color**: al pulsarlo se abre el selector; si está vacío aparece con una línea diagonal y, cuando tiene color, una **×** circular superpuesta permite vaciarlo y volver al color por defecto o sin color.
+Todos los campos de color de los paneles (texto, fondo, bordes, botón, icono, etc.) se muestran como un **círculo de color**: al pulsarlo se abre el selector; si está vacío aparece con una línea diagonal y, cuando tiene color, una **×** circular superpuesta permite vaciarlo y volver al color por defecto o sin color. Los campos de color de **texto** llevan una **A** dentro del círculo (como en las celdas de tabla) y la letra se pinta con el color elegido; los de fondo/borde muestran el círculo relleno.
 
 ### Título
 
