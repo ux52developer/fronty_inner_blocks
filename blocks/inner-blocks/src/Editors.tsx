@@ -190,17 +190,19 @@ const richTextCommands: { command: string; icon: RichTextIconName; label: string
     { command: 'createLink', icon: 'link', label: 'Enlace' },
 ];
 
-function Field({ label, children, full, action, hideLabel = false, compact: compactField = false }: {
+function Field({ label, children, full, action, hideLabel = false, compact: compactField = false, className: extraClassName }: {
     label: string;
     children: ReactNode;
     full?: boolean;
     action?: ReactNode;
     hideLabel?: boolean;
     compact?: boolean;
+    className?: string;
 }) {
     const compact = compactField || /^(alineaci[oó]n|color|padding|radio)/i.test(label);
     const fullWidth = !compact && (full === true || (full === undefined && /^(t[ií]tulo|enlace)(\s|$)/i.test(label)));
-    const className = fullWidth ? 'ib-field ib-field--full' : compact ? 'ib-field ib-field--quarter' : 'ib-field';
+    const baseClassName = fullWidth ? 'ib-field ib-field--full' : compact ? 'ib-field ib-field--quarter' : 'ib-field';
+    const className = extraClassName ? `${baseClassName} ${extraClassName}` : baseClassName;
     return (
         <label className={className} style={{ display: 'grid', gap: 3, minWidth: 0, flex: fullWidth ? '0 0 100%' : undefined }}>
             {!hideLabel && (
@@ -254,7 +256,7 @@ function ColorField({ label, value, onChange, full }: {
     full?: boolean;
 }) {
     return (
-        <Field label={label} full={full} compact>
+        <Field label={label} full={full} compact className="ib-field--color">
             <div className="ib-color-field">
                 <span
                     className={value ? 'ib-color-swatch' : 'ib-color-swatch ib-color-swatch--empty'}
