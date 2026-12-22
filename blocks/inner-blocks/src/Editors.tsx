@@ -345,14 +345,15 @@ function CheckboxField({ label, checked, onChange }: {
     );
 }
 
-function SelectField<T extends string | number>({ label, value, options, onChange }: {
+function SelectField<T extends string | number>({ label, value, options, onChange, full }: {
     label: string;
     value: T;
     options: readonly { value: T; label: string }[];
     onChange: (value: T) => void;
+    full?: boolean;
 }) {
     return (
-        <Field label={label}>
+        <Field label={label} full={full}>
             <select
                 value={String(value)}
                 onChange={(event) => {
@@ -794,20 +795,23 @@ function CardFields({ appBridge, element, onChange }: {
                     )}
                 </>
             )}
-            <TextField label="Title" value={element.title} onChange={(title) => onChange({ ...element, title })} />
-            <SelectField
-                label="Title size"
-                value={element.titleLevel}
-                options={cardTitleLevels}
-                onChange={(titleLevel) => onChange({ ...element, titleLevel })}
-            />
+            <div className="ib-card-title-row">
+                <TextField label="Title" full={false} value={element.title} onChange={(title) => onChange({ ...element, title })} />
+                <SelectField
+                    label="Title size"
+                    full={false}
+                    value={element.titleLevel}
+                    options={cardTitleLevels}
+                    onChange={(titleLevel) => onChange({ ...element, titleLevel })}
+                />
+                <TextField
+                    label="Card height"
+                    value={element.height}
+                    placeholder="auto or 300px"
+                    onChange={(height) => onChange({ ...element, height })}
+                />
+            </div>
             <RichTextField html={element.text} onChange={(text) => onChange({ ...element, text })} />
-            <TextField
-                label="Card height"
-                value={element.height}
-                placeholder="auto or 300px"
-                onChange={(height) => onChange({ ...element, height })}
-            />
             <TextField label="Button text (empty = no button)" value={element.buttonLabel} onChange={(buttonLabel) => onChange({ ...element, buttonLabel })} />
             <TextField label="Button link" value={element.buttonUrl} onChange={(buttonUrl) => onChange({ ...element, buttonUrl })} />
             <TextField
